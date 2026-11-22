@@ -30,7 +30,7 @@ export function HowTrackingWorks() {
           id="how-tracking-heading"
           className="text-3xl font-semibold tracking-tight text-ink mb-3"
         >
-          How fertility tracking works — without overspending
+          How fertility tracking works, without overspending
         </h2>
         <p className="text-muted-ink leading-relaxed">
           Two very different things get sold as though you need both every month.
@@ -56,7 +56,7 @@ export function HowTrackingWorks() {
             </div>
           </div>
           <p className="text-sm text-muted-ink leading-relaxed mb-4">
-            An AMH test reads your ovarian reserve — roughly, how many eggs you
+            An AMH test reads your ovarian reserve: roughly, how many eggs you
             have left. It changes slowly, over years, so a single test gives you
             a picture that holds. There is no reason to re-order it every month.
           </p>
@@ -65,7 +65,7 @@ export function HowTrackingWorks() {
               <>
                 From{' '}
                 <span className="font-bold">£{baseline.toLocaleString()}</span>{' '}
-                <span className="text-muted-ink">one-off</span> — compare the
+                <span className="text-muted-ink">one-off</span>: compare the
                 tests below.
               </>
             ) : (
@@ -91,7 +91,7 @@ export function HowTrackingWorks() {
           </div>
           <p className="text-sm text-muted-ink leading-relaxed mb-4">
             To know <em>when</em> you ovulate each month you don't need a lab
-            panel — you need the signs your body already gives you:
+            panel. You need the signs your body already gives you:
           </p>
           <ul className="space-y-2 text-sm text-ink">
             <li className="flex justify-between gap-3">
@@ -118,7 +118,7 @@ export function HowTrackingWorks() {
             <span className="font-semibold text-ink">
               Skip the monthly panel.
             </span>{' '}
-            A repeat hormone subscription is rarely worth it — your reserve
+            A repeat hormone subscription is rarely worth it: your reserve
             hasn't changed since last month. One baseline, then cheap tracking,
             covers most people.
           </p>
@@ -128,7 +128,7 @@ export function HowTrackingWorks() {
           <p className="text-sm text-muted-ink leading-relaxed">
             <span className="font-semibold text-ink">Ask the NHS first.</span>{' '}
             Your GP can run some hormone bloods and refer you. AMH isn't routine
-            on the NHS unless you're referred for treatment — but it's worth
+            on the NHS unless you're referred for treatment, but it's worth
             asking before you pay privately.
           </p>
         </div>

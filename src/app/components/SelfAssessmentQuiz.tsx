@@ -27,7 +27,7 @@ type Tested = 'recent' | 'old' | 'no';
 type Priority = 'cost' | 'nhs' | 'convenient' | 'unsure';
 
 const GOAL_OPTIONS: { value: Goal; label: string }[] = [
-  { value: 'fertility', label: 'I want to understand my fertility — where I stand' },
+  { value: 'fertility', label: 'I want to understand my fertility and where I stand' },
   { value: 'egg-freezing', label: "I'd like to preserve eggs for the future" },
   { value: 'ivf', label: "I'm trying for a baby, or want to soon" },
   { value: 'embryo', label: 'I want to store embryos' },
@@ -77,7 +77,7 @@ function buildRecommendation(goal: Goal, tested: Tested): Recommendation {
   if (goal === 'fertility' || goal === 'exploring') {
     return {
       title: 'Start with a fertility test',
-      body: 'A simple at-home or clinic test reads your ovarian reserve and key hormones — a snapshot of where you stand. It’s the natural first step, and it needn’t be expensive.',
+      body: 'A simple at-home or clinic test reads your ovarian reserve and key hormones: a snapshot of where you stand. It’s the natural first step, and it needn’t be expensive.',
       primary: { service: 'fertility', label: 'Compare fertility tests' },
     };
   }
@@ -85,7 +85,7 @@ function buildRecommendation(goal: Goal, tested: Tested): Recommendation {
   if (treatmentGoal && tested === 'no') {
     return {
       title: 'A fertility test is a good first step',
-      body: `Before committing to ${SERVICE_LABEL[goal as ServiceId].replace(' clinics', '')}, a fertility test shows your ovarian reserve — it shapes whether and when treatment is worth it, and you don’t need to break the bank to find out.`,
+      body: `Before committing to ${SERVICE_LABEL[goal as ServiceId].replace(' clinics', '')}, a fertility test shows your ovarian reserve, which shapes whether and when treatment is worth it, and you don’t need to break the bank to find out.`,
       primary: { service: 'fertility', label: 'Compare fertility tests' },
       secondary: { service: goal as ServiceId, label: `Or compare ${SERVICE_LABEL[goal as ServiceId]}` },
     };
@@ -96,7 +96,7 @@ function buildRecommendation(goal: Goal, tested: Tested): Recommendation {
     title: `Compare ${SERVICE_LABEL[goal as ServiceId]}`,
     body:
       tested === 'old'
-        ? 'Your reserve can shift over time, so it may be worth a fresh test — but you’re ready to start comparing your options.'
+        ? 'Your reserve can shift over time, so it may be worth a fresh test, but you’re ready to start comparing your options.'
         : 'You’ve done the groundwork. Compare your options side by side, with each clinic’s own published costs.',
     primary: { service: goal as ServiceId, label: `Compare ${SERVICE_LABEL[goal as ServiceId]}` },
     secondary:
@@ -174,7 +174,7 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
             </h2>
             <p className="text-sm text-muted-ink mt-1 flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5" />
-              Private — your answers stay in your browser.
+              Private: your answers stay in your browser.
             </p>
           </div>
           <button
@@ -298,7 +298,7 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
                 </div>
 
                 <p className="text-xs text-muted-ink leading-relaxed border-t border-gray-100 pt-4">
-                  This isn’t medical advice — it just points you to the right part of the site.
+                  This isn’t medical advice. It just points you to the right part of the site.
                   For anything about your own health, speak to your GP or a fertility specialist.
                 </p>
 

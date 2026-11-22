@@ -7,9 +7,9 @@ import { SITE } from '../lib/site';
  */
 const POINTS = [
   { icon: Building2, label: `Non-profit, built by ${SITE.founder}` },
-  { icon: BookOpenCheck, label: 'Based on NICE fertility guidelines and HFEA data' },
-  { icon: Landmark, label: 'Explains what you can get on the NHS' },
-  { icon: PoundSterling, label: 'Real published prices, never a made-up number' },
+  { icon: BookOpenCheck, label: 'Based on NICE and HFEA guidance' },
+  { icon: Landmark, label: 'Explains your NHS options' },
+  { icon: PoundSterling, label: 'Only real published prices' },
 ];
 
 export function TrustStrip() {

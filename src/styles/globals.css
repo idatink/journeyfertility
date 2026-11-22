@@ -252,71 +252,36 @@ html {
 
 body {
   font-family: 'Arimo', Arial, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* One flat cream surface, so the hero photo and the page read as one. */
   background-color: var(--stone);
 }
 
 /*
- * Ambient gradient wash — gives the glass surfaces something to refract.
- * Split across two fixed layers that breathe out of phase. We animate only
- * opacity/transform (compositor-friendly) rather than background-image.
+ * Display serif for page and section headings: Instrument Serif, self-hosted from /public/fonts
+ * (SIL Open Font Licence, see src/assets/fonts/INSTRUMENT-SERIF-LICENSE.txt). index.html preloads
+ * the regular face; font-display: optional means a late font is skipped rather than swapped in,
+ * so headings never shift.
  */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  inset: -12%;
-  z-index: -1;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  will-change: opacity, transform;
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/instrument-serif-400.woff2') format('woff2');
 }
 
-body::before {
-  background-image:
-    radial-gradient(880px 620px at 4% -10%, rgba(220, 230, 240, 0.9), transparent 55%),
-    radial-gradient(840px 560px at 100% 2%, rgba(224, 113, 74, 0.48), transparent 52%),
-    radial-gradient(760px 520px at 92% 100%, rgba(244, 162, 140, 0.55), transparent 54%);
-  animation: aurora-breathe 16s ease-in-out infinite;
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2');
 }
 
-body::after {
-  background-image:
-    radial-gradient(680px 500px at 50% 46%, rgba(251, 234, 228, 0.6), transparent 60%),
-    radial-gradient(660px 460px at 0% 92%, rgba(244, 162, 140, 0.45), transparent 54%),
-    radial-gradient(600px 440px at 100% 54%, rgba(220, 230, 240, 0.7), transparent 56%);
-  animation: aurora-drift 22s ease-in-out infinite;
-}
-
-@keyframes aurora-breathe {
-  0%,
-  100% {
-    opacity: 0.82;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06) translate3d(0, -1.2%, 0);
-  }
-}
-
-@keyframes aurora-drift {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1.05) translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 0.78;
-    transform: scale(1) translate3d(1.5%, 1%, 0);
-  }
-}
-
-/* Respect users who prefer less motion — hold the wash still. */
-@media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
-    animation: none;
-  }
+.font-display {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 @layer utilities {

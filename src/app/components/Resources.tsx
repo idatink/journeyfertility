@@ -15,17 +15,17 @@ import costsPlanningCover from '../../assets/photos/resource-costs-planning.jpg'
  * anyone or implying a medical claim. Sources are recorded in ATTRIBUTIONS.md.
  */
 const CATEGORY_COVERS: Record<string, string> = {
-  'Egg Freezing': eggFreezingCover,
-  'Embryo Freezing': embryoFreezingCover,
+  'Egg freezing': eggFreezingCover,
+  'Embryo freezing': embryoFreezingCover,
   IVF: ivfCover,
-  'Fertility Testing': fertilityTestingCover,
-  'Costs & Planning': costsPlanningCover,
+  'Fertility testing': fertilityTestingCover,
+  'Costs & planning': costsPlanningCover,
 };
 
 export interface Article {
   id: string;
   title: string;
-  category: 'Egg Freezing' | 'Embryo Freezing' | 'IVF' | 'Fertility Testing' | 'Costs & Planning';
+  category: 'Egg freezing' | 'Embryo freezing' | 'IVF' | 'Fertility testing' | 'Costs & planning';
   readTime: string;
   excerpt: string;
   sections: { heading: string; body: string[] }[];
@@ -35,8 +35,8 @@ export const ARTICLES: Article[] = [
   // ---------------------------------------------------------------- Egg Freezing
   {
     id: 'egg-freezing-true-cost',
-    title: "What egg freezing actually costs — and what quotes leave out",
-    category: 'Egg Freezing',
+    title: "What egg freezing actually costs, and what quotes leave out",
+    category: 'Egg freezing',
     readTime: '6 min',
     excerpt:
       "The headline price for a cycle is rarely the price you pay. Here's every line item to ask about before you commit, and the ones clinics most often quote separately.",
@@ -53,7 +53,7 @@ export const ARTICLES: Article[] = [
         body: [
           "Stimulation medication is the big one. It is dose-dependent, so it varies by your protocol and your response, and it can move the total significantly. Ask for an estimated range rather than a single number.",
           "Then look for: initial consultation, baseline blood work and scans, the freezing (vitrification) step itself, and the first year of storage. Some clinics bundle the first year, others start billing immediately.",
-          "Finally, ask what happens if a cycle is cancelled before retrieval — for example, if your response is lower than hoped. Some clinics refund part of the fee, some credit it toward a second attempt, some do neither.",
+          "Finally, ask what happens if a cycle is cancelled before retrieval, for example if your response is lower than hoped. Some clinics refund part of the fee, some credit it toward a second attempt, some do neither.",
         ],
       },
       {
@@ -67,7 +67,7 @@ export const ARTICLES: Article[] = [
         heading: 'Questions worth asking every clinic',
         body: [
           "What exactly is included in your quoted cycle fee? What is the realistic medication range for someone with my profile? What is the annual storage fee, and when does billing start? What happens financially if the cycle is cancelled? Are there discounts for multiple cycles?",
-          "Getting these answers in writing makes two clinics genuinely comparable — which is the whole point of shopping around.",
+          "Getting these answers in writing makes two clinics genuinely comparable, which is the whole point of shopping around.",
         ],
       },
     ],
@@ -75,7 +75,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'how-many-eggs',
     title: 'How many eggs should you freeze? Making sense of the numbers',
-    category: 'Egg Freezing',
+    category: 'Egg freezing',
     readTime: '7 min',
     excerpt:
       'Egg count targets are really probability estimates, and they shift a lot with age. A plain-language guide to what the numbers mean and why one cycle may not be enough.',
@@ -84,7 +84,7 @@ export const ARTICLES: Article[] = [
         heading: 'Why there is no single right number',
         body: [
           "Not every frozen egg becomes a baby. Some do not survive thawing, some do not fertilise, some fertilise but do not develop into a viable embryo. The attrition at each step is normal and expected.",
-          "So 'how many eggs should I freeze' is really 'how many eggs give me a reasonable chance of one live birth later' — and that depends heavily on your age at the time of freezing.",
+          "So 'how many eggs should I freeze' is really 'how many eggs give me a reasonable chance of one live birth later', and that depends heavily on your age at the time of freezing.",
         ],
       },
       {
@@ -113,7 +113,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'egg-freezing-timeline',
     title: 'Your egg freezing timeline: what a cycle actually looks like',
-    category: 'Egg Freezing',
+    category: 'Egg freezing',
     readTime: '5 min',
     excerpt:
       'From first consultation to eggs in storage is usually a matter of weeks, not months. Here is how the time breaks down, and how much of it needs to be near the clinic.',
@@ -121,14 +121,14 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Before the cycle starts',
         body: [
-          "You will typically have a consultation and baseline testing — hormone blood work and an ultrasound to assess ovarian reserve. These results shape your medication protocol.",
+          "You will typically have a consultation and baseline testing: hormone blood work and an ultrasound to assess ovarian reserve. These results shape your medication protocol.",
           "Depending on where you are in your cycle, there may be a short wait before stimulation can begin.",
         ],
       },
       {
         heading: 'Stimulation and monitoring',
         body: [
-          "Stimulation usually runs somewhere in the region of ten to twelve days, with daily injections. During this window you will have several monitoring appointments — scans and blood tests — so the clinic can track follicle development and adjust your dose.",
+          "Stimulation usually runs somewhere in the region of ten to twelve days, with daily injections. During this window you will have several monitoring appointments (scans and blood tests) so the clinic can track follicle development and adjust your dose.",
           "This is the part of the process that ties you to a location. If you are considering treatment abroad, this is the stretch that determines how long you need to be there.",
         ],
       },
@@ -142,7 +142,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Freezing and storage',
         body: [
-          "Mature eggs are frozen by vitrification, a rapid-freezing method, usually on the day of retrieval. The lab will tell you how many mature eggs were successfully frozen — this is the number that matters, not the total retrieved.",
+          "Mature eggs are frozen by vitrification, a rapid-freezing method, usually on the day of retrieval. The lab will tell you how many mature eggs were successfully frozen. This is the number that matters, not the total retrieved.",
           "From there they stay in storage until you choose to use them.",
         ],
       },
@@ -153,10 +153,10 @@ export const ARTICLES: Article[] = [
   {
     id: 'embryo-vs-egg',
     title: 'Embryo freezing or egg freezing: how to think about the choice',
-    category: 'Embryo Freezing',
+    category: 'Embryo freezing',
     readTime: '6 min',
     excerpt:
-      'Embryos generally survive freezing better and give clearer information — but they involve a second party. The trade-offs are practical, legal and personal.',
+      'Embryos generally survive freezing better and give clearer information, but they involve a second party. The trade-offs are practical, legal and personal.',
     sections: [
       {
         heading: 'The core difference',
@@ -167,7 +167,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What embryos give you',
         body: [
-          "Because fertilisation has already happened, you know how many eggs actually fertilised and how many developed. That removes a major unknown — with frozen eggs, you do not learn this until you thaw them, potentially years later.",
+          "Because fertilisation has already happened, you know how many eggs actually fertilised and how many developed. That removes a major unknown. With frozen eggs, you do not learn this until you thaw them, potentially years later.",
           "Embryos also tend to tolerate freezing and thawing well, and they can be genetically tested before transfer if that is appropriate for you.",
         ],
       },
@@ -175,14 +175,14 @@ export const ARTICLES: Article[] = [
         heading: 'What embryos commit you to',
         body: [
           "An embryo involves sperm from a partner or a donor, and that brings consent and legal considerations. In many jurisdictions both parties must consent to future use, and that consent can usually be withdrawn.",
-          "If you are freezing with a partner, it is worth understanding — before you start — what happens to the embryos if your circumstances change. Clinics should explain their consent framework, and it is reasonable to ask for it in writing.",
+          "If you are freezing with a partner, it is worth understanding, before you start, what happens to the embryos if your circumstances change. Clinics should explain their consent framework, and it is reasonable to ask for it in writing.",
         ],
       },
       {
         heading: 'Who tends to choose which',
         body: [
           "People without a current partner who want to keep options open often choose eggs. Couples who are confident about building a family together, or who are already in an IVF cycle, more often freeze embryos.",
-          "Some people do both. There is no universally correct answer — the right choice depends on your circumstances, and it is a conversation worth having with a clinician who knows your situation.",
+          "Some people do both. There is no universally correct answer. The right choice depends on your circumstances, and it is a conversation worth having with a clinician who knows your situation.",
         ],
       },
     ],
@@ -190,7 +190,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'after-unsuccessful-transfer',
     title: 'When an embryo transfer does not work: what happens next',
-    category: 'Embryo Freezing',
+    category: 'Embryo freezing',
     readTime: '6 min',
     excerpt:
       'An unsuccessful transfer is common and does not mean the next one will fail. What clinics typically review, and the questions worth asking before you try again.',
@@ -206,7 +206,7 @@ export const ARTICLES: Article[] = [
         heading: 'What a clinic usually reviews',
         body: [
           "Most clinics will look again at embryo quality and grading, the condition and thickness of the uterine lining, the timing of the transfer, and your medication protocol.",
-          "After more than one unsuccessful transfer they may suggest further investigation — for example, looking at the uterine cavity, immune or clotting factors, or genetic testing of embryos. What is appropriate depends entirely on your history.",
+          "After more than one unsuccessful transfer they may suggest further investigation, for example looking at the uterine cavity, immune or clotting factors, or genetic testing of embryos. What is appropriate depends entirely on your history.",
         ],
       },
       {
@@ -227,7 +227,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'storage-fees-explained',
     title: 'Storage fees explained: the cost that runs for years',
-    category: 'Embryo Freezing',
+    category: 'Embryo freezing',
     readTime: '4 min',
     excerpt:
       'Storage is the one fertility cost that keeps recurring. What you are charged for, how policies differ, and what happens if you move or stop paying.',
@@ -235,20 +235,20 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What you are actually paying for',
         body: [
-          "Storage fees cover keeping your eggs or embryos in cryogenic conditions — liquid nitrogen tanks, monitoring systems, and the regulatory compliance that surrounds them. It is an ongoing operational cost, which is why it is billed annually.",
+          "Storage fees cover keeping your eggs or embryos in cryogenic conditions: liquid nitrogen tanks, monitoring systems, and the regulatory compliance that surrounds them. It is an ongoing operational cost, which is why it is billed annually.",
         ],
       },
       {
         heading: 'How policies differ',
         body: [
           "Some clinics include the first year in the cycle fee; others bill from the moment of freezing. Some offer multi-year prepayment at a discount, which can be worthwhile if you are confident about your timeline.",
-          "Check whether the fee is per year or per cycle batch — if you do two retrievals, you may or may not be charged twice.",
+          "Check whether the fee is per year or per cycle batch. If you do two retrievals, you may or may not be charged twice.",
         ],
       },
       {
         heading: 'The questions people forget to ask',
         body: [
-          "What happens if I move abroad? Can material be transferred to another clinic, and what does that cost? What is the maximum storage period permitted where you are — many jurisdictions set legal limits, and they vary considerably.",
+          "What happens if I move abroad? Can material be transferred to another clinic, and what does that cost? What is the maximum storage period permitted where you are. Many jurisdictions set legal limits, and they vary considerably.",
           "And the uncomfortable but important one: what is your policy if a payment is missed? Understand the notice period and the consequences before you are ever in that position.",
         ],
       },
@@ -267,7 +267,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Success rate of what, exactly?',
         body: [
-          "A percentage means nothing until you know what it is a percentage of. Rates can be quoted per cycle started, per egg retrieval, or per embryo transfer — and those give increasingly flattering numbers, because each one excludes people who dropped out earlier.",
+          "A percentage means nothing until you know what it is a percentage of. Rates can be quoted per cycle started, per egg retrieval, or per embryo transfer, and those give increasingly flattering numbers, because each one excludes people who dropped out earlier.",
           "'Per transfer' is the most generous framing. If a clinic quotes it, ask for the per-cycle-started figure as well.",
         ],
       },
@@ -288,7 +288,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Patient selection quietly shapes the numbers',
         body: [
-          "Clinics that decline complex cases will report better outcomes than clinics that take them on. That does not make the second clinic worse — it may make it better. This is one reason to be sceptical of league tables.",
+          "Clinics that decline complex cases will report better outcomes than clinics that take them on. That does not make the second clinic worse. It may make it better. This is one reason to be sceptical of league tables.",
           "Where a national regulator publishes verified data, that is generally more reliable than self-reported figures on a clinic's own website.",
         ],
       },
@@ -333,7 +333,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Frozen transfers change the maths',
         body: [
-          "If a fresh transfer does not succeed but you have frozen embryos, a subsequent frozen embryo transfer costs far less than starting a new cycle. When comparing clinics, ask for the frozen transfer price too — it may matter more than the headline figure.",
+          "If a fresh transfer does not succeed but you have frozen embryos, a subsequent frozen embryo transfer costs far less than starting a new cycle. When comparing clinics, ask for the frozen transfer price too. It may matter more than the headline figure.",
         ],
       },
     ],
@@ -363,7 +363,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Plan the monitoring',
         body: [
-          "Many people do their early monitoring at home and travel for the final stretch and retrieval. This can cut the trip considerably — but it only works if both clinics agree to coordinate.",
+          "Many people do their early monitoring at home and travel for the final stretch and retrieval. This can cut the trip considerably, but it only works if both clinics agree to coordinate.",
           "Confirm in advance that your local clinic will do the scans and blood work, that the destination clinic will accept them, and who is actually making protocol decisions.",
         ],
       },
@@ -371,7 +371,7 @@ export const ARTICLES: Article[] = [
         heading: 'Think about follow-up',
         body: [
           "If something needs attention after you return home, who handles it? Ask what aftercare is included and how you reach the clinic afterwards.",
-          "Ask about language support too — you should be able to give informed consent in a language you are genuinely comfortable in.",
+          "Ask about language support too: you should be able to give informed consent in a language you are genuinely comfortable in.",
         ],
       },
       {
@@ -387,16 +387,16 @@ export const ARTICLES: Article[] = [
   {
     id: 'understanding-amh-fsh-afc',
     title: 'AMH, FSH and antral follicle count: what your results mean',
-    category: 'Fertility Testing',
+    category: 'Fertility testing',
     readTime: '7 min',
     excerpt:
-      'These three measures estimate ovarian reserve — roughly, how many eggs you have left. They say much less about egg quality, and nothing definitive about whether you can conceive.',
+      'These three measures estimate ovarian reserve: roughly, how many eggs you have left. They say much less about egg quality, and nothing definitive about whether you can conceive.',
     sections: [
       {
         heading: 'What these tests measure',
         body: [
           "AMH is a hormone produced by developing follicles, and it correlates with the size of your remaining egg pool. FSH is the hormone that stimulates follicle development; higher levels can suggest the body is working harder to recruit follicles. Antral follicle count is an ultrasound count of visible small follicles at the start of a cycle.",
-          "Together they give a reasonable picture of ovarian reserve — quantity.",
+          "Together they give a reasonable picture of ovarian reserve, meaning quantity.",
         ],
       },
       {
@@ -425,7 +425,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'home-tests-vs-clinic',
     title: 'At-home fertility tests versus clinic testing',
-    category: 'Fertility Testing',
+    category: 'Fertility testing',
     readTime: '5 min',
     excerpt:
       'Home kits are cheaper and more convenient, and they genuinely measure real hormones. What they cannot do is examine your anatomy or interpret results in context.',
@@ -440,14 +440,14 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What they cannot tell you',
         body: [
-          "They cannot perform an ultrasound. That rules out antral follicle count, and it rules out identifying fibroids, polyps, cysts or structural issues — any of which can matter a great deal.",
+          "They cannot perform an ultrasound. That rules out antral follicle count, and it rules out identifying fibroids, polyps, cysts or structural issues, any of which can matter a great deal.",
           "They also cannot assess fallopian tubes, and they do not assess a partner's fertility unless you buy a separate semen analysis.",
         ],
       },
       {
         heading: 'Interpretation is the real gap',
         body: [
-          "A number without context is easy to misread in both directions — frightening yourself over a result that is fine for your age, or being falsely reassured by one that needs following up.",
+          "A number without context is easy to misread in both directions: frightening yourself over a result that is fine for your age, or being falsely reassured by one that needs following up.",
           "Some providers include a clinician consultation with results. If you are choosing between kits, that is worth more than a few extra biomarkers.",
         ],
       },
@@ -463,7 +463,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'when-to-get-checked',
     title: 'When to get your fertility checked, and what to ask for',
-    category: 'Fertility Testing',
+    category: 'Fertility testing',
     readTime: '5 min',
     excerpt:
       'There is no universal right moment, but there are clear signals that make testing worthwhile sooner rather than later.',
@@ -484,13 +484,13 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Testing when you are not trying yet',
         body: [
-          "Plenty of people test simply to inform planning — deciding whether to freeze eggs, or how much flexibility they realistically have. That is a legitimate reason, provided you go in understanding what the results can and cannot tell you.",
+          "Plenty of people test simply to inform planning: deciding whether to freeze eggs, or how much flexibility they realistically have. That is a legitimate reason, provided you go in understanding what the results can and cannot tell you.",
         ],
       },
       {
         heading: 'What to ask for',
         body: [
-          "A reasonable baseline usually includes ovarian reserve markers and a pelvic ultrasound. If you have a male partner, a semen analysis should be part of the first round — male factor is involved in a substantial share of cases, and it is a simpler test than most of the female workup.",
+          "A reasonable baseline usually includes ovarian reserve markers and a pelvic ultrasound. If you have a male partner, a semen analysis should be part of the first round. Male factor is involved in a substantial share of cases, and it is a simpler test than most of the female workup.",
           "Ask for your actual numbers, not just a verbal 'all normal'. You will want them if you seek a second opinion or compare clinics later.",
         ],
       },
@@ -501,7 +501,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'lgbtq-family-building',
     title: 'Routes and costs for LGBTQ+ family building',
-    category: 'Costs & Planning',
+    category: 'Costs & planning',
     readTime: '7 min',
     excerpt:
       'The path to parenthood differs by couple and by country, and so does the cost. An overview of the main routes and the expenses that come with each.',
@@ -509,7 +509,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'The main routes',
         body: [
-          "For female couples, common routes include intrauterine insemination with donor sperm, IVF with donor sperm, and reciprocal IVF — where one partner provides the eggs and the other carries the pregnancy.",
+          "For female couples, common routes include intrauterine insemination with donor sperm, IVF with donor sperm, and reciprocal IVF, where one partner provides the eggs and the other carries the pregnancy.",
           "For male couples, family building generally involves an egg donor and a gestational surrogate, which is the most complex and expensive route and the most tightly regulated.",
           "Single parents by choice follow overlapping paths depending on which gametes are needed.",
         ],
@@ -531,7 +531,7 @@ export const ARTICLES: Article[] = [
         heading: 'Legal costs are not optional',
         body: [
           "Parental rights are not automatic in every jurisdiction, particularly with surrogacy or where only one partner is genetically related. Legal advice and parental orders are a real line item, and skipping them creates risk rather than savings.",
-          "Get advice specific to where you live and where treatment happens — they may be different places with different rules.",
+          "Get advice specific to where you live and where treatment happens. They may be different places with different rules.",
         ],
       },
       {
@@ -546,7 +546,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'fertility-medication-costs',
     title: 'Fertility medication: why costs vary so much',
-    category: 'Costs & Planning',
+    category: 'Costs & planning',
     readTime: '5 min',
     excerpt:
       'Medication is usually the least predictable part of a quote. What drives the variation, and where there is legitimate room to reduce it.',
@@ -568,7 +568,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Reasonable ways to reduce cost',
         body: [
-          "Ask whether your protocol has a lower-cost equivalent with comparable evidence. Ask about leftover medication from a cancelled cycle — sometimes it can be used later. Check whether any part is covered by insurance even when the cycle itself is not.",
+          "Ask whether your protocol has a lower-cost equivalent with comparable evidence. Ask about leftover medication from a cancelled cycle. Sometimes it can be used later. Check whether any part is covered by insurance even when the cycle itself is not.",
           "Be cautious about buying medication through unofficial channels. Storage conditions matter for these drugs, and the saving is not worth the risk to your cycle.",
         ],
       },
@@ -583,22 +583,22 @@ export const ARTICLES: Article[] = [
   {
     id: 'employer-fertility-benefits',
     title: 'Does your employer or insurer cover fertility? What to check',
-    category: 'Costs & Planning',
+    category: 'Costs & planning',
     readTime: '6 min',
     excerpt:
-      'A growing number of UK employers and insurers help with the cost of fertility testing, egg freezing or IVF — but it is far from universal and the detail varies enormously. How to find out what you are actually entitled to.',
+      'A growing number of UK employers and insurers help with the cost of fertility testing, egg freezing or IVF, but it is far from universal and the detail varies enormously. How to find out what you are actually entitled to.',
     sections: [
       {
         heading: 'It is worth checking before you pay',
         body: [
           'Fertility benefits at work have grown quickly in the UK, but they are still patchy. Some employers offer a dedicated fertility allowance or fund; some route it through private medical insurance; some offer nothing. Two people at similar-sized companies can have completely different cover.',
-          'Because it varies so much, the only reliable answer comes from your own employer and your own policy documents — not from a general rule. It is worth five minutes with HR before you commit to a cost this size.',
+          'Because it varies so much, the only reliable answer comes from your own employer and your own policy documents, not from a general rule. It is worth five minutes with HR before you commit to a cost this size.',
         ],
       },
       {
         heading: 'What cover tends to look like, by type',
         body: [
-          'Fertility testing is the most commonly covered, because it is the cheapest — sometimes through a health cash plan, an employee health screening benefit, or your GP on the NHS.',
+          'Fertility testing is the most commonly covered, because it is the cheapest, sometimes through a health cash plan, an employee health screening benefit, or your GP on the NHS.',
           'Egg freezing is increasingly offered as a standalone benefit, often as a capped allowance or a set number of cycles, sometimes via a specialist fertility-benefits provider rather than standard insurance.',
           'IVF is the most valuable and the least consistently covered. Standard private medical insurance frequently excludes it, or covers only investigation and not treatment, so an employer scheme that explicitly includes cycles is the thing to look for.',
         ],
@@ -608,29 +608,29 @@ export const ARTICLES: Article[] = [
         body: [
           'Ask HR or your benefits platform three direct questions: is there any fertility benefit at all; does it cover testing, egg freezing and IVF or only some of these; and is it delivered through insurance, a flexible-benefits allowance, or a dedicated fertility provider.',
           'Then read the policy wording, not just the summary. Look for caps (a maximum amount or number of cycles), eligibility (waiting periods, whether partners or single people qualify, how a couple is defined), and exclusions (pre-existing conditions, age limits, or treatment abroad).',
-          'If cover runs through private medical insurance, check whether it pays for treatment or only for diagnosis — the two are often confused, and the difference is thousands of pounds.',
+          'If cover runs through private medical insurance, check whether it pays for treatment or only for diagnosis. The two are often confused, and the difference is thousands of pounds.',
         ],
       },
       {
         heading: 'Named providers worth asking your HR about',
         body: [
-          'A growing number of UK employers deliver fertility benefits through a dedicated provider rather than through standard health insurance. Three come up most — and they are not the same kind of benefit, which is the important part to check.',
-          'Carrot (get-carrot.com) is a family-building benefit that can fund or reimburse treatment — fertility testing, egg, sperm and embryo freezing, IVF, adoption and surrogacy — alongside guidance; it typically suggests lower-cost options first. Fertifa (fertifa.com) is a UK reproductive-health provider that similarly combines clinical support with reimbursement or financing for treatment such as egg freezing and IVF.',
-          'Peppy (peppy.health) is different: it provides fertility guidance, specialist clinician access and emotional support — genuinely useful, but it does not fund treatment. So "we offer Peppy" is not the same as "we pay for IVF". Ask which type your employer offers, and exactly what it pays for.',
+          'A growing number of UK employers deliver fertility benefits through a dedicated provider rather than through standard health insurance. Three come up most, and they are not the same kind of benefit, which is the important part to check.',
+          'Carrot (get-carrot.com) is a family-building benefit that can fund or reimburse treatment (fertility testing, egg, sperm and embryo freezing, IVF, adoption and surrogacy) alongside guidance; it typically suggests lower-cost options first. Fertifa (fertifa.com) is a UK reproductive-health provider that similarly combines clinical support with reimbursement or financing for treatment such as egg freezing and IVF.',
+          'Peppy (peppy.health) is different: it provides fertility guidance, specialist clinician access and emotional support: genuinely useful, but it does not fund treatment. So "we offer Peppy" is not the same as "we pay for IVF". Ask which type your employer offers, and exactly what it pays for.',
         ],
       },
       {
         heading: 'Check the NHS route in parallel',
         body: [
           'Before assuming you will pay privately, check NHS-funded eligibility where you live. Criteria and the number of funded cycles are set locally by your Integrated Care Board and vary considerably across the UK.',
-          'Employer or insurer cover can sit alongside NHS funding — for example, funding a further private cycle after NHS cycles are used, or covering egg freezing that the NHS would not.',
+          'Employer or insurer cover can sit alongside NHS funding, for example funding a further private cycle after NHS cycles are used, or covering egg freezing that the NHS would not.',
         ],
       },
       {
         heading: 'Confirm coverage in writing before you book',
         body: [
           'Whatever you are told verbally, get the specifics in writing: what is covered, up to what limit, what pre-authorisation is needed, and which clinics qualify. Some schemes only pay at particular clinics or require approval before you start.',
-          'Coverage details change, and every scheme is different — always confirm with your employer or insurer directly rather than relying on a general guide like this one.',
+          'Coverage details change, and every scheme is different. Always confirm with your employer or insurer directly rather than relying on a general guide like this one.',
         ],
       },
     ],
@@ -641,11 +641,11 @@ type Category = Article['category'];
 
 /** URL slug for each guide category: /guides/<slug> and /guides/<slug>/<article id>. */
 export const CATEGORY_SLUGS: Record<Category, string> = {
-  'Egg Freezing': 'egg-freezing',
-  'Embryo Freezing': 'embryo-freezing',
+  'Egg freezing': 'egg-freezing',
+  'Embryo freezing': 'embryo-freezing',
   IVF: 'ivf',
-  'Fertility Testing': 'fertility-testing',
-  'Costs & Planning': 'costs-and-planning',
+  'Fertility testing': 'fertility-testing',
+  'Costs & planning': 'costs-and-planning',
 };
 
 const CATEGORIES = Object.keys(CATEGORY_SLUGS) as Category[];
@@ -689,7 +689,7 @@ export function GuideArticle() {
         </span>
       </div>
 
-      <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink mb-6 leading-tight">{article.title}</h1>
+      <h1 className="font-display text-3xl md:text-5xl text-ink mb-6 leading-tight text-balance">{article.title}</h1>
       <p className="text-lg md:text-xl text-muted-ink leading-relaxed mb-10">{article.excerpt}</p>
 
       <article className="space-y-10">
@@ -709,7 +709,7 @@ export function GuideArticle() {
 
       <div className="glass rounded-2xl p-6 mt-12 space-y-3 text-sm text-muted-ink leading-relaxed">
         <p>
-          This article is general educational information, not medical advice. Fertility care is highly individual —
+          This article is general educational information, not medical advice. Fertility care is highly individual, so
           always discuss your own situation with a qualified clinician before making decisions about treatment.
         </p>
         <GuidelinesNote />
@@ -737,11 +737,11 @@ export function Resources() {
     <div>
       <div className="max-w-2xl mb-10">
         <Eyebrow>Resources</Eyebrow>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-ink mb-5">
+        <h1 className="font-display text-4xl md:text-6xl text-ink mb-5 leading-tight text-balance">
           {category ? `${category} guides` : 'Understand your options'}
         </h1>
         <p className="text-lg text-muted-ink leading-relaxed">
-          Plain-language guides to treatments, tests and what they really cost — written to help you ask better
+          Plain-language guides to treatments, tests and what they really cost, written to help you ask better
           questions and compare clinics properly.
         </p>
       </div>

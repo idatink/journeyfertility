@@ -32,12 +32,12 @@ export const FAQS: Faq[] = [
   {
     question: 'How does JourneyFertility work?',
     answer:
-      'We break clinic quotes into their real line items — treatment, medication, storage and extras — so you can compare like with like. Search by treatment, location and budget, then see the full cost of each option in one place.',
+      'We break clinic quotes into their real line items (treatment, medication, storage and extras) so you can compare like with like. Search by treatment, location and budget, then see the full cost of each option in one place.',
   },
   {
     question: 'How can I find the most affordable fertility clinic using JourneyFertility?',
     answer:
-      'Filter by treatment, region and budget, and compare the full all-in cost of each clinic — including medication, storage and extras, not just the headline fee.',
+      'Filter by treatment, region and budget, and compare the full all-in cost of each clinic, including medication, storage and extras, not just the headline fee.',
   },
   {
     question: 'Do I book my treatment directly with JourneyFertility?',
@@ -55,14 +55,14 @@ export const FAQS: Faq[] = [
       'We show you a complete breakdown of costs including consultation, procedures, medications, storage fees, and any additional services.',
   },
   {
-    question: 'What is a Success Rate?',
+    question: 'What is a success rate?',
     answer:
       'Success rates show the percentage of successful pregnancies or viable embryos from treatments at each clinic. We provide transparent data to help you make informed choices.',
   },
   {
     question: 'Where do the prices and success rates come from?',
     answer:
-      "Prices come from each clinic's own published price list where they publish one; clinics that don't publish show 'request a quote' rather than a made-up figure, and medications are always quoted separately. For success rates we link to each clinic's verified results on the HFEA register — the UK regulator's own figures — rather than reproduce them ourselves.",
+      "Prices come from each clinic's own published price list where they publish one; clinics that don't publish show 'request a quote' rather than a made-up figure, and medications are always quoted separately. For success rates we link to each clinic's verified results on the HFEA register (the UK regulator's own figures) rather than reproduce them ourselves.",
   },
 ];
 
@@ -82,7 +82,7 @@ export const FOOTER_NAV: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: 'FAQs & support', to: '/faqs', live: true },
       { label: 'Contact us', to: '/contact', live: true },
-      { label: 'Log in', to: '/sign-in', live: false },
+      { label: 'Sign in', to: '/sign-in', live: false },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const FOOTER_NAV: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: 'About us', to: '/about', live: true },
       { label: 'Careers', to: '/careers', live: false },
-      { label: 'Partner clinics', to: '/partner-clinics', live: false },
+      { label: 'For clinics', to: '/for-clinics', live: true },
     ],
   },
   {

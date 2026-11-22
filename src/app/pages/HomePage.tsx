@@ -1,258 +1,281 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import {
-  Activity,
-  Building2,
-  ChevronDown,
-  ChevronRight,
-  HeartPulse,
-  PoundSterling,
-  Search,
-  Snowflake,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { Building2, ChevronDown, ChevronRight, PoundSterling } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { ServiceExplainer } from '../components/ServiceExplainer';
 import { TrustStrip } from '../components/TrustStrip';
-import { OPTIONS } from '../components/OptionsComparison';
 import { Eyebrow } from '../components/SiteChrome';
-import { CATEGORY_SLUGS } from '../components/Resources';
 import { REAL_CLINICS } from '../data/clinics';
-import { BUDGET_OPTIONS, FROM_LEGACY, type LegacyService } from '../lib/search';
+import {
+  BUDGET_OPTIONS,
+  SEARCH_SERVICES,
+  SERVICE_CTAS,
+  SERVICE_LABELS,
+  TO_LEGACY,
+  type SearchService,
+} from '../lib/search';
 import { FAQS, SITE } from '../lib/site';
-import heroImage from '../../assets/hero.jpg';
 import story1 from '../../assets/photos/story-1.jpg';
 import story4 from '../../assets/photos/story-4.jpg';
 // Neutral covers for the testing and IVF cards: no babies, children or pregnancy.
 import testingCover from '../../assets/photos/resource-fertility-testing.jpg';
 import ivfCover from '../../assets/photos/resource-ivf.jpg';
 
-const CONFIDENCE_WORDS = ['clarity', 'confidence', 'calm', 'control', 'certainty', 'support'];
-
-const SERVICE_TABS: { id: LegacyService; label: string }[] = [
-  { id: 'egg-freezing', label: 'Egg Freezing' },
-  { id: 'embryo', label: 'Embryo Freezing' },
-  { id: 'ivf', label: 'IVF Treatment' },
-  { id: 'fertility', label: 'Fertility Testing' },
-];
-
-const CLINIC_COMPARE = {
-  heading: 'Compare clinics and their all-in costs',
-  sub: 'Pick a service, then narrow by clinic and budget. Real UK clinics, each shown with its own published price where the clinic publishes one.',
+/** Stable paths so index.html can preload the hero before any JavaScript runs. */
+const HERO = {
+  avif: '/hero/hero-400.avif 400w, /hero/hero-736.avif 736w',
+  webp: '/hero/hero-400.webp 400w, /hero/hero-736.webp 736w',
+  jpg: '/hero/hero-400.jpg 400w, /hero/hero-736.jpg 736w',
 };
-const COMPARE_META: Record<LegacyService, { heading: string; sub: string }> = {
-  'egg-freezing': CLINIC_COMPARE,
-  embryo: CLINIC_COMPARE,
-  ivf: CLINIC_COMPARE,
-  fertility: {
-    heading: 'Compare fertility tests and clinic checks',
-    sub: 'Start with an at-home test kit or a clinic check. Real UK providers, each shown with its own published price.',
-  },
-};
+const HERO_SIZES = '(min-width: 1024px) 40vw, 100vw';
 
-const SERVICE_NAMES: Record<LegacyService, string> = {
-  fertility: 'fertility testing',
-  'egg-freezing': 'egg freezing',
-  embryo: 'embryo freezing',
-  ivf: 'IVF',
-};
-
-const optionFor = (s: LegacyService) => OPTIONS.find((o) => o.service === s)!;
-
-/** One chooser card per service, plus "Not sure yet", which leads to the self-assessment. */
-const STAGES: {
+/** Life phases for the "Where are you right now?" picker. Each line leads to one comparison. */
+const PHASES: {
   id: string;
-  service: LegacyService | null;
-  /** Shown as "From age 18" on the service cards: these routes are open to adults of any age. */
-  fromAge: number | null;
-  icon: typeof Activity;
-  statement: string;
+  title: string;
+  description: string;
+  lines: { text: string; service: SearchService }[];
 }[] = [
   {
-    id: 'testing',
-    service: 'fertility',
-    fromAge: 18,
-    icon: Activity,
-    statement: "I'm not sure about kids yet — but I want to check where I stand.",
+    id: 'planning',
+    title: 'Curious or planning ahead',
+    description: 'Not trying yet, but you want to know where you stand or keep your options open.',
+    lines: [
+      { text: "I'm not sure about kids yet, but I want to check where I stand.", service: 'fertility_testing' },
+      { text: 'I might freeze my eggs someday.', service: 'fertility_testing' },
+      { text: "I'm single and want to keep my options open.", service: 'fertility_testing' },
+      { text: 'I want kids, just not right now.', service: 'egg_freezing' },
+    ],
   },
-  { id: 'eggs', service: 'egg-freezing', fromAge: 18, icon: Snowflake, statement: 'I want kids — just not right now.' },
   {
-    id: 'embryo',
-    service: 'embryo',
-    fromAge: 18,
-    icon: HeartPulse,
-    statement: 'I want more kids and to freeze embryos — and keep an eye on my hormones.',
+    id: 'ready',
+    title: 'Ready now',
+    description: "You're trying for a baby, or ready to start treatment.",
+    lines: [
+      { text: "We've been trying for a baby without success.", service: 'ivf' },
+      { text: "We're a same-sex couple ready to start our family.", service: 'ivf' },
+    ],
   },
-  { id: 'ivf', service: 'ivf', fromAge: 18, icon: Users, statement: "We've been trying for a baby without success." },
-  { id: 'unsure', service: null, fromAge: null, icon: Sparkles, statement: "I'm not sure which option is right for me yet." },
+  {
+    id: 'growing',
+    title: 'Growing your family',
+    description: 'You have children already, or you are planning for more.',
+    lines: [
+      { text: "I'd love to have more kids soon.", service: 'ivf' },
+      { text: "We have a child, but a second isn't happening.", service: 'ivf' },
+      { text: 'I want more kids and to freeze embryos, and keep an eye on my hormones.', service: 'embryo_freezing' },
+    ],
+  },
 ];
 
-/** Guide entry points. The images are illustrative and make no claim about the people in them. */
+/** Guide entry points. The images are decorative and make no claim about anyone in them. */
 const GUIDE_TOPICS = [
-  { label: 'Thinking about freezing your eggs', category: 'Egg Freezing', image: story1 },
-  { label: 'Understanding your fertility', category: 'Fertility Testing', image: testingCover },
-  { label: 'Considering IVF', category: 'IVF', image: ivfCover },
-  { label: 'Working out what it costs', category: 'Costs & Planning', image: story4 },
+  { label: 'Thinking about freezing your eggs', to: '/guides/egg-freezing', image: story1 },
+  { label: 'Understanding your fertility', to: '/guides/fertility-testing', image: testingCover },
+  { label: 'Considering IVF', to: '/guides/ivf', image: ivfCover },
+  { label: 'Working out what it costs', to: '/guides/costs-and-planning', image: story4 },
 ] as const;
 
-function usePrefersReducedMotion() {
-  const [reduce, setReduce] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => setReduce(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return reduce;
-}
+/** The three most-asked questions; the rest live on /faqs. */
+const HOME_FAQS = [0, 3, 6].map((i) => FAQS[i]);
 
-/** Decorative: screen readers get the full sentence from a visually hidden span instead. */
-function RotatingWord() {
-  const reduceMotion = usePrefersReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [show, setShow] = useState(true);
+const searchUrl = (service: SearchService, extra: Record<string, string> = {}) =>
+  `/search?${new URLSearchParams({ service, ...extra })}`;
 
-  useEffect(() => {
-    if (reduceMotion) {
-      setIndex(0);
-      setShow(true);
-      return;
-    }
-    let fade: ReturnType<typeof setTimeout>;
-    const interval = setInterval(() => {
-      setShow(false);
-      fade = setTimeout(() => {
-        setIndex((prev) => (prev + 1) % CONFIDENCE_WORDS.length);
-        setShow(true);
-      }, 350);
-    }, 2400);
-    return () => {
-      clearInterval(interval);
-      clearTimeout(fade);
-    };
-  }, [reduceMotion]);
-
+function PhaseLines({ phase }: { phase: (typeof PHASES)[number] }) {
   return (
-    <span
-      className={`grain inline-flex justify-center min-w-[5.5ch] bg-blush text-ink font-bold px-2 rounded-md motion-safe:transition-all motion-safe:duration-300 ${
-        show ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
-      }`}
-    >
-      {CONFIDENCE_WORDS[index]}
-    </span>
-  );
-}
-
-function ServiceTabs({ value, onChange, label }: { value: LegacyService; onChange: (s: LegacyService) => void; label: string }) {
-  return (
-    <div role="group" aria-label={label} className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white/50">
-      {SERVICE_TABS.map((s) => {
-        const active = value === s.id;
-        return (
-          <button
-            key={s.id}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange(s.id)}
-            className={`sm:flex-1 min-h-11 text-sm font-semibold px-3 py-2.5 rounded-xl transition-colors ${
-              active ? 'bg-ink text-white shadow-sm' : 'text-ink hover:bg-white/70'
-            }`}
+    <ul className="divide-y divide-ink/10">
+      {phase.lines.map((line) => (
+        <li key={line.text} className="py-3 first:pt-0 last:pb-0">
+          <p className="text-ink leading-snug mb-1">&ldquo;{line.text}&rdquo;</p>
+          <Link
+            to={searchUrl(line.service)}
+            className="inline-flex items-center gap-1 min-h-11 text-sm font-semibold text-peach-deep hover:underline"
           >
-            {s.label}
-          </button>
-        );
-      })}
-    </div>
+            {SERVICE_CTAS[line.service]}
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Desktop: a vertical list of phases (circles on a thin line) with the selected phase on the
+ * right, using the tabs pattern with arrow-key support. Mobile: an accordion.
+ */
+function StagePicker() {
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const uid = useId();
+
+  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
+    const next =
+      e.key === 'ArrowDown' ? (i + 1) % PHASES.length : e.key === 'ArrowUp' ? (i - 1 + PHASES.length) % PHASES.length : null;
+    if (next === null) return;
+    e.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  return (
+    <>
+      {/* Desktop */}
+      <div className="hidden lg:grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 items-start">
+        <div role="tablist" aria-orientation="vertical" aria-label="Life stages" className="relative">
+          <span className="absolute left-[11px] top-6 bottom-6 w-px bg-ink/15" aria-hidden="true" />
+          {PHASES.map((p, i) => {
+            const selected = i === active;
+            return (
+              <button
+                key={p.id}
+                ref={(el) => (tabRefs.current[i] = el)}
+                type="button"
+                role="tab"
+                id={`${uid}-tab-${p.id}`}
+                aria-selected={selected}
+                aria-controls={`${uid}-panel`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => onKeyDown(e, i)}
+                className="relative w-full flex items-center gap-4 min-h-14 py-3 text-left rounded-md"
+              >
+                <span
+                  className={`relative z-10 shrink-0 w-6 h-6 rounded-full border-2 transition-colors ${
+                    selected ? 'bg-peach-deep border-peach-deep' : 'bg-stone border-ink/30'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className={`font-display text-2xl ${selected ? 'text-ink' : 'text-muted-ink'}`}>{p.title}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div
+          role="tabpanel"
+          id={`${uid}-panel`}
+          aria-labelledby={`${uid}-tab-${PHASES[active].id}`}
+          className="glass rounded-2xl p-8"
+        >
+          <p className="text-lg text-muted-ink leading-relaxed mb-5">{PHASES[active].description}</p>
+          <PhaseLines phase={PHASES[active]} />
+        </div>
+      </div>
+
+      {/* Mobile */}
+      <div className="lg:hidden relative">
+        <span className="absolute left-[11px] top-6 bottom-6 w-px bg-ink/15" aria-hidden="true" />
+        {PHASES.map((p, i) => {
+          const expanded = open === i;
+          return (
+            <div key={p.id} className="relative">
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={`${uid}-acc-${p.id}`}
+                onClick={() => setOpen(expanded ? null : i)}
+                className="w-full flex items-center gap-4 min-h-14 py-2 text-left rounded-md"
+              >
+                <span
+                  className={`relative z-10 shrink-0 w-6 h-6 rounded-full border-2 ${
+                    expanded ? 'bg-peach-deep border-peach-deep' : 'bg-stone border-ink/30'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="font-display text-2xl text-ink flex-1">{p.title}</span>
+                <ChevronDown
+                  className={`w-5 h-5 shrink-0 text-muted-ink transition-transform motion-reduce:transition-none ${expanded ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {expanded && (
+                <div id={`${uid}-acc-${p.id}`} className="pl-10 pb-4">
+                  <p className="text-muted-ink leading-relaxed mb-3">{p.description}</p>
+                  <PhaseLines phase={p} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/** Original single-line drawing for the closing call to action: a path rising towards a sun. */
+function PathIllustration({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 240 120" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M4 108c34 0 46-22 74-22s34 18 58 18 30-30 54-46 36-14 46-14"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <circle cx="196" cy="30" r="14" stroke="currentColor" strokeWidth="2" />
+      <path d="M196 6v6M220 30h-6M213 13l-4 4M179 13l4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
 
 export function HomePage() {
   const navigate = useNavigate();
-  const reduceMotion = usePrefersReducedMotion();
-  const [serviceType, setServiceType] = useState<LegacyService>('egg-freezing');
+  const [service, setService] = useState<SearchService>('fertility_testing');
   const [clinic, setClinic] = useState('all');
   const [budget, setBudget] = useState('all');
   const [openFaq, setOpenFaq] = useState<Record<number, boolean>>({});
   const [topicIndex, setTopicIndex] = useState(0);
-  const stagesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = 'JourneyFertility | Non-profit fertility guide and UK clinic comparison';
+    document.title = 'JourneyFertility | Your fertility, at every stage of life';
   }, []);
 
   // A budget or clinic chosen for one service means nothing for another.
   useEffect(() => {
     setBudget('all');
     setClinic('all');
-  }, [serviceType]);
-
-  const searchUrl = (s: LegacyService, extra: Record<string, string> = {}) =>
-    `/search?${new URLSearchParams({ service: FROM_LEGACY[s], ...extra })}`;
+  }, [service]);
 
   const runCompare = () => {
     const extra: Record<string, string> = {};
     if (clinic !== 'all') extra.clinic = clinic;
     if (budget !== 'all') extra.max_budget = budget;
-    navigate(searchUrl(serviceType, extra));
+    navigate(searchUrl(service, extra));
   };
 
-  const scrollStages = (dir: 1 | -1) => {
-    const el = stagesRef.current;
-    if (!el) return;
-    const card = el.querySelector('li');
-    el.scrollBy({ left: ((card?.offsetWidth ?? 284) + 16) * dir, behavior: reduceMotion ? 'auto' : 'smooth' });
-  };
-
-  const sentence = 'Navigate your fertility journey without the anxiety, with clarity.';
+  const h2 = 'font-display text-4xl md:text-5xl text-ink leading-tight mb-3 text-balance';
 
   return (
     <>
       {/* Hero */}
-      <section className="mb-12 md:mb-20 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center" aria-labelledby="hero-heading">
+      <section className="mb-10 md:mb-24 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center" aria-labelledby="hero-heading">
         <div>
-          <Eyebrow className="mb-3">Non-profit fertility guide &amp; clinic comparison</Eyebrow>
-          <h1 id="hero-heading" className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink mb-4">
-            Your fertility options. One simple search.
+          <Eyebrow>Non-profit fertility guidance and clinic comparison for women in the UK</Eyebrow>
+          <h1 id="hero-heading" className="font-display text-5xl sm:text-6xl lg:text-7xl text-ink leading-[1.02] mb-5 text-balance">
+            Your fertility, at every stage of life.
           </h1>
-          <p className="text-lg md:text-2xl text-muted-ink max-w-2xl leading-relaxed mb-3">
-            <span className="visually-hidden">{sentence}</span>
-            <span aria-hidden="true">
-              Navigate your fertility journey without the anxiety — with <RotatingWord />
-            </span>
-          </p>
-          <p className="text-sm md:text-base text-muted-ink max-w-xl leading-relaxed mb-5">
-            A non-profit built by {SITE.founder}. Guidance based on the UK&rsquo;s official healthcare guidelines.{' '}
-            <Link to="/nhs" className="hit-area font-semibold text-peach-deep underline underline-offset-2">
-              See what you can get on the NHS
-            </Link>
+          <p className="text-lg md:text-xl text-muted-ink max-w-xl leading-relaxed mb-6">
+            Whether you&rsquo;re curious, planning ahead or ready now, see your options, real all-in costs and HFEA
+            success rates in one place.
           </p>
 
-          <form
-            role="search"
-            aria-label="Search clinics"
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate(searchUrl(serviceType));
-            }}
-          >
-            <ServiceTabs value={serviceType} onChange={setServiceType} label="Choose a service" />
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-3">
-              <Button type="submit" className="h-12 px-8 bg-blush hover:bg-peach text-ink font-semibold text-base">
-                <Search className="w-4 h-4 mr-2" aria-hidden="true" />
-                Search clinics
-              </Button>
-              <p className="text-sm text-muted-ink">Free, no account, no pressure</p>
-            </div>
-          </form>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="#stage"
+              className="inline-flex items-center justify-center min-h-12 px-7 rounded-full bg-blush hover:bg-peach text-ink font-semibold"
+            >
+              Find your starting point
+            </a>
+            <a href="#compare" className="inline-flex items-center min-h-11 font-semibold text-ink underline underline-offset-4">
+              Compare clinics
+            </a>
+          </div>
 
-          {/* How it works: informational steps, not controls */}
-          <ol className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-2" aria-label="How it works">
-            {['Search & compare', 'See true all-in costs', 'Book with the clinic'].map((label, i) => (
+          <ol className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="How it works">
+            {['Find your stage', 'Understand your options', 'Compare clinics and costs'].map((label, i) => (
               <li key={label} className="flex items-center gap-2">
                 <span
                   className="w-6 h-6 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center"
@@ -264,136 +287,95 @@ export function HomePage() {
               </li>
             ))}
           </ol>
-        </div>
 
-        <div className="relative">
-          <ImageWithFallback
-            src={heroImage}
-            alt="A woman in the golden evening light, calm and hopeful about her fertility options"
-            className="w-full h-[320px] md:h-[460px] lg:h-[560px] object-cover object-[50%_22%] rounded-xl"
-            loading="eager"
-            decoding="async"
-            {...{ fetchpriority: 'high' }}
-          />
-          <div className="absolute bottom-4 left-4 grain glass-strong rounded-xl px-4 py-3">
-            <div className="text-sm font-semibold text-ink leading-tight">Real UK clinics</div>
-            <div className="text-xs text-muted-ink">published costs, side by side</div>
-          </div>
-        </div>
-      </section>
-
-      <div className="mb-12">
-        <TrustStrip />
-      </div>
-
-      {/* The one chooser */}
-      <section className="mb-16 md:mb-24" aria-labelledby="stages-heading">
-        <div className="flex items-end justify-between gap-6 mb-6">
-          <div className="max-w-2xl">
-            <Eyebrow>Start here</Eyebrow>
-            <h2 id="stages-heading" className="text-3xl md:text-4xl font-semibold tracking-tight text-ink mb-3">
-              Where are you right now?
-            </h2>
-            <p className="text-muted-ink text-lg leading-relaxed">
-              Everyone's journey looks different. Pick the line that sounds most like you and we'll tailor your search.
-            </p>
-          </div>
-          <div className="hidden sm:flex gap-2 shrink-0 pb-1">
-            <button
-              type="button"
-              aria-label="Previous situations"
-              onClick={() => scrollStages(-1)}
-              className="w-11 h-11 rounded-full glass flex items-center justify-center text-ink hover:bg-white/80 transition-colors"
-            >
-              <ChevronRight className="w-5 h-5 rotate-180" />
-            </button>
-            <button
-              type="button"
-              aria-label="More situations"
-              onClick={() => scrollStages(1)}
-              className="w-11 h-11 rounded-full glass flex items-center justify-center text-ink hover:bg-white/80 transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        <div
-          ref={stagesRef}
-          className="overflow-x-auto snap-x snap-mandatory pb-3 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <ul className="flex gap-4">
-            {STAGES.map((stage) => {
-              const Icon = stage.icon;
-              const option = stage.service ? optionFor(stage.service) : null;
-              const to = stage.service ? searchUrl(stage.service) : '/self-assessment';
-              const linkLabel = stage.service ? `Compare ${SERVICE_NAMES[stage.service]}` : 'Take the self-assessment';
-              return (
-                <li key={stage.id} className="snap-start shrink-0 w-[82vw] max-w-[300px] sm:w-[300px]">
-                  <Link
-                    to={to}
-                    className="group h-full flex flex-col text-left rounded-2xl border p-6 glass transition-all duration-200 motion-reduce:transition-none hover:-translate-y-0.5"
-                  >
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-full bg-sky/50 flex items-center justify-center text-peach-deep">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      {stage.fromAge && (
-                        <span className="text-xs font-semibold uppercase tracking-wide text-ink bg-sky px-3 py-1 rounded-full">
-                          From age {stage.fromAge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-lg text-ink leading-snug mb-4">&ldquo;{stage.statement}&rdquo;</p>
-                    <dl className="text-sm leading-snug space-y-2 mb-5 flex-1">
-                      {option ? (
-                        <>
-                          <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-muted-ink">Best if</dt>
-                            <dd className="text-ink">{option.bestIf}</dd>
-                          </div>
-                          <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-muted-ink">How it works</dt>
-                            <dd className="text-ink">{option.how}</dd>
-                          </div>
-                        </>
-                      ) : (
-                        <div>
-                          <dt className="text-xs font-semibold uppercase tracking-wide text-muted-ink">Best if</dt>
-                          <dd className="text-ink">You&rsquo;d like a few private questions to point you to a starting place.</dd>
-                        </div>
-                      )}
-                    </dl>
-                    <span className="flex items-center gap-1.5 text-sm font-semibold text-peach-deep">
-                      {linkLabel}
-                      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="mt-6 grid grid-cols-3 divide-x divide-ink/15 border-y border-ink/15 text-xs sm:text-sm text-ink">
+            <li className="py-3 pr-3">
+              <span className="block font-display text-2xl sm:text-3xl leading-none mb-1">{REAL_CLINICS.length}</span>
+              UK clinics compared
+            </li>
+            <li className="py-3 px-3">Prices from published clinic data</li>
+            <li className="py-3 pl-3">Success rates from the HFEA register</li>
           </ul>
         </div>
+
+        <picture>
+          <source type="image/avif" srcSet={HERO.avif} sizes={HERO_SIZES} />
+          <source type="image/webp" srcSet={HERO.webp} sizes={HERO_SIZES} />
+          <img
+            src="/hero/hero-736.jpg"
+            srcSet={HERO.jpg}
+            sizes={HERO_SIZES}
+            width={736}
+            height={1308}
+            alt="A woman in golden evening light, looking calm and hopeful"
+            decoding="async"
+            {...{ fetchpriority: 'high' }}
+            className="w-full max-h-[30vh] lg:max-h-[620px] object-cover object-[50%_22%] rounded-2xl"
+          />
+        </picture>
+      </section>
+
+      {/* Life stage */}
+      <section id="stage" className="scroll-mt-6 mb-10 md:mb-24" aria-labelledby="stage-heading">
+        <div className="max-w-2xl mb-8">
+          <Eyebrow>Your stage</Eyebrow>
+          <h2 id="stage-heading" className={h2}>
+            Where are you right <em>now</em>?
+          </h2>
+          <p className="text-muted-ink text-lg leading-relaxed">Pick the stage that sounds most like you.</p>
+        </div>
+        <StagePicker />
         <Link
           to="/self-assessment"
-          className="inline-flex items-center gap-1.5 min-h-11 mt-2 text-sm font-semibold text-peach-deep hover:underline"
+          className="inline-flex items-center gap-1.5 min-h-11 mt-4 font-semibold text-peach-deep hover:underline"
         >
-          Not sure? Take a 2-minute self-assessment
+          Not sure? Take the 2-minute self-assessment
           <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </Link>
       </section>
 
-      {/* Full compare */}
-      <section id="search" className="scroll-mt-6 mb-16" aria-labelledby="compare-heading">
-        <div className="glass rounded-2xl p-6 md:p-8 shadow-[var(--glass-shadow)]">
-          <Eyebrow>If you already know what you want</Eyebrow>
-          <h2 id="compare-heading" className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-1.5">
-            {COMPARE_META[serviceType].heading}
-          </h2>
-          <p className="text-muted-ink mb-6 max-w-xl">{COMPARE_META[serviceType].sub}</p>
+      <div className="mb-10 md:mb-24">
+        <TrustStrip />
+      </div>
 
-          <ServiceTabs value={serviceType} onChange={setServiceType} label="Choose a service to compare" />
-          <ServiceExplainer serviceType={serviceType} className="my-6" />
+      {/* Compare */}
+      <section id="compare" className="scroll-mt-6 mb-10 md:mb-24" aria-labelledby="compare-heading">
+        <div className="max-w-2xl mb-6">
+          <h2 id="compare-heading" className={h2}>
+            Find a clinic that fits your life and <em>budget</em>
+          </h2>
+          <p className="text-muted-ink text-lg leading-relaxed">
+            Where a clinic doesn&rsquo;t publish a price, we say so rather than estimate.
+          </p>
+        </div>
+
+        <div className="glass rounded-2xl p-5 md:p-8">
+          <div role="group" aria-label="Choose a service" className="grid grid-cols-2 sm:flex gap-1.5 p-1.5 rounded-2xl bg-white/50">
+            {SEARCH_SERVICES.map((s) => {
+              const active = s === service;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setService(s)}
+                  className={`sm:flex-1 min-h-11 text-sm font-semibold px-3 py-2.5 rounded-full transition-colors ${
+                    active ? 'bg-ink text-white' : 'text-ink hover:bg-white/70'
+                  }`}
+                >
+                  {SERVICE_LABELS[s]}
+                </button>
+              );
+            })}
+          </div>
+
+          <details className="group my-4 border-b border-ink/10">
+            <summary className="flex items-center justify-between gap-4 min-h-11 py-2 cursor-pointer list-none font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              How it works
+              <ChevronDown className="w-5 h-5 text-muted-ink transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+            </summary>
+            <ServiceExplainer serviceType={TO_LEGACY[service]} className="mb-4" />
+          </details>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -401,7 +383,7 @@ export function HomePage() {
                 Clinic
               </label>
               <div className="relative">
-                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-ink z-10 pointer-events-none" />
+                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-ink z-10 pointer-events-none" aria-hidden="true" />
                 <Select value={clinic} onValueChange={setClinic}>
                   <SelectTrigger id="search-clinic" className="pl-10 min-h-12 bg-white text-base">
                     <SelectValue placeholder="All clinics" />
@@ -412,7 +394,7 @@ export function HomePage() {
                       .sort((a, b) => a.clinicName.localeCompare(b.clinicName))
                       .map((c) => (
                         <SelectItem key={c.slug} value={c.slug}>
-                          {c.clinicName} &middot; {c.city}
+                          {c.clinicName}, {c.city}
                         </SelectItem>
                       ))}
                   </SelectContent>
@@ -424,14 +406,14 @@ export function HomePage() {
                 Budget
               </label>
               <div className="relative">
-                <PoundSterling className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-ink z-10 pointer-events-none" />
+                <PoundSterling className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-ink z-10 pointer-events-none" aria-hidden="true" />
                 <Select value={budget} onValueChange={setBudget}>
                   <SelectTrigger id="search-budget" className="pl-10 min-h-12 bg-white text-base">
                     <SelectValue placeholder="Any budget" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Any budget</SelectItem>
-                    {BUDGET_OPTIONS[FROM_LEGACY[serviceType]].map((b) => (
+                    {BUDGET_OPTIONS[service].map((b) => (
                       <SelectItem key={b} value={String(b)}>
                         Up to £{b.toLocaleString('en-GB')}
                       </SelectItem>
@@ -443,25 +425,21 @@ export function HomePage() {
           </div>
 
           <Button
-            className="w-full sm:w-auto mt-6 h-12 px-10 bg-blush hover:bg-peach text-ink font-semibold text-base"
+            className="w-full sm:w-auto mt-6 min-h-12 px-8 bg-blush hover:bg-peach text-ink font-semibold text-base"
             onClick={runCompare}
           >
-            <Search className="w-4 h-4 mr-2" aria-hidden="true" />
-            Search clinics
+            {SERVICE_CTAS[service]}
           </Button>
         </div>
       </section>
 
       {/* Guides */}
-      <section className="mb-16" aria-labelledby="guides-heading">
-        <div className="mb-6">
-          <h2 id="guides-heading" className="text-2xl md:text-4xl font-semibold tracking-tight text-ink mb-2">
-            Read up before you decide
+      <section className="mb-10 md:mb-24" aria-labelledby="guides-heading">
+        <div className="max-w-2xl mb-6">
+          <h2 id="guides-heading" className={h2}>
+            Understand your options <em>before</em> you decide
           </h2>
-          <p className="text-muted-ink text-sm md:text-base">
-            Plain-language guides to each option, what the numbers mean, and what it actually costs — so you can ask
-            better questions.
-          </p>
+          <p className="text-muted-ink text-lg leading-relaxed">Plain-language guides to each option and what it costs.</p>
         </div>
 
         {/* Four cards side by side from md up; on mobile the dots page through them. */}
@@ -473,23 +451,25 @@ export function HomePage() {
             {GUIDE_TOPICS.map((topic) => (
               <li key={topic.label} className="relative flex-shrink-0 w-full md:w-[calc(25%-12px)]">
                 <Link
-                  to={`/guides/${CATEGORY_SLUGS[topic.category]}`}
-                  className="relative block rounded-2xl overflow-hidden h-[400px] group text-left"
+                  to={topic.to}
+                  className="relative block rounded-2xl overflow-hidden h-[220px] md:h-[380px] group text-left"
                 >
-                  <ImageWithFallback
+                  <img
                     src={topic.image}
                     alt=""
+                    aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={600}
+                    height={760}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <div className="text-white/90 text-xs font-semibold uppercase tracking-wide mb-2">{topic.category}</div>
-                    <h3 className="text-white text-xl leading-snug mb-3">{topic.label}</h3>
+                    <h3 className="text-white text-xl leading-snug mb-2">{topic.label}</h3>
                     <span className="inline-flex items-center gap-1.5 text-white text-sm font-semibold">
                       Read the guide
-                      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </div>
                 </Link>
@@ -508,42 +488,61 @@ export function HomePage() {
               aria-current={topicIndex === idx ? 'true' : undefined}
               className="w-11 h-11 flex items-center justify-center rounded-full"
             >
-              <span
-                className={`block w-2 h-2 rounded-full transition-colors ${topicIndex === idx ? 'bg-ink' : 'bg-muted-ink/40'}`}
-              />
+              <span className={`block w-2 h-2 rounded-full ${topicIndex === idx ? 'bg-ink' : 'bg-muted-ink/40'}`} />
             </button>
           ))}
         </div>
-      </section>
 
-      {/* Why we built this */}
-      <section className="mb-16" aria-labelledby="why-heading">
-        <div className="glass rounded-2xl p-8 md:p-10 max-w-3xl">
-          <Eyebrow>Why we built this</Eyebrow>
-          <h2 id="why-heading" className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-3 text-balance">
-            Fertility care is hard enough. Finding it shouldn&rsquo;t be.
-          </h2>
-          <p className="text-muted-ink leading-relaxed mb-5">
-            I&rsquo;m {SITE.founder}. I built {SITE.name} as a non-profit because {SITE.founderReason}. Everything here
-            follows the UK&rsquo;s official healthcare guidelines.
-          </p>
-          <Link
-            to="/about"
-            className="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-peach-deep hover:gap-2.5 transition-all"
-          >
-            Read the full story
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
+        <Link
+          to="/resources/which-path"
+          className="inline-flex items-center gap-1.5 min-h-11 mt-2 font-semibold text-peach-deep hover:underline"
+        >
+          Not sure which path is right for you?
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* FAQ */}
-      <section className="mb-12" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" className="text-3xl font-semibold tracking-tight text-ink mb-8">
-          Finding fertility treatment with JourneyFertility
+      <section className="mb-10 md:mb-24" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className={h2}>
+          Questions people ask
         </h2>
-        <FaqList faqs={FAQS} open={openFaq} onToggle={(i) => setOpenFaq((p) => ({ ...p, [i]: !p[i] }))} />
+        <FaqList faqs={HOME_FAQS} open={openFaq} onToggle={(i) => setOpenFaq((p) => ({ ...p, [i]: !p[i] }))} />
+        <Link to="/faqs" className="inline-flex items-center gap-1.5 min-h-11 mt-2 font-semibold text-peach-deep hover:underline">
+          All questions
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
       </section>
+
+      {/* Closing call to action */}
+      <section className="glass rounded-2xl px-4 py-8 md:p-14 mb-8 text-center" aria-labelledby="closing-heading">
+        <PathIllustration className="w-24 md:w-52 mx-auto mb-3 text-peach-deep" />
+        <h2 id="closing-heading" className="font-display text-4xl md:text-6xl text-ink leading-tight mb-5">
+          Start where you are
+        </h2>
+        <div className="flex flex-wrap justify-center gap-2 md:gap-3">
+          <a
+            href="#stage"
+            className="inline-flex items-center justify-center min-h-12 px-4 md:px-7 rounded-full bg-blush hover:bg-peach text-ink text-sm md:text-base font-semibold"
+          >
+            Find your stage
+          </a>
+          <a
+            href="#compare"
+            className="inline-flex items-center justify-center min-h-12 px-4 md:px-7 rounded-full border border-ink/30 text-ink text-sm md:text-base font-semibold hover:bg-white/70"
+          >
+            Compare clinics
+          </a>
+        </div>
+      </section>
+
+      {/* Why we built this: one line */}
+      <p className="text-muted-ink leading-relaxed max-w-2xl">
+        I&rsquo;m {SITE.founder}, and I built {SITE.name} as a non-profit because {SITE.founderReason}.{' '}
+        <Link to="/about" className="inline-flex items-center min-h-11 font-semibold text-peach-deep hover:underline">
+          Read our story
+        </Link>
+      </p>
     </>
   );
 }
@@ -566,14 +565,14 @@ export function FaqList({
           {col.map((faq, j) => {
             const i = c === 0 ? j : half + j;
             return (
-              <div key={faq.question} className="border-b border-ink/15 mb-2">
+              <div key={faq.question} className="border-b border-ink/15">
                 <h3 className="text-base font-normal">
                   <button
                     type="button"
                     onClick={() => onToggle(i)}
                     aria-expanded={!!open[i]}
                     aria-controls={`faq-panel-${i}`}
-                    className="w-full min-h-11 py-2 flex items-center justify-between gap-4 text-left rounded-md"
+                    className="w-full min-h-11 py-3 flex items-center justify-between gap-4 text-left rounded-md"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown

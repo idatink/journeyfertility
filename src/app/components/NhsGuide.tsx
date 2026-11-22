@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Landmark } from 'lucide-react';
 import { NHS_BY_SERVICE, NHS_GENERAL, NHS_REVIEWED, type NhsGuide as Guide } from '../lib/nhs';
-import { SERVICE_LABELS, SERVICE_NAMES, type SearchService } from '../lib/search';
+import { SERVICE_CTAS, SERVICE_LABELS, type SearchService } from '../lib/search';
 
 function GuideBody({ guide }: { guide: Guide }) {
   return (
@@ -80,7 +80,7 @@ export function NhsGuideAll() {
               to={`/search?service=${service}`}
               className="inline-flex items-center min-h-11 font-semibold text-peach-deep hover:underline"
             >
-              Compare {SERVICE_NAMES[service]}
+              {SERVICE_CTAS[service]}
             </Link>
           </p>
         </section>

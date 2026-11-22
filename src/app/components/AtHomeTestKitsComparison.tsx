@@ -108,7 +108,7 @@ export function AtHomeTestKitsComparison() {
               Prices and panels are read from each provider's own product page
               (checked Jul 2026).
             </span>{' '}
-            A few secondary details — such as lab accreditation — are still being
+            A few secondary details, such as lab accreditation, are still being
             confirmed and are shown blank rather than estimated.
           </div>
         </div>
@@ -358,7 +358,7 @@ export function AtHomeTestKitsComparison() {
 
       <p className="text-xs text-muted-ink leading-relaxed max-w-3xl">
         Prices and panel contents are published by each provider and change without notice. Always
-        confirm on the provider's own site before buying. A test result is not a diagnosis — discuss
+        confirm on the provider's own site before buying. A test result is not a diagnosis. Discuss
         anything unexpected with a qualified clinician.
       </p>
 
@@ -439,7 +439,7 @@ export function AtHomeTestKitsComparison() {
                       <td className="sticky left-0 bg-stone z-10 p-3 font-semibold text-ink">Price</td>
                       {shortlisted.map((t) => (
                         <td key={t.id} className="p-3 border-l font-semibold text-ink whitespace-nowrap">
-                          {formatPrice(t) ?? <span className="text-gray-400">—</span>}
+                          {formatPrice(t) ?? <span className="text-muted-ink">Not stated</span>}
                         </td>
                       ))}
                     </tr>
@@ -447,7 +447,7 @@ export function AtHomeTestKitsComparison() {
                       <td className="sticky left-0 bg-white z-10 p-3 text-muted-ink font-medium">Sample</td>
                       {shortlisted.map((t) => (
                         <td key={t.id} className="p-3 border-l text-ink">
-                          {t.sampleType ? SAMPLE_LABEL[t.sampleType] : <span className="text-gray-400">—</span>}
+                          {t.sampleType ? SAMPLE_LABEL[t.sampleType] : <span className="text-muted-ink">Not stated</span>}
                         </td>
                       ))}
                     </tr>
@@ -455,7 +455,7 @@ export function AtHomeTestKitsComparison() {
                       <td className="sticky left-0 bg-white z-10 p-3 text-muted-ink font-medium">Collection</td>
                       {shortlisted.map((t) => (
                         <td key={t.id} className="p-3 border-l text-ink">
-                          {t.collection ? COLLECTION_LABELS[t.collection] : <span className="text-gray-400">—</span>}
+                          {t.collection ? COLLECTION_LABELS[t.collection] : <span className="text-muted-ink">Not stated</span>}
                         </td>
                       ))}
                     </tr>
@@ -463,7 +463,7 @@ export function AtHomeTestKitsComparison() {
                       <td className="sticky left-0 bg-white z-10 p-3 text-muted-ink font-medium">Clinician review</td>
                       {shortlisted.map((t) => (
                         <td key={t.id} className="p-3 border-l text-ink">
-                          {t.clinicianReview === null ? <span className="text-gray-400">—</span> : t.clinicianReview ? 'Yes' : 'No'}
+                          {t.clinicianReview === null ? <span className="text-muted-ink">Not stated</span> : t.clinicianReview ? 'Yes' : 'No'}
                         </td>
                       ))}
                     </tr>
@@ -471,7 +471,7 @@ export function AtHomeTestKitsComparison() {
                       <td className="sticky left-0 bg-white z-10 p-3 text-muted-ink font-medium">Results back</td>
                       {shortlisted.map((t) => (
                         <td key={t.id} className="p-3 border-l text-ink">
-                          {t.turnaroundDays !== null ? `${t.turnaroundDays} days` : <span className="text-gray-400">—</span>}
+                          {t.turnaroundDays !== null ? `${t.turnaroundDays} days` : <span className="text-muted-ink">Not stated</span>}
                         </td>
                       ))}
                     </tr>
@@ -492,7 +492,7 @@ export function AtHomeTestKitsComparison() {
                             {t.biomarkers.includes(b) ? (
                               <Check className="w-4 h-4 text-peach-deep" aria-label="included" />
                             ) : (
-                              <span className="text-gray-300" aria-label="not included">—</span>
+                              <span className="text-muted-ink">Not included</span>
                             )}
                           </td>
                         ))}

@@ -22,14 +22,14 @@ const ANCHORS = [
 // Speak to the age the user told us (via their persona), or stay general.
 function ageMessage(age?: number | null): string {
   if (age == null)
-    return 'The steepest drop is through your late thirties — so if you’re near or past 35, deciding sooner rather than later makes a real difference to your chances.';
+    return 'The steepest drop is through your late thirties, so if you’re near or past 35, deciding sooner rather than later makes a real difference to your chances.';
   if (age < 35)
-    return `At ${age}, you’re in the strongest window — but it narrows every year, so there’s real value in deciding while the odds are at their best.`;
+    return `At ${age}, you’re in the strongest window, but it narrows every year, so there’s real value in deciding while the odds are at their best.`;
   if (age <= 37)
-    return `At ${age}, you’re right where the decline starts to accelerate — sooner is meaningfully better than later.`;
+    return `At ${age}, you’re right where the decline starts to accelerate. Sooner is meaningfully better than later.`;
   if (age <= 39)
-    return `At ${age}, the fall is steeper from here, so timing matters a lot — it’s worth moving sooner rather than later.`;
-  return `At ${age}, success rates drop sharply, so speed matters most — a clinic can give you a realistic, personal picture quickly.`;
+    return `At ${age}, the fall is steeper from here, so timing matters a lot. It’s worth moving sooner rather than later.`;
+  return `At ${age}, success rates drop sharply, so speed matters most. A clinic can give you a realistic, personal picture quickly.`;
 }
 
 export function SuccessByAge({ userAge }: { userAge?: number | null }) {
@@ -42,7 +42,7 @@ export function SuccessByAge({ userAge }: { userAge?: number | null }) {
         Success drops sharply with age
       </h3>
       <p className="text-sm text-muted-ink leading-relaxed mb-4 max-w-2xl">
-        Age at egg collection is the biggest single factor in whether treatment works — far more
+        Age at egg collection is the biggest single factor in whether treatment works, far more
         than the clinic you choose. Nationally, the IVF birth rate per embryo transferred falls from
         about a third in your early thirties to the low single figures by your mid-forties. Freezing
         eggs earlier (ideally under 35) gives the best odds; it is never a guarantee.
@@ -63,7 +63,7 @@ export function SuccessByAge({ userAge }: { userAge?: number | null }) {
           </div>
         ))}
         <p className="text-xs text-muted-ink">
-          National average across all ages: ~30%. HFEA, Fertility treatment 2023 — birth rate per
+          National average across all ages: ~30%. HFEA, Fertility treatment 2023, birth rate per
           embryo transferred, own eggs.
         </p>
       </div>

@@ -91,15 +91,15 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-stone mt-20">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+    <footer className="bg-ink text-stone mt-12 md:mt-20">
+      <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 md:gap-8 mb-6 md:mb-8">
           {FOOTER_NAV.map((group) => {
             const links = group.links.filter((l) => l.live);
             if (!links.length) return null;
             return (
               <div key={group.heading}>
-                <h2 className="text-base font-semibold mb-3">{group.heading}</h2>
+                <h2 className="text-base font-semibold mb-1 md:mb-3">{group.heading}</h2>
                 <ul className="text-stone/80">
                   {links.map((l) => (
                     <li key={l.to}>
@@ -114,13 +114,12 @@ export function SiteFooter() {
           })}
         </div>
 
-        <div className="border-t border-stone/20 pt-8 text-center text-stone/80 text-sm space-y-2">
+        <div className="border-t border-stone/20 pt-6 md:pt-8 text-center text-stone/80 text-sm space-y-2">
           <GuidelinesNote tone="dark" />
           <p>
             {SITE.name} is a non-profit comparison service, not a clinic, founded by {SITE.founder}. Nothing
-            here is medical advice.
+            here is medical advice. © 2026 {SITE.name}.
           </p>
-          <p>© 2026 {SITE.name}. All rights reserved.</p>
         </div>
       </div>
     </footer>

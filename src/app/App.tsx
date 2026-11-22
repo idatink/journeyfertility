@@ -1,21 +1,25 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
 import { ScrollToTop, SiteFooter, SiteHeader } from './components/SiteChrome';
 import { HomePage } from './pages/HomePage';
-import { SearchPage } from './pages/SearchPage';
-import { About } from './components/About';
-import { GuideArticle, Resources } from './components/Resources';
-import { PrivacyNotice } from './components/PrivacyNotice';
-import {
-  CompanyPage,
-  ContactPage,
-  DonatePage,
-  FaqsPage,
-  NhsPage,
-  NotFoundPage,
-  SelfAssessmentPage,
-  TermsPage,
-} from './pages/InfoPages';
 
+// Only the home page ships in the first bundle; every other page loads when visited.
+const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
+const About = lazy(() => import('./components/About').then((m) => ({ default: m.About })));
+const Resources = lazy(() => import('./components/Resources').then((m) => ({ default: m.Resources })));
+const GuideArticle = lazy(() => import('./components/Resources').then((m) => ({ default: m.GuideArticle })));
+const PrivacyNotice = lazy(() => import('./components/PrivacyNotice').then((m) => ({ default: m.PrivacyNotice })));
+const info = () => import('./pages/InfoPages');
+const TermsPage = lazy(() => info().then((m) => ({ default: m.TermsPage })));
+const CompanyPage = lazy(() => info().then((m) => ({ default: m.CompanyPage })));
+const ContactPage = lazy(() => info().then((m) => ({ default: m.ContactPage })));
+const DonatePage = lazy(() => info().then((m) => ({ default: m.DonatePage })));
+const FaqsPage = lazy(() => info().then((m) => ({ default: m.FaqsPage })));
+const ForClinicsPage = lazy(() => info().then((m) => ({ default: m.ForClinicsPage })));
+const WhichPathPage = lazy(() => info().then((m) => ({ default: m.WhichPathPage })));
+const NhsPage = lazy(() => info().then((m) => ({ default: m.NhsPage })));
+const NotFoundPage = lazy(() => info().then((m) => ({ default: m.NotFoundPage })));
+const SelfAssessmentPage = lazy(() => info().then((m) => ({ default: m.SelfAssessmentPage })));
 export default function App() {
   return (
     <div className="min-h-screen text-ink">
@@ -29,11 +33,14 @@ export default function App() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="max-w-7xl mx-auto px-6 pt-6 pb-12 md:py-16 focus:outline-none">
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/about" element={<About />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/resources/which-path" element={<WhichPathPage />} />
+          <Route path="/for-clinics" element={<ForClinicsPage />} />
           <Route path="/guides/:category" element={<Resources />} />
           <Route path="/guides/:category/:articleId" element={<GuideArticle />} />
           <Route path="/self-assessment" element={<SelfAssessmentPage />} />
@@ -46,6 +53,7 @@ export default function App() {
           <Route path="/donate" element={<DonatePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </main>
 
       <SiteFooter />

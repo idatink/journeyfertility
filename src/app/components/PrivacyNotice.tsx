@@ -14,7 +14,7 @@ export function PrivacyNotice() {
   return (
     <div className="max-w-3xl">
       <Eyebrow>Privacy</Eyebrow>
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-5">
+      <h1 className="font-display text-4xl md:text-5xl text-ink mb-5 leading-tight text-balance">
         How we handle your information
       </h1>
       <p className="text-lg text-muted-ink leading-relaxed mb-4">

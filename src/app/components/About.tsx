@@ -16,7 +16,7 @@ const PRINCIPLES = [
   {
     icon: Scale,
     title: 'Costs shown in full',
-    body: "A headline price is not a price. We break quotes into their real line items — medication, storage, extras — so two clinics can actually be compared.",
+    body: "A headline price is not a price. We break quotes into their real line items (medication, storage, extras) so two clinics can actually be compared.",
   },
   {
     icon: ShieldCheck,
@@ -53,7 +53,7 @@ const TEAM: {
   {
     role: 'Marketing',
     icon: Megaphone,
-    bio: 'Leads how JourneyFertility talks about fertility — plainly, without the urgency and overclaiming the category is known for. Owns the promise that nothing here is written to rush a decision.',
+    bio: 'Leads how JourneyFertility talks about fertility: plainly, without the urgency and overclaiming the category is known for. Owns the promise that nothing here is written to rush a decision.',
   },
   {
     role: 'Design',
@@ -85,13 +85,13 @@ export function About() {
       {/* Intro */}
       <div className="max-w-3xl mb-16 md:mb-24">
         <Eyebrow>About JourneyFertility</Eyebrow>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-ink mb-6 leading-tight">
+        <h1 className="font-display text-4xl md:text-6xl text-ink mb-6 leading-tight text-balance">
           Fertility care is hard enough. Finding it shouldn't be.
         </h1>
         <p className="text-lg md:text-xl text-muted-ink leading-relaxed">
           People researching fertility treatment are usually doing it at a difficult moment, with
           incomplete information and prices that are almost impossible to compare. JourneyFertility
-          is a non-profit that exists to make that part simpler — so the energy goes into the decision, not the admin.
+          is a non-profit that exists to make that part simpler, so the energy goes into the decision, not the admin.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export function About() {
             </p>
             <p>
               An industry has grown up around that confusion. Supplements, trackers, premium
-              packages, bold promises — a great deal of it priced to your anxiety rather than to its
+              packages, bold promises. A great deal of it priced to your anxiety rather than to its
               evidence. When something feels this urgent, it is easy to spend a lot of money quickly.
             </p>
             <p>
@@ -118,13 +118,13 @@ export function About() {
             </p>
             <p>
               You should not have to break the bank to take your fertility seriously. A great deal
-              of what actually matters — baseline bloods, hormone monitoring, understanding your own
-              cycle — is available through your national health service. We will show you what you
+              of what actually matters (baseline bloods, hormone monitoring, understanding your own
+              cycle) is available through your national health service. We will show you what you
               can ask for, and how to keep track of it, without paying anyone extra.
             </p>
             <p>
               So this is your space to research and compare, at your own pace, before anybody asks
-              you for a decision. Not to be told what to choose — just to see the options clearly,
+              you for a decision. Not to be told what to choose, just to see the options clearly,
               in one place, with the costs shown in full.
             </p>
           </div>
@@ -149,15 +149,15 @@ export function About() {
             <>
             <p>
               We are also building <span className="font-semibold text-ink">Journey AI</span>,
-              a companion for the practical side of treatment. Wherever you are — freezing, IVF, or
-              still working out the question — it keeps track of the things that are easy to lose
+              a companion for the practical side of treatment. Wherever you are (freezing, IVF, or
+              still working out the question), it keeps track of the things that are easy to lose
               hold of: your prescribed doses and injection timings, what happens next, and what to
               ask at your next appointment.
             </p>
             {SHOW_JOURNEY_AI_PRICE && <p>
               Journey AI will be{' '}
               <span className="font-semibold text-ink">£3 a month</span>. Everything you see
-              here — the search, the comparisons, the guides — stays free.
+              here (the search, the comparisons, the guides) stays free.
             </p>}
             </>
             )}
@@ -269,8 +269,8 @@ export function About() {
         </h2>
         <div className="space-y-4 text-muted-ink leading-relaxed">
           <p>
-            We are not a clinic and we do not give medical advice. Everything on JourneyFertility —
-            including our guides — is general information to help you ask better questions.
+            We are not a clinic and we do not give medical advice. Everything on JourneyFertility,
+            including our guides, is general information to help you ask better questions.
           </p>
           <p>
             Decisions about your treatment belong with you and a qualified clinician who knows your

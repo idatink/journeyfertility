@@ -44,7 +44,7 @@ export const REAL_CLINICS: Clinic[] = [
   {
     id: 1,
     slug: 'crgh',
-    clinicName: 'CRGH — Centre for Reproductive & Genetic Health',
+    clinicName: 'CRGH (Centre for Reproductive & Genetic Health)',
     city: 'London',
     hfeaUrl: HFEA,
     fundingRoutes: ['private'],
@@ -132,7 +132,7 @@ export const REAL_CLINICS: Clinic[] = [
   {
     id: 6,
     slug: 'argc',
-    clinicName: 'ARGC — Assisted Reproduction & Gynaecology Centre',
+    clinicName: 'ARGC (Assisted Reproduction & Gynaecology Centre)',
     city: 'London',
     hfeaUrl: HFEA,
     fundingRoutes: ['private'],

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Heart } from 'lucide-react';
 import { NhsGuideAll } from '../components/NhsGuide';
+import { OptionsComparison } from '../components/OptionsComparison';
 import { Eyebrow } from '../components/SiteChrome';
 import { SelfAssessmentQuiz } from '../components/SelfAssessmentQuiz';
 import { FaqList } from './HomePage';
@@ -18,7 +19,7 @@ function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: strin
   return (
     <div className="max-w-3xl mb-10">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-5">{title}</h1>
+      <h1 className="font-display text-4xl md:text-5xl text-ink mb-5 leading-tight text-balance">{title}</h1>
       {children && <div className="text-lg text-muted-ink leading-relaxed">{children}</div>}
     </div>
   );
@@ -213,6 +214,40 @@ export function DonatePage() {
           .
         </p>
       </div>
+    </div>
+  );
+}
+
+export function ForClinicsPage() {
+  usePageTitle('For clinics');
+  return (
+    <div>
+      <PageIntro eyebrow="For clinics" title="How clinics appear on JourneyFertility">
+        Clinics do not pay to be listed, and nothing a clinic pays could change where it appears in our results.
+      </PageIntro>
+      <div className="glass rounded-2xl p-6 md:p-8 max-w-3xl space-y-4 text-muted-ink leading-relaxed">
+        <p>
+          We list UK clinics using their own published price lists and link to their results on the HFEA register.
+          Where a clinic does not publish a price, we say so rather than estimate.
+        </p>
+        <p>
+          If something about your clinic is out of date, please{' '}
+          <Link to="/contact" className="hit-area font-semibold text-peach-deep underline underline-offset-2">
+            contact us
+          </Link>{' '}
+          with a link to the published source.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function WhichPathPage() {
+  usePageTitle('Which path is right for you?');
+  const navigate = useNavigate();
+  return (
+    <div>
+      <OptionsComparison onPick={(service) => navigate(`/search?service=${FROM_LEGACY[service]}`)} />
     </div>
   );
 }

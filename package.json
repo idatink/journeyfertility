@@ -75,6 +75,7 @@
     "@tailwindcss/vite": "4.1.12",
     "@vitejs/plugin-react": "4.7.0",
     "netlify-cli": "^27.20.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "4.1.12",
     "tsx": "^4.23.15",
     "vite": "6.3.5"

@@ -4,23 +4,27 @@
  * city-to-region table. One source so the three cannot drift.
  */
 
-export const SEARCH_SERVICES = ['egg_freezing', 'embryo_freezing', 'ivf', 'fertility_testing'] as const;
-export type SearchService = (typeof SEARCH_SERVICES)[number];
+import { SERVICES, SERVICE_ORDER, type ServiceKey } from '../../content/services';
 
-export const SERVICE_LABELS: Record<SearchService, string> = {
-  egg_freezing: 'Egg freezing',
-  embryo_freezing: 'Embryo freezing',
-  ivf: 'IVF',
-  fertility_testing: 'Fertility testing',
-};
+export const SEARCH_SERVICES = SERVICE_ORDER as readonly ServiceKey[];
+export type SearchService = ServiceKey;
+
+export const SERVICE_LABELS = Object.fromEntries(SERVICE_ORDER.map((k) => [k, SERVICES[k].name])) as Record<
+  SearchService,
+  string
+>;
 
 /** Service names for use mid-sentence, e.g. "Compare IVF". */
-export const SERVICE_NAMES: Record<SearchService, string> = {
-  egg_freezing: 'egg freezing',
-  embryo_freezing: 'embryo freezing',
-  ivf: 'IVF',
-  fertility_testing: 'fertility testing',
-};
+export const SERVICE_NAMES = Object.fromEntries(SERVICE_ORDER.map((k) => [k, SERVICES[k].inSentence])) as Record<
+  SearchService,
+  string
+>;
+
+/** The only CTA label for each service. */
+export const SERVICE_CTAS = Object.fromEntries(SERVICE_ORDER.map((k) => [k, SERVICES[k].cta])) as Record<
+  SearchService,
+  string
+>;
 
 /** The site's older service ids, used by the home page tabs and existing components. */
 export type LegacyService = 'egg-freezing' | 'embryo' | 'ivf' | 'fertility';

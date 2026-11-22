@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { ExternalLink, Info, RotateCcw, X } from 'lucide-react';
+import { Link, useLocation, useSearchParams } from 'react-router';
+import { ExternalLink, Info, RotateCcw } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '../components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
@@ -11,11 +11,9 @@ import { SuccessByAge } from '../components/SuccessByAge';
 import { NhsGuideForService } from '../components/NhsGuide';
 import { HowTrackingWorks } from '../components/HowTrackingWorks';
 import { AtHomeTestKitsComparison } from '../components/AtHomeTestKitsComparison';
-import { OptionsComparison } from '../components/OptionsComparison';
 import { REAL_CLINICS, HFEA } from '../data/clinics';
 import {
   BUDGET_OPTIONS,
-  FROM_LEGACY,
   REGIONS,
   REGION_LABELS,
   SEARCH_SERVICES,
@@ -69,11 +67,9 @@ function useFilters() {
 export function SearchPage() {
   const { service, region, clinic, maxBudget, sort, update } = useFilters();
   const location = useLocation();
-  const navigate = useNavigate();
   const userAge = (location.state as { age?: number } | null)?.age ?? null;
   const [state, setState] = useState<State>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
-  const [showOptions, setShowOptions] = useState(false);
 
   const query = new URLSearchParams({ service });
   if (clinic) query.set('clinic', clinic);
@@ -110,9 +106,9 @@ export function SearchPage() {
     <div className="space-y-8">
       <div className="max-w-3xl">
         <Eyebrow>Clinic search</Eyebrow>
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink mb-3">Compare {SERVICE_NAMES[service]}</h1>
+        <h1 className="font-display text-3xl md:text-5xl text-ink mb-3 leading-tight text-balance">Compare {SERVICE_NAMES[service]}</h1>
         <p className="text-muted-ink text-lg leading-relaxed">
-          Real UK clinics, each shown with its own published price where the clinic publishes one.
+          Real UK clinics and their published prices. Where a clinic doesn&rsquo;t publish a price, we say so rather than estimate.
         </p>
       </div>
 
@@ -235,13 +231,12 @@ export function SearchPage() {
         )}
       </section>
 
-      <button
-        type="button"
-        onClick={() => setShowOptions(true)}
+      <Link
+        to="/resources/which-path"
         className="inline-flex items-center min-h-11 text-sm font-semibold text-peach-deep hover:underline rounded-md"
       >
-        Not sure which is right for you? Compare the options
-      </button>
+        Not sure which path is right for you?
+      </Link>
 
       {/* How it works and supporting tools for this service */}
       <div className="space-y-8 pt-4 border-t border-ink/10">
@@ -259,35 +254,6 @@ export function SearchPage() {
         )}
       </div>
 
-      {showOptions && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Compare your options"
-          className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center p-4 overflow-y-auto"
-          onClick={() => setShowOptions(false)}
-          onKeyDown={(e) => e.key === 'Escape' && setShowOptions(false)}
-        >
-          <div className="bg-stone rounded-2xl max-w-5xl w-full my-8 p-6 md:p-8" onClick={(e) => e.stopPropagation()}>
-            <div className="flex justify-end -mt-2 -mr-2 mb-1">
-              <button
-                autoFocus
-                onClick={() => setShowOptions(false)}
-                aria-label="Close"
-                className="inline-flex items-center justify-center w-11 h-11 text-muted-ink hover:text-ink rounded-full"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <OptionsComparison
-              onPick={(s) => {
-                setShowOptions(false);
-                navigate(`/search?service=${FROM_LEGACY[s]}`);
-              }}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
