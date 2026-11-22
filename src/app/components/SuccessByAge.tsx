@@ -35,10 +35,10 @@ function ageMessage(age?: number | null): string {
 export function SuccessByAge({ userAge }: { userAge?: number | null }) {
   return (
     <section
-      className="rounded-2xl bg-blush/10 border border-sky/25 p-5 md:p-6"
+      className="rounded-card bg-blush/10 border border-sky/25 p-5 md:p-6"
       aria-labelledby="success-age-heading"
     >
-      <h3 id="success-age-heading" className="text-lg md:text-xl font-semibold text-ink mb-1.5">
+      <h3 id="success-age-heading" className="text-lg md:text-xl font-bold text-ink mb-1.5">
         Success drops sharply with age
       </h3>
       <p className="text-sm text-muted-ink leading-relaxed mb-4 max-w-2xl">
@@ -76,7 +76,7 @@ export function SuccessByAge({ userAge }: { userAge?: number | null }) {
         href={HFEA_REGISTER}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-peach-deep hover:underline"
+        className="inline-flex items-center gap-1.5 min-h-11 text-sm font-bold text-peach-deep hover:underline"
       >
         See verified, clinic-by-clinic rates on the HFEA register
         <ExternalLink className="w-3.5 h-3.5" />

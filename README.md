@@ -15,6 +15,9 @@ Netlify with Netlify Functions and Netlify Database (Postgres).
 | Shared search vocabulary (services, regions, budgets) | `src/app/lib/search.ts` |
 | Country guidance sources (NICE, HFEA) | `src/config/countries.ts` |
 | Placeholders and site identity | `src/app/lib/site.ts` |
+| Design-system components (stage tiles, cards, cost bar, motif) | `src/app/components/ds.tsx` |
+| Life stages, explainer cards | `src/content/stages.ts`, `src/content/explainers.ts` |
+| Countries abroad and their success-data sources | `src/config/countries.ts` |
 
 Migrations live in `netlify/database/migrations/`, not `db/migrations/`: Netlify only applies
 migrations automatically from that folder, during each deploy.
@@ -78,6 +81,19 @@ returns 400):
   `yorkshire-and-the-humber`, `scotland`, `wales`
 - `max_budget`: whole pounds, 1 to 100000
 - `sort`: `price_asc` (default), `price_desc`, `name`
+- `location`: `anywhere` (default), `uk`, `abroad`
+- `country`: `Spain`, `Greece`, `Czechia` (only with `location=abroad`)
+
+## Clinics abroad
+
+Spain, Greece and Czechia are in scope (decision Nov 2026). To add a clinic abroad, add it to
+`src/app/data/clinics.ts` with `country`, `travelIncluded` and, where published, `travelEstimateGbp`,
+`eggShippingGbp` and `convertedFrom`, then re-run the seed. Coverage copy on the site ("in the UK" /
+"in the UK and abroad") switches automatically once the first clinic abroad is listed.
+
+National success averages live in `NATIONAL_SUCCESS` in `src/config/countries.ts`. They are empty on
+purpose: fill `byAge` and `year` only from the linked register. Clinic-reported figures are shown
+under the national average and are never used for sorting.
 
 Responses are cached for five minutes (`Cache-Control: public, max-age=300`). The all-in estimate
 is the published price plus medication plus one year of storage, using only the parts the clinic

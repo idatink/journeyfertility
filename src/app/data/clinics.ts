@@ -1,4 +1,5 @@
 // Source of truth for clinic data. Loaded into Netlify Database by db/seed.ts.
+import type { AbroadCountry, ClinicCountry } from '../../config/countries';
 
 /**
  * Real, HFEA-licensed UK clinics.
@@ -34,6 +35,27 @@ export interface Clinic {
   /** where a published price came from, shown against the total */
   priceSourceUrl?: string;
   priceCheckedLabel?: string;
+
+  /* Clinics abroad (Spain, Greece, Czechia). UK clinics leave these out. */
+
+  /** Defaults to 'United Kingdom'. */
+  country?: ClinicCountry;
+  /**
+   * Abroad only: whether the published price already includes travel and accommodation.
+   * Every non-UK card shows "Travel included" or "Travel not included".
+   */
+  travelIncluded?: boolean;
+  /** Abroad only: a published travel and accommodation figure in GBP, where there is one. */
+  travelEstimateGbp?: number | null;
+  /** Abroad, egg freezing only: the published cost of shipping eggs home, in GBP. */
+  eggShippingGbp?: number | null;
+  /** When prices were converted to GBP: the original currency, amount and date. */
+  convertedFrom?: { currency: 'EUR' | 'CZK'; amount: number; on: string };
+  /**
+   * Abroad only: a success figure from the clinic's own site. Shown under the national average,
+   * labelled "Clinic-reported, not independently verified", and never used to rank or sort.
+   */
+  clinicReportedSuccess?: { ratePercent: number; ageBand: string; year: number; url: string };
 }
 
 // The HFEA "Choose a Fertility Clinic" tool, where each clinic's regulated
@@ -443,3 +465,19 @@ export const REAL_CLINICS: Clinic[] = [
     medsIncluded: false,
   },
 ];
+
+export const countryOf = (c: Pick<Clinic, 'country'>): ClinicCountry => c.country ?? 'United Kingdom';
+export const isAbroad = (c: Pick<Clinic, 'country'>) => countryOf(c) !== 'United Kingdom';
+
+export const UK_CLINIC_COUNT = REAL_CLINICS.filter((c) => !isAbroad(c)).length;
+export const ABROAD_CLINIC_COUNT = REAL_CLINICS.filter(isAbroad).length;
+export const ABROAD_COUNTRIES_LISTED = [
+  ...new Set(REAL_CLINICS.filter(isAbroad).map((c) => countryOf(c) as AbroadCountry)),
+];
+
+/**
+ * Coverage wording, driven by the data so the site never claims more than it lists. The
+ * decision (Nov 2026) is to cover the UK and abroad; until a clinic abroad is in REAL_CLINICS
+ * this reads "in the UK", and it switches to "in the UK and abroad" with the first one.
+ */
+export const COVERAGE = ABROAD_CLINIC_COUNT > 0 ? 'in the UK and abroad' : 'in the UK';

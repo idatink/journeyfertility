@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Search, Scale, ShieldCheck, HeartHandshake, Megaphone, PenTool, Code2, UserRound } from 'lucide-react';
 import { Eyebrow } from './SiteChrome';
 import { SITE, isPlaceholder } from '../lib/site';
+import { COVERAGE } from '../data/clinics';
 
 /**
  * Journey AI is described as a planned paid product. Hidden until Ida confirms it exists;
@@ -26,7 +27,7 @@ const PRINCIPLES = [
   {
     icon: Search,
     title: 'One search, every option',
-    body: 'Egg freezing, embryo freezing, IVF and fertility testing for UK clinics, in a single place, so you are not rebuilding your research for each clinic.',
+    body: `Egg freezing, embryo freezing, IVF and fertility testing for clinics ${COVERAGE}, in a single place, so you are not rebuilding your research for each clinic.`,
   },
   {
     icon: HeartHandshake,
@@ -98,7 +99,7 @@ export function About() {
       {/* Why we exist */}
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-16 md:mb-24">
         <div>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-5">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-5">
             Why we built this
           </h2>
           <div className="space-y-4 text-muted-ink leading-relaxed">
@@ -130,13 +131,13 @@ export function About() {
           </div>
         </div>
 
-        <div className="glass rounded-2xl p-8">
-          <h3 className="text-lg font-semibold text-ink mb-5">How we're funded</h3>
+        <div className="glass rounded-card p-8">
+          <h3 className="text-lg font-bold text-ink mb-5">How we're funded</h3>
           <div className="space-y-4 text-muted-ink leading-relaxed text-sm">
             <p>
               JourneyFertility is completely non-profit. We take no fees from clinics. If it helps
               you, you can support it with a{' '}
-              <Link to="/donate" className="hit-area font-semibold text-peach-deep underline underline-offset-2">
+              <Link to="/donate" className="hit-area font-bold text-peach-deep underline underline-offset-2">
                 donation
               </Link>
               .
@@ -148,7 +149,7 @@ export function About() {
             {SHOW_JOURNEY_AI && (
             <>
             <p>
-              We are also building <span className="font-semibold text-ink">Journey AI</span>,
+              We are also building <span className="font-bold text-ink">Journey AI</span>,
               a companion for the practical side of treatment. Wherever you are (freezing, IVF, or
               still working out the question), it keeps track of the things that are easy to lose
               hold of: your prescribed doses and injection timings, what happens next, and what to
@@ -156,7 +157,7 @@ export function About() {
             </p>
             {SHOW_JOURNEY_AI_PRICE && <p>
               Journey AI will be{' '}
-              <span className="font-semibold text-ink">£3 a month</span>. Everything you see
+              <span className="font-bold text-ink">£3 a month</span>. Everything you see
               here (the search, the comparisons, the guides) stays free.
             </p>}
             </>
@@ -170,9 +171,9 @@ export function About() {
       </div>
 
       {/* Non-profit */}
-      <section className="glass rounded-2xl p-8 md:p-10 mb-16 md:mb-24 max-w-3xl" aria-labelledby="nonprofit-heading">
+      <section className="glass rounded-card p-8 md:p-10 mb-16 md:mb-24 max-w-3xl" aria-labelledby="nonprofit-heading">
         <Eyebrow>Non-profit</Eyebrow>
-        <h2 id="nonprofit-heading" className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-4">
+        <h2 id="nonprofit-heading" className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-4">
           A non-profit, not a business selling treatment
         </h2>
         <p className="text-muted-ink leading-relaxed">
@@ -182,18 +183,18 @@ export function About() {
 
       {/* Principles */}
       <div className="mb-16 md:mb-24">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-8">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-8">
           What we hold ourselves to
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {PRINCIPLES.map((p) => {
             const Icon = p.icon;
             return (
-              <div key={p.title} className="glass rounded-2xl p-6">
+              <div key={p.title} className="glass rounded-card p-6">
                 <div className="w-11 h-11 rounded-full bg-sky/60 flex items-center justify-center text-peach-deep mb-5">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-semibold text-ink mb-2">{p.title}</h3>
+                <h3 className="text-lg font-bold text-ink mb-2">{p.title}</h3>
                 <p className="text-sm text-muted-ink leading-relaxed">{p.body}</p>
               </div>
             );
@@ -203,11 +204,11 @@ export function About() {
 
       {/* Founder and team */}
       <section className="mb-16 md:mb-24" aria-labelledby="team-heading">
-        <h2 id="team-heading" className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-8">
+        <h2 id="team-heading" className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-8">
           Who&rsquo;s behind this
         </h2>
 
-        <div className="glass rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row gap-6 mb-10 max-w-3xl">
+        <div className="glass rounded-card p-6 md:p-8 flex flex-col sm:flex-row gap-6 mb-10 max-w-3xl">
           {/* Photo placeholder until Ida supplies a photograph. */}
           <div
             className="shrink-0 w-28 h-28 rounded-full bg-sky flex items-center justify-center text-muted-ink"
@@ -217,15 +218,15 @@ export function About() {
             <UserRound className="w-10 h-10" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-xl font-semibold text-ink">{SITE.founder}</h3>
-            <p className="text-sm font-semibold text-peach-deep mb-3">Founder</p>
+            <h3 className="text-xl font-bold text-ink">{SITE.founder}</h3>
+            <p className="text-sm font-bold text-peach-deep mb-3">Founder</p>
             <p className="text-muted-ink leading-relaxed mb-3">{SITE.founderBio}</p>
             {linkedInIsReal ? (
               <a
                 href={SITE.founderLinkedIn}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-11 text-sm font-semibold text-peach-deep underline underline-offset-2"
+                className="inline-flex items-center min-h-11 text-sm font-bold text-peach-deep underline underline-offset-2"
               >
                 {SITE.founder} on LinkedIn
               </a>
@@ -235,7 +236,7 @@ export function About() {
           </div>
         </div>
 
-        <h3 className="text-lg font-semibold text-ink mb-2">The founding team</h3>
+        <h3 className="text-lg font-bold text-ink mb-2">The founding team</h3>
         <p className="text-muted-ink leading-relaxed max-w-2xl mb-8">
           A small founding team, building the service we wanted when we were doing this research
           ourselves. The rest of the team describe themselves by what they do here; their names will
@@ -246,7 +247,7 @@ export function About() {
           {TEAM.map((t, i) => {
             const Icon = t.icon;
             return (
-              <div key={t.role} className="glass rounded-2xl p-6">
+              <div key={t.role} className="glass rounded-card p-6">
                 {/* Discipline icon on a brand gradient — no invented name, never a stock face. */}
                 <div
                   className={`grain relative w-20 h-20 rounded-full overflow-hidden mb-5 flex items-center justify-center bg-gradient-to-br ${AVATAR_GRADIENTS[i % AVATAR_GRADIENTS.length]}`}
@@ -254,7 +255,7 @@ export function About() {
                 >
                   <Icon className="w-8 h-8 text-white/95" strokeWidth={1.75} />
                 </div>
-                <h4 className="text-lg font-semibold text-ink">{t.role}</h4>
+                <h4 className="text-lg font-bold text-ink">{t.role}</h4>
                 <p className="text-sm text-muted-ink leading-relaxed mt-3">{t.bio}</p>
               </div>
             );
@@ -263,8 +264,8 @@ export function About() {
       </section>
 
       {/* Medical position */}
-      <div className="glass-tint rounded-2xl p-8 md:p-10 mb-16 md:mb-24 max-w-3xl">
-        <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-ink mb-4">
+      <div className="glass-tint rounded-card p-8 md:p-10 mb-16 md:mb-24 max-w-3xl">
+        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink mb-4">
           Where we stop
         </h2>
         <div className="space-y-4 text-muted-ink leading-relaxed">
@@ -282,7 +283,7 @@ export function About() {
 
       {/* CTA */}
       <div className="max-w-2xl">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-4">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-4">
           Start wherever you are
         </h2>
         <p className="text-muted-ink leading-relaxed mb-7">
@@ -292,7 +293,7 @@ export function About() {
         <div className="flex flex-col sm:flex-row gap-4">
           <Link
             to="/search?service=egg_freezing"
-            className="inline-flex items-center justify-center rounded-md bg-blush hover:bg-peach text-ink font-semibold px-8 h-12"
+            className="inline-flex items-center justify-center rounded-full bg-ink hover:bg-ink/90 text-white font-bold px-8 h-12"
           >
             Compare clinics
           </Link>

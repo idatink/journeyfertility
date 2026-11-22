@@ -89,7 +89,7 @@ export function AtHomeTestKitsComparison() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-3xl font-semibold tracking-tight text-ink mb-2">
+        <h2 className="text-3xl font-bold tracking-tight text-ink mb-2">
           Compare fertility tests
         </h2>
         <p className="text-muted-ink">
@@ -101,10 +101,10 @@ export function AtHomeTestKitsComparison() {
           provider's own product page; a few secondary details are still being
           confirmed and are left blank rather than guessed. */}
       {progress.sourced < progress.total && (
-        <div className="glass rounded-2xl p-5 flex gap-3">
+        <div className="glass rounded-card p-5 flex gap-3">
           <AlertCircle className="w-5 h-5 text-peach-deep shrink-0 mt-0.5" />
           <div className="text-sm text-muted-ink leading-relaxed">
-            <span className="font-semibold text-ink">
+            <span className="font-bold text-ink">
               Prices and panels are read from each provider's own product page
               (checked Jul 2026).
             </span>{' '}
@@ -115,10 +115,10 @@ export function AtHomeTestKitsComparison() {
       )}
 
       {/* Filters */}
-      <div className="glass rounded-2xl p-5 space-y-5">
+      <div className="glass rounded-card p-5 space-y-5">
         <div className="flex flex-wrap gap-6">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">
+            <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">
               Provider
             </div>
             <div className="flex flex-wrap gap-2">
@@ -139,7 +139,7 @@ export function AtHomeTestKitsComparison() {
           </div>
 
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">
+            <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">
               Sample
             </div>
             <div className="flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export function AtHomeTestKitsComparison() {
           </div>
 
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">
+            <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">
               Results back
             </div>
             <div className="flex flex-wrap gap-2">
@@ -182,7 +182,7 @@ export function AtHomeTestKitsComparison() {
         </div>
 
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">
+          <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">
             Must test for
           </div>
           <div className="flex flex-wrap gap-2">
@@ -239,8 +239,8 @@ export function AtHomeTestKitsComparison() {
 
       {/* Results */}
       {sorted.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center">
-          <h3 className="text-lg font-semibold text-ink mb-2">No tests match these filters</h3>
+        <div className="glass rounded-card p-10 text-center">
+          <h3 className="text-lg font-bold text-ink mb-2">No tests match these filters</h3>
           <p className="text-muted-ink max-w-md mx-auto">
             Try removing a biomarker requirement or widening the turnaround time.
           </p>
@@ -251,10 +251,10 @@ export function AtHomeTestKitsComparison() {
             const price = formatPrice(test);
 
             return (
-              <div key={test.id} className="glass rounded-2xl p-6 flex flex-col">
+              <div key={test.id} className="glass rounded-card p-6 flex flex-col">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-ink">{test.provider}</h3>
+                    <h3 className="text-lg font-bold text-ink">{test.provider}</h3>
                     <p className="text-sm text-muted-ink">
                       {test.productName ?? (
                         <span className="italic">Product name not yet sourced</span>
@@ -278,7 +278,7 @@ export function AtHomeTestKitsComparison() {
                     {test.biomarkers.map((b) => (
                       <span
                         key={b}
-                        className="grain text-xs font-semibold text-peach-deep bg-sky/70 px-2.5 py-1 rounded-full"
+                        className="grain text-xs font-bold text-peach-deep bg-sky/70 px-2.5 py-1 rounded-full"
                       >
                         {b}
                       </span>
@@ -335,7 +335,7 @@ export function AtHomeTestKitsComparison() {
                       href={test.providerUrl}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="min-h-11 text-sm font-semibold text-peach-deep flex items-center gap-1.5 hover:underline"
+                      className="min-h-11 text-sm font-bold text-peach-deep flex items-center gap-1.5 hover:underline"
                     >
                       {price ? 'Visit provider' : 'Source details'}
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -371,7 +371,7 @@ export function AtHomeTestKitsComparison() {
             </span>
             <Button
               size="sm"
-              className="bg-ink hover:bg-ink/90 text-white font-semibold"
+              className="bg-ink hover:bg-ink/90 text-white font-bold"
               onClick={() => setComparing(true)}
               disabled={shortlist.length < 2}
             >
@@ -400,11 +400,11 @@ export function AtHomeTestKitsComparison() {
             onClick={() => setComparing(false)}
           >
             <div
-              className="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden"
+              className="bg-white rounded-card max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-6 py-4 border-b">
-                <h3 className="text-lg font-semibold text-ink">
+                <h3 className="text-lg font-bold text-ink">
                   Comparing {shortlisted.length} tests
                 </h3>
                 <button
@@ -423,7 +423,7 @@ export function AtHomeTestKitsComparison() {
                       <th className="sticky left-0 bg-white z-10 p-3 text-left align-bottom w-40" />
                       {shortlisted.map((t) => (
                         <th key={t.id} className="p-3 text-left align-bottom min-w-[9rem] border-l">
-                          <div className="font-semibold text-ink leading-snug">{t.provider}</div>
+                          <div className="font-bold text-ink leading-snug">{t.provider}</div>
                           <button
                             onClick={() => toggleShortlist(t.id)}
                             className="mt-1 inline-flex items-center gap-1 max-sm:min-h-11 text-xs text-muted-ink hover:text-ink"
@@ -436,9 +436,9 @@ export function AtHomeTestKitsComparison() {
                   </thead>
                   <tbody>
                     <tr className="border-t bg-sky/30">
-                      <td className="sticky left-0 bg-stone z-10 p-3 font-semibold text-ink">Price</td>
+                      <td className="sticky left-0 bg-stone z-10 p-3 font-bold text-ink">Price</td>
                       {shortlisted.map((t) => (
-                        <td key={t.id} className="p-3 border-l font-semibold text-ink whitespace-nowrap">
+                        <td key={t.id} className="p-3 border-l font-bold text-ink whitespace-nowrap">
                           {formatPrice(t) ?? <span className="text-muted-ink">Not stated</span>}
                         </td>
                       ))}
@@ -479,7 +479,7 @@ export function AtHomeTestKitsComparison() {
                     <tr className="border-t">
                       <td
                         colSpan={shortlisted.length + 1}
-                        className="p-3 pt-4 text-xs font-semibold uppercase tracking-wide text-peach-deep"
+                        className="p-3 pt-4 text-xs font-bold uppercase tracking-wide text-peach-deep"
                       >
                         Measures
                       </td>
@@ -507,7 +507,7 @@ export function AtHomeTestKitsComparison() {
                             href={t.providerUrl}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
-                            className="inline-flex items-center gap-1 text-sm font-semibold text-peach-deep hover:underline"
+                            className="inline-flex items-center gap-1 text-sm font-bold text-peach-deep hover:underline"
                           >
                             Visit <ExternalLink className="w-3 h-3" />
                           </a>

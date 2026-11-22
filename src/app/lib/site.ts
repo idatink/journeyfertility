@@ -62,7 +62,12 @@ export const FAQS: Faq[] = [
   {
     question: 'Where do the prices and success rates come from?',
     answer:
-      "Prices come from each clinic's own published price list where they publish one; clinics that don't publish show 'request a quote' rather than a made-up figure, and medications are always quoted separately. For success rates we link to each clinic's verified results on the HFEA register (the UK regulator's own figures) rather than reproduce them ourselves.",
+      "Prices come from each clinic's own published price list where they publish one; clinics that don't publish show 'Price not published' rather than a made-up figure, and medications are always quoted separately. For UK clinics we link to each clinic's verified results on the HFEA register, the UK regulator's own figures. The HFEA only covers the UK: for clinics abroad we show the official national average where one is published, and label any figure from a clinic's own site as clinic-reported.",
+  },
+  {
+    question: 'What should I know about treatment abroad?',
+    answer:
+      "Fertility treatment is regulated differently in each country, so rules on things like donor anonymity and age limits may not match the UK. Plan for travel and time off, as you may need several trips, and agree with your GP or a UK clinic how follow-up care will work when you get home. If you freeze eggs or embryos abroad, ask what it costs and how long it takes to ship them to a UK clinic later. In Spain, treatment is regulated under Law 14/2006 and egg and sperm donation is anonymous. In Greece, the National Authority of Assisted Reproduction oversees clinics, and since 2022 women can be treated up to age 54 with its permission. In Czechia, every cycle is recorded in a national registry run by ÚZIS, the state health statistics institute, and donation is anonymous.",
   },
 ];
 
@@ -104,7 +109,8 @@ export const FOOTER_NAV: { heading: string; links: NavLink[] }[] = [
   {
     heading: 'Explore',
     links: [
-      { label: 'Resources', to: '/resources', live: true },
+      { label: 'Learn', to: '/resources', live: true },
+      { label: 'Fertility testing', to: '/testing', live: true },
       { label: 'Using the NHS', to: '/nhs', live: true },
       { label: 'Donate', to: '/donate', live: true },
       { label: 'Partnerships', to: '/partnerships', live: false },
@@ -112,10 +118,29 @@ export const FOOTER_NAV: { heading: string; links: NavLink[] }[] = [
   },
 ];
 
+/** Desktop nav (design system 0b): Search, Compare, Learn, Sign in. */
 export const HEADER_NAV: NavLink[] = [
+  { label: 'Search', to: '/search', live: true },
+  { label: 'Compare', to: '/#compare', live: true },
+  { label: 'Learn', to: '/resources', live: true },
+  { label: 'Sign in', to: '/sign-in', live: false },
+];
+
+/** The mobile menu adds the pages that only live in the footer on desktop. */
+export const MOBILE_MENU_EXTRA: NavLink[] = [
   { label: 'About', to: '/about', live: true },
-  { label: 'Resources', to: '/resources', live: true },
   { label: 'Using the NHS', to: '/nhs', live: true },
   { label: 'Donate', to: '/donate', live: true },
-  { label: 'Sign in', to: '/sign-in', live: false },
+];
+
+/**
+ * Mobile bottom tab bar (design system 0b): Search, Compare, Saved, Learn, You. Saved and You
+ * need accounts, which the site does not have yet, so they stay hidden until they are real.
+ */
+export const TAB_BAR: (NavLink & { icon: 'search' | 'compare' | 'saved' | 'learn' | 'you' })[] = [
+  { label: 'Search', to: '/search', live: true, icon: 'search' },
+  { label: 'Compare', to: '/#compare', live: true, icon: 'compare' },
+  { label: 'Saved', to: '/saved', live: false, icon: 'saved' },
+  { label: 'Learn', to: '/resources', live: true, icon: 'learn' },
+  { label: 'You', to: '/sign-in', live: false, icon: 'you' },
 ];

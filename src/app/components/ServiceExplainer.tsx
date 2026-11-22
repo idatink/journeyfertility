@@ -18,10 +18,10 @@ export function ServiceExplainer({
 
   return (
     <section
-      className={`rounded-2xl bg-sky/35 border border-sky/25 p-5 md:p-6 ${className}`}
+      className={`rounded-card bg-sky/35 border border-sky/25 p-5 md:p-6 ${className}`}
       aria-label={ex.title}
     >
-      <h3 className="text-lg md:text-xl font-semibold text-ink mb-1.5">{ex.title}</h3>
+      <h3 className="text-lg md:text-xl font-bold text-ink mb-1.5">{ex.title}</h3>
       <p className="text-sm text-muted-ink leading-relaxed mb-4 max-w-2xl">{ex.lede}</p>
       <ol className="grid gap-3 sm:grid-cols-3 mb-4">
         {ex.steps.map((step, i) => (
@@ -30,14 +30,14 @@ export function ServiceExplainer({
               {i + 1}
             </span>
             <div>
-              <div className="text-sm font-semibold text-ink leading-tight">{step.h}</div>
+              <div className="text-sm font-bold text-ink leading-tight">{step.h}</div>
               <div className="text-xs text-muted-ink leading-snug mt-0.5">{step.p}</div>
             </div>
           </li>
         ))}
       </ol>
       <p className="text-xs text-muted-ink leading-relaxed">
-        <span className="font-semibold text-peach-deep">Good to know:</span> {ex.note}
+        <span className="font-bold text-peach-deep">Good to know:</span> {ex.note}
       </p>
     </section>
   );

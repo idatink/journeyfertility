@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
-import { ScrollToTop, SiteFooter, SiteHeader } from './components/SiteChrome';
+import { ScrollToTop, SiteFooter, SiteHeader, TabBar } from './components/SiteChrome';
 import { HomePage } from './pages/HomePage';
 
 // Only the home page ships in the first bundle; every other page loads when visited.
 const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
+const TestingPage = lazy(() => import('./pages/TestingPage').then((m) => ({ default: m.TestingPage })));
 const About = lazy(() => import('./components/About').then((m) => ({ default: m.About })));
 const Resources = lazy(() => import('./components/Resources').then((m) => ({ default: m.Resources })));
 const GuideArticle = lazy(() => import('./components/Resources').then((m) => ({ default: m.GuideArticle })));
@@ -22,10 +23,10 @@ const NotFoundPage = lazy(() => info().then((m) => ({ default: m.NotFoundPage })
 const SelfAssessmentPage = lazy(() => info().then((m) => ({ default: m.SelfAssessmentPage })));
 export default function App() {
   return (
-    <div className="min-h-screen text-ink">
+    <div className="min-h-screen text-ink pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <a
         href="#main"
-        className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:w-auto focus:h-auto focus:m-0 focus:[clip:auto] focus:overflow-visible focus:whitespace-normal focus:px-4 focus:py-3 focus:rounded-md focus:bg-ink focus:text-white focus:font-semibold"
+        className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:w-auto focus:h-auto focus:m-0 focus:[clip:auto] focus:overflow-visible focus:whitespace-normal focus:px-4 focus:py-3 focus:rounded-md focus:bg-ink focus:text-white focus:font-bold"
       >
         Skip to content
       </a>
@@ -37,6 +38,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/search" element={<SearchPage />} />
+          <Route path="/testing" element={<TestingPage />} />
           <Route path="/about" element={<About />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/resources/which-path" element={<WhichPathPage />} />
@@ -57,6 +59,7 @@ export default function App() {
       </main>
 
       <SiteFooter />
+      <TabBar />
     </div>
   );
 }

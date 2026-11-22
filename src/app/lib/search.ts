@@ -5,6 +5,10 @@
  */
 
 import { SERVICES, SERVICE_ORDER, type ServiceKey } from '../../content/services';
+import type { ClinicCountry, Location } from '../../config/countries';
+
+export { ABROAD_COUNTRIES, LOCATIONS, LOCATION_LABELS } from '../../config/countries';
+export type { AbroadCountry, ClinicCountry, Location } from '../../config/countries';
 
 export const SEARCH_SERVICES = SERVICE_ORDER as readonly ServiceKey[];
 export type SearchService = ServiceKey;
@@ -109,7 +113,9 @@ export interface SearchResult {
   slug: string;
   name: string;
   city: string;
-  region: RegionSlug;
+  /** 'abroad' for clinics outside the UK. */
+  region: RegionSlug | 'abroad';
+  country: ClinicCountry;
   published_price_gbp: number | null;
   price_includes: string | null;
   price_excludes: string | null;
@@ -118,11 +124,22 @@ export interface SearchResult {
   first_year_storage_included: boolean;
   all_in_estimate_gbp: number | null;
   /** which parts went into all_in_estimate_gbp, for the tooltip */
-  all_in_parts: ('published_price' | 'medication' | 'one_year_storage')[];
+  all_in_parts: ('published_price' | 'medication' | 'one_year_storage' | 'travel' | 'egg_shipping')[];
   price_source_url: string | null;
   price_checked_label: string | null;
+  /** HFEA, UK clinics only. */
   success_rate: { rate_percent: number; age_band: string; period: string } | null;
+
+  /* Clinics abroad. Null for UK clinics. */
+  travel_included: boolean | null;
+  travel_estimate_gbp: number | null;
+  egg_shipping_gbp: number | null;
+  converted_from: { currency: 'EUR' | 'CZK'; amount: number; on: string } | null;
+  /** Shown under the national average, never used to rank or sort. */
+  clinic_reported_success: { rate_percent: number; age_band: string; year: number; url: string } | null;
 }
+
+export type { Location as SearchLocation };
 
 export interface SearchResponse {
   service: SearchService;

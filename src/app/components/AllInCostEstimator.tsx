@@ -63,7 +63,7 @@ export function AllInCostEstimator() {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`grain text-sm font-semibold px-4 py-2 max-sm:min-h-11 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-deep focus-visible:ring-offset-2 ${
+      className={`grain text-sm font-bold px-4 py-2 max-sm:min-h-11 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-deep focus-visible:ring-offset-2 ${
         active ? 'bg-ink text-white' : 'bg-white/70 text-ink hover:bg-white'
       }`}
     >
@@ -94,10 +94,10 @@ export function AllInCostEstimator() {
       if (ship) rows.push(['Ship eggs to the UK', gbp(SHIP_BACK)]);
     }
     return (
-      <div className={`rounded-2xl p-5 ${loc === 'uk' ? 'bg-white/70' : 'bg-sky/40'} border border-sky/30`}>
+      <div className={`rounded-card p-5 ${loc === 'uk' ? 'bg-white/70' : 'bg-sky/40'} border border-sky/30`}>
         <div className="flex items-center gap-2 mb-3">
           <span className="text-peach-deep">{icon}</span>
-          <h4 className="font-semibold text-ink">{label}</h4>
+          <h4 className="font-bold text-ink">{label}</h4>
         </div>
         <div className="text-2xl font-bold text-ink mb-3 whitespace-nowrap">
           {gbp(range.low)} – {gbp(range.high)}
@@ -115,14 +115,14 @@ export function AllInCostEstimator() {
   };
 
   return (
-    <section className="glass rounded-2xl p-6 md:p-8 space-y-6" aria-labelledby="allin-heading">
+    <section className="glass rounded-card p-6 md:p-8 space-y-6" aria-labelledby="allin-heading">
       <div className="max-w-2xl">
-        <h3 id="allin-heading" className="text-2xl font-semibold tracking-tight text-ink mb-2">
-          The true all-in cost — UK vs Europe
+        <h3 id="allin-heading" className="text-2xl font-bold tracking-tight text-ink mb-2">
+          The true all-in cost: UK vs Europe
         </h3>
         <p className="text-sm text-muted-ink leading-relaxed">
           The headline cycle fee is only part of it. This is the realistic total once medication,
-          storage over time and — for treatment abroad — travel and shipping your eggs home are
+          storage over time and, for treatment abroad, travel and shipping your eggs home are
           included. Indicative ranges, not a quote.
         </p>
       </div>
@@ -130,7 +130,7 @@ export function AllInCostEstimator() {
       {/* Controls */}
       <div className="flex flex-wrap gap-x-8 gap-y-4">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">Cycles</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">Cycles</div>
           <div className="flex gap-2">
             {CYCLES.map((c) => (
               <Pill key={c} active={cycles === c} onClick={() => setCycles(c)}>{c}</Pill>
@@ -138,7 +138,7 @@ export function AllInCostEstimator() {
           </div>
         </div>
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">Years of storage</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">Years of storage</div>
           <div className="flex gap-2">
             {YEARS.map((y) => (
               <Pill key={y} active={years === y} onClick={() => setYears(y)}>{y}</Pill>
@@ -146,7 +146,7 @@ export function AllInCostEstimator() {
           </div>
         </div>
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">Ship eggs home</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">Ship eggs home</div>
           <Pill active={shipBack} onClick={() => setShipBack((s) => !s)}>
             {shipBack ? 'Included' : 'Not included'}
           </Pill>
@@ -160,17 +160,17 @@ export function AllInCostEstimator() {
 
       {gapHigh > 0 && (
         <p className="text-sm text-ink">
-          <span className="font-semibold">The gap:</span> for {cycles} cycle{cycles > 1 ? 's' : ''} and{' '}
+          <span className="font-bold">The gap:</span> for {cycles} cycle{cycles > 1 ? 's' : ''} and{' '}
           {years} years of storage, the UK works out roughly{' '}
-          <span className="font-semibold">
+          <span className="font-bold">
             {gbp(Math.max(0, gapLow))}–{gbp(gapHigh)}
           </span>{' '}
-          more — {shipBack ? 'even after shipping eggs home' : 'before shipping eggs home'}.
+          more, {shipBack ? 'even after shipping eggs home' : 'before shipping eggs home'}.
         </p>
       )}
 
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-2">
+        <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-2">
           Real published Europe prices behind these ranges
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -183,7 +183,7 @@ export function AllInCostEstimator() {
               className="grain flex items-center justify-between gap-3 bg-white/70 hover:bg-white rounded-xl px-4 py-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-deep"
             >
               <span className="min-w-0">
-                <span className="block font-semibold text-ink truncate">{c.clinic}</span>
+                <span className="block font-bold text-ink truncate">{c.clinic}</span>
                 <span className="block text-xs text-muted-ink truncate">{c.place} · {c.note}</span>
               </span>
               <span className="font-bold text-peach-deep whitespace-nowrap">{c.price}</span>
@@ -195,11 +195,11 @@ export function AllInCostEstimator() {
       <div className="flex gap-3 rounded-xl bg-blush/10 p-4">
         <Info className="w-5 h-5 text-peach-deep shrink-0 mt-0.5" />
         <p className="text-xs text-muted-ink leading-relaxed">
-          <span className="font-semibold text-ink">Indicative estimates, not quotes.</span>{' '}
+          <span className="font-bold text-ink">Indicative estimates, not quotes.</span>{' '}
           UK ranges come from the real clinic prices sourced in this tool; Europe ranges are built
           from the published clinic prices shown above (Spain / Greece / Czechia), converted at
           roughly €1 = £0.86. Medication depends on your AMH and protocol; success rates vary sharply
-          with age. Confirm current figures with a clinic — send an enquiry to get a quote.
+          with age. Confirm current figures with a clinic, then send an enquiry to get a quote.
         </p>
       </div>
     </section>

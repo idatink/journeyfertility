@@ -8,6 +8,7 @@ import { SelfAssessmentQuiz } from '../components/SelfAssessmentQuiz';
 import { FaqList } from './HomePage';
 import { FAQS, SITE, isPlaceholder } from '../lib/site';
 import { FROM_LEGACY } from '../lib/search';
+import { COVERAGE } from '../data/clinics';
 
 function usePageTitle(title: string) {
   useEffect(() => {
@@ -28,8 +29,8 @@ function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: strin
 /** Marks text that still needs Ida's review before it can be relied on. */
 function ReviewNote({ children }: { children: React.ReactNode }) {
   return (
-    <div className="glass rounded-2xl p-5 mb-10 text-sm text-muted-ink leading-relaxed max-w-3xl">
-      <span className="font-semibold text-peach-deep">Before publishing:</span> {children}
+    <div className="glass rounded-card p-5 mb-10 text-sm text-muted-ink leading-relaxed max-w-3xl">
+      <span className="font-bold text-peach-deep">Before publishing:</span> {children}
     </div>
   );
 }
@@ -64,10 +65,10 @@ export function CompanyPage() {
       <PageIntro eyebrow="Company" title="Company details">
         {SITE.name} is a {SITE.descriptor}, founded by {SITE.founder}.
       </PageIntro>
-      <dl className="glass rounded-2xl p-6 md:p-8 max-w-3xl divide-y divide-ink/10">
+      <dl className="glass rounded-card p-6 md:p-8 max-w-3xl divide-y divide-ink/10">
         {rows.map(([label, value]) => (
           <div key={label} className="py-3 grid sm:grid-cols-3 gap-1">
-            <dt className="text-sm font-semibold text-ink">{label}</dt>
+            <dt className="text-sm font-bold text-ink">{label}</dt>
             <dd className="sm:col-span-2 text-muted-ink">{value}</dd>
           </div>
         ))}
@@ -84,15 +85,15 @@ export function ContactPage() {
       <PageIntro eyebrow="Support" title="Contact us">
         We&rsquo;re a small non-profit, so email is the best way to reach us.
       </PageIntro>
-      <div className="glass rounded-2xl p-6 md:p-8 max-w-3xl space-y-3 text-muted-ink leading-relaxed">
+      <div className="glass rounded-card p-6 md:p-8 max-w-3xl space-y-3 text-muted-ink leading-relaxed">
         <p>
           Email:{' '}
           {emailIsReal ? (
-            <a href={`mailto:${SITE.contactEmail}`} className="font-semibold text-peach-deep underline underline-offset-2">
+            <a href={`mailto:${SITE.contactEmail}`} className="font-bold text-peach-deep underline underline-offset-2">
               {SITE.contactEmail}
             </a>
           ) : (
-            <span className="font-semibold text-ink">{SITE.contactEmail}</span>
+            <span className="font-bold text-ink">{SITE.contactEmail}</span>
           )}
         </p>
         <p>
@@ -101,7 +102,7 @@ export function ContactPage() {
         </p>
         <p>
           Many questions are answered in our{' '}
-          <Link to="/faqs" className="font-semibold text-peach-deep underline underline-offset-2">
+          <Link to="/faqs" className="font-bold text-peach-deep underline underline-offset-2">
             FAQs
           </Link>
           .
@@ -120,7 +121,7 @@ export function FaqsPage() {
       <FaqList faqs={FAQS} open={open} onToggle={(i) => setOpen((p) => ({ ...p, [i]: !p[i] }))} />
       <p className="mt-8 text-muted-ink">
         Can&rsquo;t find your answer?{' '}
-        <Link to="/contact" className="font-semibold text-peach-deep underline underline-offset-2">
+        <Link to="/contact" className="font-bold text-peach-deep underline underline-offset-2">
           Contact us
         </Link>
         .
@@ -156,10 +157,10 @@ export function NotFoundPage() {
         It may have moved. Try the home page or the guides.
       </PageIntro>
       <div className="flex flex-wrap gap-4">
-        <Link to="/" className="inline-flex items-center min-h-11 font-semibold text-peach-deep underline underline-offset-2">
+        <Link to="/" className="inline-flex items-center min-h-11 font-bold text-peach-deep underline underline-offset-2">
           Go to the home page
         </Link>
-        <Link to="/resources" className="inline-flex items-center min-h-11 font-semibold text-peach-deep underline underline-offset-2">
+        <Link to="/resources" className="inline-flex items-center min-h-11 font-bold text-peach-deep underline underline-offset-2">
           Read the guides
         </Link>
       </div>
@@ -191,24 +192,24 @@ export function DonatePage() {
         {SITE.name} is completely non-profit. It is free to use, has no adverts, and clinics cannot pay to be listed
         or ranked higher. If it helped you, you can support it with a donation.
       </PageIntro>
-      <div className="glass rounded-2xl p-6 md:p-8 max-w-3xl space-y-4">
+      <div className="glass rounded-card p-6 md:p-8 max-w-3xl space-y-4">
         {linkIsReal ? (
           <a
             href={SITE.donationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center h-12 px-8 rounded-md bg-blush hover:bg-peach text-ink font-semibold"
+            className="inline-flex items-center justify-center h-12 px-8 rounded-full bg-ink hover:bg-ink/90 text-white font-bold"
           >
             <Heart className="w-4 h-4 mr-2" aria-hidden="true" />
             Donate
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         ) : (
-          <p className="font-semibold text-ink">Donation link: {SITE.donationUrl}</p>
+          <p className="font-bold text-ink">Donation link: {SITE.donationUrl}</p>
         )}
         <p className="text-sm text-muted-ink leading-relaxed">
           Donations are taken by our donation platform, not by us, so we never see your card details. See our{' '}
-          <Link to="/privacy" className="hit-area font-semibold text-peach-deep underline underline-offset-2">
+          <Link to="/privacy" className="hit-area font-bold text-peach-deep underline underline-offset-2">
             privacy policy
           </Link>
           .
@@ -225,14 +226,15 @@ export function ForClinicsPage() {
       <PageIntro eyebrow="For clinics" title="How clinics appear on JourneyFertility">
         Clinics do not pay to be listed, and nothing a clinic pays could change where it appears in our results.
       </PageIntro>
-      <div className="glass rounded-2xl p-6 md:p-8 max-w-3xl space-y-4 text-muted-ink leading-relaxed">
+      <div className="glass rounded-card p-6 md:p-8 max-w-3xl space-y-4 text-muted-ink leading-relaxed">
         <p>
-          We list UK clinics using their own published price lists and link to their results on the HFEA register.
+          We list clinics {COVERAGE} using their own published price lists. UK clinics link to their results on the
+          HFEA register; clinics abroad show their country&rsquo;s official national figures where they are published.
           Where a clinic does not publish a price, we say so rather than estimate.
         </p>
         <p>
           If something about your clinic is out of date, please{' '}
-          <Link to="/contact" className="hit-area font-semibold text-peach-deep underline underline-offset-2">
+          <Link to="/contact" className="hit-area font-bold text-peach-deep underline underline-offset-2">
             contact us
           </Link>{' '}
           with a link to the published source.

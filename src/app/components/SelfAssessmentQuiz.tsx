@@ -164,12 +164,12 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-card max-w-lg w-full max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-start justify-between gap-4">
           <div>
-            <h2 id="assessment-title" className="text-2xl font-semibold tracking-tight text-ink">
+            <h2 id="assessment-title" className="text-2xl font-bold tracking-tight text-ink">
               {showResult ? 'Where to start' : 'A quick way to find your starting point'}
             </h2>
             <p className="text-sm text-muted-ink mt-1 flex items-center gap-1.5">
@@ -205,7 +205,7 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
             <div className="p-6 space-y-3">
               {step === 1 && (
                 <>
-                  <h3 className="text-lg font-semibold text-ink mb-2">What brings you here?</h3>
+                  <h3 className="text-lg font-bold text-ink mb-2">What brings you here?</h3>
                   {GOAL_OPTIONS.map((o) => (
                     <Option key={o.value} active={goal === o.value} onSelect={() => setGoal(o.value)}>
                       {o.label}
@@ -216,7 +216,7 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
 
               {step === 2 && (
                 <>
-                  <h3 className="text-lg font-semibold text-ink mb-2">
+                  <h3 className="text-lg font-bold text-ink mb-2">
                     Have you had a fertility check, like an AMH test?
                   </h3>
                   {TESTED_OPTIONS.map((o) => (
@@ -229,7 +229,7 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
 
               {step === 3 && (
                 <>
-                  <h3 className="text-lg font-semibold text-ink mb-2">
+                  <h3 className="text-lg font-bold text-ink mb-2">
                     What matters most as you compare?
                   </h3>
                   {PRIORITY_OPTIONS.map((o) => (
@@ -261,21 +261,21 @@ export function SelfAssessmentQuiz({ onClose, onPick, onResources }: SelfAssessm
             const rec = buildRecommendation(goal!, tested!);
             return (
               <div className="p-6 space-y-5">
-                <div className="rounded-2xl bg-sky/40 border border-sky/30 p-5">
-                  <h3 className="text-lg font-semibold text-ink mb-1.5">{rec.title}</h3>
+                <div className="rounded-card bg-sky/40 border border-sky/30 p-5">
+                  <h3 className="text-lg font-bold text-ink mb-1.5">{rec.title}</h3>
                   <p className="text-sm text-muted-ink leading-relaxed">{rec.body}</p>
                 </div>
 
                 {priority && (
                   <p className="text-sm text-muted-ink leading-relaxed">
-                    <span className="font-semibold text-peach-deep">Tip:</span> {PRIORITY_TIP[priority]}
+                    <span className="font-bold text-peach-deep">Tip:</span> {PRIORITY_TIP[priority]}
                   </p>
                 )}
 
                 <div className="space-y-3">
                   <Button
                     onClick={() => onPick(rec.primary.service)}
-                    className="w-full h-12 bg-blush hover:bg-peach text-ink font-semibold"
+                    className="w-full h-12 rounded-full bg-ink hover:bg-ink/90 text-white font-bold"
                   >
                     {rec.primary.label}
                     <ArrowRight className="w-4 h-4 ml-2" />

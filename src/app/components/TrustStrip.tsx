@@ -14,13 +14,13 @@ const POINTS = [
 
 export function TrustStrip() {
   return (
-    <ul className="glass rounded-2xl p-4 md:p-5 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-4">
+    <ul className="rounded-card bg-white p-4 md:p-5 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-4">
       {POINTS.map(({ icon: Icon, label }) => (
         <li key={label} className="flex items-center gap-2.5">
-          <span className="shrink-0 w-8 h-8 rounded-full bg-sky/60 flex items-center justify-center text-peach-deep">
+          <span className="shrink-0 w-11 h-11 rounded-full bg-sky flex items-center justify-center text-ink">
             <Icon className="w-4 h-4" aria-hidden="true" />
           </span>
-          <span className="text-sm font-medium text-ink leading-snug">{label}</span>
+          <span className="text-label font-bold text-ink leading-snug">{label}</span>
         </li>
       ))}
     </ul>

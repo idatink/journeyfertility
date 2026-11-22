@@ -54,33 +54,33 @@ export function OptionsComparison({ onPick }: { onPick: (service: ServiceId) => 
   return (
     <div className="space-y-6">
       <div className="max-w-2xl">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink mb-2">
+        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-2">
           Not sure which path is right for you?
         </h2>
         <p className="text-muted-ink leading-relaxed">
-          The quick version: <span className="text-ink font-semibold">freezing preserves for later; IVF is treatment to conceive now.</span>{' '}
+          The quick version: <span className="text-ink font-bold">freezing preserves for later; IVF is treatment to conceive now.</span>{' '}
           If you&rsquo;re weighing it all up, a fertility test is the low-cost first step.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {OPTIONS.map((o) => (
-          <div key={o.service} className="glass rounded-2xl p-5 flex flex-col">
-            <h3 className="text-lg font-semibold text-ink leading-tight">{o.title}</h3>
-            <p className="text-sm font-semibold text-peach-deep mb-3">{o.tagline}</p>
+          <div key={o.service} className="glass rounded-card p-5 flex flex-col">
+            <h3 className="text-lg font-bold text-ink leading-tight">{o.title}</h3>
+            <p className="text-sm font-bold text-peach-deep mb-3">{o.tagline}</p>
 
             <div className="mb-3">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-1">Best if</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-1">Best if</div>
               <p className="text-sm text-ink leading-snug">{o.bestIf}</p>
             </div>
             <div className="mb-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted-ink mb-1">How it works</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-muted-ink mb-1">How it works</div>
               <p className="text-sm text-muted-ink leading-snug">{o.how}</p>
             </div>
 
             <button
               onClick={() => onPick(o.service)}
-              className="mt-auto inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-peach-deep hover:gap-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-deep focus-visible:ring-offset-2 rounded-md"
+              className="mt-auto inline-flex items-center gap-1.5 min-h-11 text-sm font-bold text-peach-deep hover:gap-2.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach-deep focus-visible:ring-offset-2 rounded-md"
             >
               {o.cta}
               <ArrowRight className="w-4 h-4" />

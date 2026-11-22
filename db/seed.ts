@@ -8,7 +8,7 @@
  * Success rates are not seeded: the site has no clinic-level HFEA figures yet.
  */
 import { getDatabase } from '@netlify/database';
-import { REAL_CLINICS, type Clinic } from '../src/app/data/clinics';
+import { REAL_CLINICS, countryOf, isAbroad, type Clinic } from '../src/app/data/clinics';
 import { CITY_REGION, type SearchService } from '../src/app/lib/search';
 
 const SERVICE_FIELDS: Record<SearchService, keyof Clinic> = {
@@ -62,7 +62,9 @@ function websiteFrom(url?: string): string | null {
 }
 
 async function main() {
-  const missing = REAL_CLINICS.filter((c) => !CITY_REGION[c.city]);
+  // Clinics abroad are filed under the region 'abroad'; UK clinics need a UK region.
+  const regionOf = (c: Clinic) => (isAbroad(c) ? 'abroad' : CITY_REGION[c.city]);
+  const missing = REAL_CLINICS.filter((c) => !regionOf(c));
   if (missing.length) {
     throw new Error(`No region for: ${missing.map((c) => `${c.slug} (${c.city})`).join(', ')}`);
   }
@@ -73,13 +75,13 @@ async function main() {
     await client.query('BEGIN');
     for (const c of REAL_CLINICS) {
       const { rows } = await client.query<{ id: number }>(
-        `INSERT INTO clinics (name, slug, city, region, website_url, is_active, updated_at)
-         VALUES ($1, $2, $3, $4, $5, TRUE, NOW())
+        `INSERT INTO clinics (name, slug, city, region, country, website_url, is_active, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, TRUE, NOW())
          ON CONFLICT (slug) DO UPDATE SET
-           name = EXCLUDED.name, city = EXCLUDED.city, region = EXCLUDED.region,
+           name = EXCLUDED.name, city = EXCLUDED.city, region = EXCLUDED.region, country = EXCLUDED.country,
            website_url = EXCLUDED.website_url, is_active = TRUE, updated_at = NOW()
          RETURNING id`,
-        [c.clinicName, c.slug, c.city, CITY_REGION[c.city], websiteFrom(c.priceSourceUrl)],
+        [c.clinicName, c.slug, c.city, regionOf(c), countryOf(c), websiteFrom(c.priceSourceUrl)],
       );
       const clinicId = rows[0].id;
 
@@ -91,8 +93,10 @@ async function main() {
           `INSERT INTO clinic_services (
              clinic_id, service, published_price_gbp, price_includes, price_excludes,
              medication_estimate_gbp, annual_storage_gbp, first_year_storage_included,
-             consultation_gbp, price_source_url, price_checked_at, price_checked_label)
-           VALUES ($1, $2, $3, $4, $5, NULL, $6, $7, $8, $9, $10, $11)
+             consultation_gbp, price_source_url, price_checked_at, price_checked_label,
+             travel_included, travel_estimate_gbp, egg_shipping_gbp,
+             original_currency, original_amount, converted_on)
+           VALUES ($1, $2, $3, $4, $5, NULL, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
            ON CONFLICT (clinic_id, service) DO UPDATE SET
              published_price_gbp = EXCLUDED.published_price_gbp,
              price_includes = EXCLUDED.price_includes,
@@ -103,7 +107,13 @@ async function main() {
              consultation_gbp = EXCLUDED.consultation_gbp,
              price_source_url = EXCLUDED.price_source_url,
              price_checked_at = EXCLUDED.price_checked_at,
-             price_checked_label = EXCLUDED.price_checked_label`,
+             price_checked_label = EXCLUDED.price_checked_label,
+             travel_included = EXCLUDED.travel_included,
+             travel_estimate_gbp = EXCLUDED.travel_estimate_gbp,
+             egg_shipping_gbp = EXCLUDED.egg_shipping_gbp,
+             original_currency = EXCLUDED.original_currency,
+             original_amount = EXCLUDED.original_amount,
+             converted_on = EXCLUDED.converted_on`,
           [
             clinicId,
             service,
@@ -120,7 +130,27 @@ async function main() {
             c.priceSourceUrl ?? null,
             checkedDate(c.priceCheckedLabel),
             c.priceCheckedLabel ?? null,
+            isAbroad(c) ? c.travelIncluded ?? false : null,
+            isAbroad(c) ? c.travelEstimateGbp ?? null : null,
+            isAbroad(c) && service === 'egg_freezing' ? c.eggShippingGbp ?? null : null,
+            c.convertedFrom?.currency ?? null,
+            c.convertedFrom?.amount ?? null,
+            c.convertedFrom?.on ?? null,
           ],
+        );
+      }
+
+      // A clinic abroad may publish its own success figure. It is stored as clinic-reported, with
+      // its link and year, and the search never ranks or sorts by it.
+      if (isAbroad(c) && c.clinicReportedSuccess) {
+        const r = c.clinicReportedSuccess;
+        await client.query(
+          `INSERT INTO success_rates (clinic_id, service, age_band, rate_percent, source, period, source_url, data_year)
+           VALUES ($1, 'ivf', $2, $3, 'clinic_reported', $4, $5, $6)
+           ON CONFLICT (clinic_id, service, age_band, period) DO UPDATE SET
+             rate_percent = EXCLUDED.rate_percent, source = EXCLUDED.source,
+             source_url = EXCLUDED.source_url, data_year = EXCLUDED.data_year`,
+          [clinicId, r.ageBand, r.ratePercent, String(r.year), r.url, r.year],
         );
       }
     }

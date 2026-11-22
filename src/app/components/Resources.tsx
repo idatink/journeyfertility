@@ -652,8 +652,8 @@ const CATEGORIES = Object.keys(CATEGORY_SLUGS) as Category[];
 const categoryFromSlug = (slug?: string) => CATEGORIES.find((c) => CATEGORY_SLUGS[c] === slug);
 export const guidePath = (a: Article) => `/guides/${CATEGORY_SLUGS[a.category]}/${a.id}`;
 
-const backLink = 'inline-flex items-center gap-2 min-h-11 mb-6 text-sm font-semibold text-muted-ink hover:text-ink rounded-md';
-const tagClass = 'grain text-xs font-semibold uppercase tracking-wide text-peach-deep bg-sky/70 px-3 py-1 rounded-full';
+const backLink = 'inline-flex items-center gap-2 min-h-11 mb-6 text-sm font-bold text-muted-ink hover:text-ink rounded-md';
+const tagClass = 'grain text-xs font-bold uppercase tracking-wide text-peach-deep bg-sky/70 px-3 py-1 rounded-full';
 
 /** /guides/:category/:articleId */
 export function GuideArticle() {
@@ -671,7 +671,7 @@ export function GuideArticle() {
         All {article.category.toLowerCase()} guides
       </Link>
 
-      <div className="relative rounded-2xl overflow-hidden mb-8 h-40 md:h-52">
+      <div className="relative rounded-card overflow-hidden mb-8 h-40 md:h-52">
         <img
           src={CATEGORY_COVERS[article.category]}
           alt=""
@@ -695,7 +695,7 @@ export function GuideArticle() {
       <article className="space-y-10">
         {article.sections.map((section, i) => (
           <section key={i}>
-            <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-ink mb-4">{section.heading}</h2>
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink mb-4">{section.heading}</h2>
             <div className="space-y-4">
               {section.body.map((p, j) => (
                 <p key={j} className="text-muted-ink leading-relaxed">
@@ -707,7 +707,7 @@ export function GuideArticle() {
         ))}
       </article>
 
-      <div className="glass rounded-2xl p-6 mt-12 space-y-3 text-sm text-muted-ink leading-relaxed">
+      <div className="glass rounded-card p-6 mt-12 space-y-3 text-sm text-muted-ink leading-relaxed">
         <p>
           This article is general educational information, not medical advice. Fertility care is highly individual, so
           always discuss your own situation with a qualified clinician before making decisions about treatment.
@@ -723,7 +723,7 @@ export function Resources() {
   const { category: slug } = useParams();
   const category = categoryFromSlug(slug);
   useEffect(() => {
-    document.title = `${category ? `${category} guides` : 'Resources'} | JourneyFertility`;
+    document.title = `${category ? `${category} guides` : 'Learn'} | JourneyFertility`;
   }, [category]);
   if (slug && !category) return <Navigate to="/resources" replace />;
 
@@ -736,7 +736,7 @@ export function Resources() {
   return (
     <div>
       <div className="max-w-2xl mb-10">
-        <Eyebrow>Resources</Eyebrow>
+        <Eyebrow>Learn</Eyebrow>
         <h1 className="font-display text-4xl md:text-6xl text-ink mb-5 leading-tight text-balance">
           {category ? `${category} guides` : 'Understand your options'}
         </h1>
@@ -767,7 +767,7 @@ export function Resources() {
           <Link
             key={article.id}
             to={guidePath(article)}
-            className="group glass rounded-2xl overflow-hidden text-left flex flex-col transition-all duration-200 motion-reduce:transition-none hover:-translate-y-0.5"
+            className="group glass rounded-card overflow-hidden text-left flex flex-col transition-all duration-200 motion-reduce:transition-none hover:-translate-y-0.5"
           >
             <div className="relative h-28 overflow-hidden">
               <img
@@ -791,10 +791,10 @@ export function Resources() {
                 </span>
               </div>
 
-              <h2 className="text-lg font-semibold text-ink leading-snug mb-3">{article.title}</h2>
+              <h2 className="text-lg font-bold text-ink leading-snug mb-3">{article.title}</h2>
               <p className="text-sm text-muted-ink leading-relaxed mb-5 flex-1">{article.excerpt}</p>
 
-              <span className="flex items-center gap-1.5 text-sm font-semibold text-peach-deep">
+              <span className="flex items-center gap-1.5 text-sm font-bold text-peach-deep">
                 Read the guide
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </span>

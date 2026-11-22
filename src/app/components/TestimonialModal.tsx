@@ -16,7 +16,7 @@ export function TestimonialModal({ testimonial, onClose }: TestimonialModalProps
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div 
-        className="relative w-full max-w-4xl h-[600px] rounded-3xl overflow-hidden"
+        className="relative w-full max-w-4xl h-[600px] rounded-card overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Background Image */}
@@ -58,14 +58,14 @@ export function TestimonialModal({ testimonial, onClose }: TestimonialModalProps
           {/* Middle Section - Quote & Service */}
           <div className="space-y-4 max-w-lg">
             {/* Quote */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6">
+            <div className="bg-white/10 backdrop-blur-md rounded-card p-6">
               <p className="text-white text-xl italic text-center">
                 "{testimonial.quote}"
               </p>
             </div>
             
             {/* Service Used */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+            <div className="bg-white/10 backdrop-blur-md rounded-card p-6 text-center">
               <p className="text-white/80 text-sm mb-2">Service used</p>
               <p className="text-white text-xl">{testimonial.service}</p>
             </div>

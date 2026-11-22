@@ -9,10 +9,12 @@
   --stone: #f7f5f2;        /* warm off-white page ground */
   --white: #ffffff;
   --peach: #e0714a;        /* bright terracotta — motif, warm accent fills, focus */
-  --peach-deep: #a33f1c;   /* accessible peach for accent text and links: 5.9:1 on stone, 4.6:1 on the warmest wash */
+  /* Darkened peach for small text: eyebrows, links, tag text. 5.9:1 on stone, 5.0:1 on blush at 25%.
+     The brief's suggested #B4502D only reaches 4.0:1 on the blush tag, so this darker step is used. */
+  --peach-deep: #a33f1c;
   --blush: #f4a28c;        /* soft warm — tints and friendly CTAs */
   --sky: #dce6f0;          /* cool soft fill */
-  --muted-ink: #665f58;    /* warm muted text */
+  --muted-ink: #6b6866;    /* ink at 70% on stone, as a solid colour: 5.1:1 on stone, 5.3:1 on white */
 
   /* Radii (card: full · 22 · 12) */
   --radius-sm: 0.75rem;    /* 12px — chips, inputs, small cards */
@@ -112,6 +114,36 @@
   --color-blush: var(--blush);
   --color-sky: var(--sky);
   --color-muted-ink: var(--muted-ink);
+  --color-white: var(--white);
+
+  /* Type scale (design system 0b). Arimo throughout: 700 for headings, 400 for body. */
+  --text-display: 3.75rem;            /* 60px hero H1, desktop */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-sm: 2.375rem;        /* 38px hero H1, mobile */
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-title: 1.9375rem;            /* 31px screen title (H2) */
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.01em;
+  --text-card: 1.3125rem;             /* 21px card title */
+  --text-card--line-height: 1.25;
+  --text-list: 1.09375rem;            /* 17.5px list title */
+  --text-list--line-height: 1.3;
+  --text-body: 0.96875rem;            /* 15.5px body */
+  --text-body--line-height: 1.55;
+  --text-label: 0.84375rem;           /* 13.5px label */
+  --text-label--line-height: 1.4;
+  --text-eyebrow: 0.8125rem;          /* 13px eyebrow */
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.12em;
+
+  /* Radius (design system 0b): full for pills, 22px for cards, 12px for small elements. */
+  --radius-card: 1.375rem;
+  --radius-small: 0.75rem;
+
+  /* Soft shadow for the search pill and raised cards. */
+  --shadow-soft: 0 4px 20px color-mix(in srgb, var(--ink) 8%, transparent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -252,36 +284,24 @@ html {
 
 body {
   font-family: 'Arimo', Arial, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.55;
   /* One flat cream surface, so the hero photo and the page read as one. */
   background-color: var(--stone);
 }
 
 /*
- * Display serif for page and section headings: Instrument Serif, self-hosted from /public/fonts
- * (SIL Open Font Licence, see src/assets/fonts/INSTRUMENT-SERIF-LICENSE.txt). index.html preloads
- * the regular face; font-display: optional means a late font is skipped rather than swapped in,
- * so headings never shift.
+ * Display headings: Arimo 700 only, heavier and tighter than body text (design system 0b).
+ * No serif and no second typeface.
  */
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: optional;
-  src: url('/fonts/instrument-serif-400.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: italic;
-  font-weight: 400;
-  font-display: optional;
-  src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2');
-}
-
 .font-display {
-  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  font-weight: 400;
+  font-family: 'Arimo', Arial, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
 }
 
 @layer utilities {
@@ -306,9 +326,9 @@ body {
   .glass-tint {
     background: linear-gradient(
       135deg,
-      rgba(222, 232, 255, 0.65) 0%,
-      rgba(255, 255, 255, 0.5) 50%,
-      rgba(248, 173, 124, 0.28) 100%
+      color-mix(in srgb, var(--sky) 65%, transparent) 0%,
+      color-mix(in srgb, var(--white) 50%, transparent) 50%,
+      color-mix(in srgb, var(--blush) 28%, transparent) 100%
     );
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -360,7 +380,7 @@ body {
 
   /* The signature gradient from the palette */
   .gradient-brand {
-    background: linear-gradient(145deg, #dee8ff 0%, #fdf1e8 48%, #f8ad7c 100%);
+    background: linear-gradient(145deg, var(--sky) 0%, var(--stone) 48%, var(--blush) 100%);
   }
 }
 

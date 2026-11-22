@@ -28,7 +28,7 @@ export function HowTrackingWorks() {
       <div className="max-w-2xl">
         <h2
           id="how-tracking-heading"
-          className="text-3xl font-semibold tracking-tight text-ink mb-3"
+          className="text-3xl font-bold tracking-tight text-ink mb-3"
         >
           How fertility tracking works, without overspending
         </h2>
@@ -41,13 +41,13 @@ export function HowTrackingWorks() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* One-off baseline */}
-        <div className="glass rounded-2xl p-6 flex flex-col">
+        <div className="glass rounded-card p-6 flex flex-col">
           <div className="flex items-center gap-3 mb-3">
             <span className="grain flex items-center justify-center w-10 h-10 rounded-full bg-sky/70 text-peach-deep">
               <FlaskConical className="w-5 h-5" />
             </span>
             <div>
-              <h3 className="text-lg font-semibold text-ink">
+              <h3 className="text-lg font-bold text-ink">
                 A baseline hormone check
               </h3>
               <p className="text-xs font-medium uppercase tracking-wide text-peach-deep">
@@ -75,13 +75,13 @@ export function HowTrackingWorks() {
         </div>
 
         {/* Ongoing tracking */}
-        <div className="glass rounded-2xl p-6 flex flex-col">
+        <div className="glass rounded-card p-6 flex flex-col">
           <div className="flex items-center gap-3 mb-3">
             <span className="grain flex items-center justify-center w-10 h-10 rounded-full bg-accent text-peach-deep">
               <Repeat className="w-5 h-5" />
             </span>
             <div>
-              <h3 className="text-lg font-semibold text-ink">
+              <h3 className="text-lg font-bold text-ink">
                 Tracking your cycle
               </h3>
               <p className="text-xs font-medium uppercase tracking-wide text-peach-deep">
@@ -112,10 +112,10 @@ export function HowTrackingWorks() {
 
       {/* The trap + the NHS route */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="glass rounded-2xl p-5 flex gap-3">
+        <div className="glass rounded-card p-5 flex gap-3">
           <PiggyBank className="w-5 h-5 text-peach-deep shrink-0 mt-0.5" />
           <p className="text-sm text-muted-ink leading-relaxed">
-            <span className="font-semibold text-ink">
+            <span className="font-bold text-ink">
               Skip the monthly panel.
             </span>{' '}
             A repeat hormone subscription is rarely worth it: your reserve
@@ -123,10 +123,10 @@ export function HowTrackingWorks() {
             covers most people.
           </p>
         </div>
-        <div className="glass rounded-2xl p-5 flex gap-3">
+        <div className="glass rounded-card p-5 flex gap-3">
           <HeartPulse className="w-5 h-5 text-peach-deep shrink-0 mt-0.5" />
           <p className="text-sm text-muted-ink leading-relaxed">
-            <span className="font-semibold text-ink">Ask the NHS first.</span>{' '}
+            <span className="font-bold text-ink">Ask the NHS first.</span>{' '}
             Your GP can run some hormone bloods and refer you. AMH isn't routine
             on the NHS unless you're referred for treatment, but it's worth
             asking before you pay privately.
