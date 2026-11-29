@@ -196,20 +196,22 @@ const REAL_CLINICS: Clinic[] = [
     city: 'Cambridge',
     hfeaUrl: HFEA,
     fundingRoutes: ['nhs', 'private'],
-    // Bourn Hall does not sell a standalone "elective embryo freezing" product.
-    // The cost to create and freeze embryos is the IVF package (£4,495), which
-    // includes the freeze fee, first year of storage and a transfer; medication
-    // is separate, and storage after year one is £420/yr. From their patient
-    // price list.
+    // From Bourn Hall's "Financial Information" PDF dated 2 Jul 2026.
+    // No standalone "elective embryo freezing" product: the cost to create and
+    // freeze embryos is the IVF package (£4,495, unchanged from the 2024 list),
+    // medication separate. Egg freezing package £4,745 includes the first 12
+    // months of storage. The 2026 list doesn't state the yearly storage fee
+    // clearly, so storage is left blank rather than mixing in the 2024 £420.
     ivfCycle: 4495,
-    eggFreezingCycle: null,
+    eggFreezingCycle: 4745,
     embryoCycle: 4495,
     testingFee: null,
     consultation: 275,
-    storagePerYear: 420,
+    storagePerYear: null,
     medsIncluded: false,
-    priceSourceUrl: 'https://www.bournhall.co.uk/fees-funding/our-prices/',
-    priceCheckedLabel: '2024 list',
+    priceSourceUrl:
+      'https://www.bournhall.co.uk/wp-content/uploads/Financial-Information-Bourn-Hall-Fertility-Clinic-02.7.2026.pdf',
+    priceCheckedLabel: 'Jul 2026 list',
   },
   {
     id: 8,
@@ -233,13 +235,17 @@ const REAL_CLINICS: Clinic[] = [
     city: 'London',
     hfeaUrl: HFEA,
     fundingRoutes: ['nhs', 'private'],
-    ivfCycle: null,
-    eggFreezingCycle: null,
-    embryoCycle: null,
+    // Self-funded pathway price list. Medication is not included. The page
+    // carries no "valid from" date, so it is dated to when it was read.
+    ivfCycle: 3675,
+    eggFreezingCycle: 3300,
+    embryoCycle: 3990,
     testingFee: null,
-    consultation: null,
-    storagePerYear: null,
+    consultation: 300,
+    storagePerYear: 350,
     medsIncluded: false,
+    priceSourceUrl: 'https://guysandstthomasspecialistcare.co.uk/services/self-funded-fertility-pathway/',
+    priceCheckedLabel: 'Nov 2026',
   },
   {
     id: 10,
@@ -314,13 +320,18 @@ const REAL_CLINICS: Clinic[] = [
     city: 'Glasgow',
     hfeaUrl: HFEA,
     fundingRoutes: ['private'],
+    // TFP GCRM fertility preservation page: egg freezing includes retrieval and
+    // freezing; embryo freezing includes retrieval, fertilisation and freezing.
+    // Medication separate. No date on the page, so dated to when it was read.
     ivfCycle: null,
-    eggFreezingCycle: null,
-    embryoCycle: null,
+    eggFreezingCycle: 3845,
+    embryoCycle: 5405,
     testingFee: null,
     consultation: null,
-    storagePerYear: null,
+    storagePerYear: 389,
     medsIncluded: false,
+    priceSourceUrl: 'https://tfp-fertility.com/en-gb/tfp-gcrm-fertility/fertility-preservation',
+    priceCheckedLabel: 'Nov 2026',
   },
   {
     id: 15,
