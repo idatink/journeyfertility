@@ -1,0 +1,28 @@
+name: Build check
+
+# Builds every pull request (without deploying) so a broken build is caught
+# before it reaches main and the live site.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Every route has its own page
+        run: |
+          for p in egg-freezing embryo-freezing ivf fertility-testing guides about privacy; do
+            test -f "dist/$p/index.html" || { echo "missing dist/$p/index.html"; exit 1; }
+          done
+          test -f dist/sitemap.xml && test -f dist/404.html && test -f dist/robots.txt

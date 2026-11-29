@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { initialRoute, useUrlSync, type ViewMode } from './lib/routes';
 import { Search, PoundSterling, Menu, User, ChevronDown, ChevronRight, Building2, Snowflake, Baby, Activity, Sparkles, HeartPulse, Clock, Heart, Users, Sprout, X } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from './components/ui/select';
@@ -182,9 +183,13 @@ function RotatingWord() {
 }
 
 export default function App() {
-  const [serviceType, setServiceType] = useState('egg-freezing');
+  // The URL the visitor landed on decides the first view, so links to
+  // /egg-freezing, /guides etc. open the right page directly.
+  const [route0] = useState(initialRoute);
+  const [serviceType, setServiceType] = useState<string>(route0.service);
   const [showFAQ, setShowFAQ] = useState<Record<number, boolean>>({});
-  const [viewMode, setViewMode] = useState<'home' | 'costings' | 'resources' | 'about' | 'privacy'>('home');
+  const [viewMode, setViewMode] = useState<ViewMode>(route0.view);
+  useUrlSync(viewMode, serviceType, setViewMode, setServiceType);
   const [resourcesCategory, setResourcesCategory] = useState('All');
   const [location, setLocation] = useState('all');
   const [clinic, setClinic] = useState('all');

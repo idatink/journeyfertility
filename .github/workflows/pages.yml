@@ -24,9 +24,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # Relative base so the build works both at the custom domain root and at
-      # idatink.github.io/journeyfertility/ before DNS is moved.
-      - run: npx vite build --base=./
+      # Absolute base: the site is served from the custom domain root, and nested
+      # routes (/egg-freezing, /guides…) need asset paths that don't depend on
+      # the current folder. postbuild writes a page per route + sitemap.
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
