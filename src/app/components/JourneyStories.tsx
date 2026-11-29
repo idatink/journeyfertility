@@ -6,6 +6,7 @@ import {
   PATH_LABELS,
   type JourneyStory,
 } from '../lib/stories';
+import { trackEvent } from '../lib/analytics';
 
 /**
  * "Women who've been where you are": video stories on the homepage.
@@ -49,7 +50,10 @@ export function JourneyStories() {
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {stories.map((story) => (
           <li key={story.id}>
-            <StoryCard story={story} example={isExample} onPlay={() => setOpen(story)} />
+            <StoryCard story={story} example={isExample} onPlay={() => {
+                trackEvent('story-play', story.id);
+                setOpen(story);
+              }} />
           </li>
         ))}
       </ul>

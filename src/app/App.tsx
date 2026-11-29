@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { initialRoute, useUrlSync, type ViewMode } from './lib/routes';
+import { trackEvent } from './lib/analytics';
 import { Search, PoundSterling, Menu, User, ChevronDown, ChevronRight, Building2, Snowflake, Baby, Activity, Sparkles, HeartPulse, Clock, Heart, Users, Sprout, X } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from './components/ui/select';
@@ -464,6 +465,7 @@ export default function App() {
                     // Take the user straight to the tailored comparison. A
                     // scroll-to-search left the actual results below the fold
                     // and read as "nothing happened".
+                    trackEvent('persona', stage.id);
                     setServiceType(stage.service);
                     setSelectedStage(stage.id);
                     setUserAge(parseInt(stage.age, 10));
@@ -913,12 +915,14 @@ export default function App() {
         <SelfAssessmentQuiz
           onClose={() => setShowQuiz(false)}
           onPick={(service) => {
+            trackEvent('quiz-complete', service);
             setServiceType(service);
             setViewMode('costings');
             setShowQuiz(false);
             window.scrollTo(0, 0);
           }}
           onResources={() => {
+            trackEvent('quiz-complete', 'guides');
             setResourcesCategory('All');
             setViewMode('resources');
             setShowQuiz(false);
