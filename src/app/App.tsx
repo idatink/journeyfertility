@@ -9,6 +9,7 @@ import { ServiceExplainer } from './components/ServiceExplainer';
 import { OptionsComparison } from './components/OptionsComparison';
 import { TrustStrip } from './components/TrustStrip';
 import { CommunityInsights } from './components/CommunityInsights';
+import { JourneyStories } from './components/JourneyStories';
 import { SelfAssessmentQuiz } from './components/SelfAssessmentQuiz';
 import { Resources } from './components/Resources';
 import { BUDGET_BRACKETS } from './lib/budget';
@@ -787,6 +788,7 @@ export default function App() {
 
         {/* Community insights — honest research signal, the missing trust lever */}
         <div className="mb-16">
+          <JourneyStories />
           <CommunityInsights />
         </div>
 
