@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import routesMeta from './routes-meta.json';
+import { trackPage } from './analytics';
 
 /**
  * Real URLs for each view, so every page can be linked, shared and indexed.
@@ -99,6 +100,7 @@ export function useUrlSync(
     }
     first.current = false;
     setMeta(path);
+    trackPage(path, document.title);
   }, [view, service]);
 
   useEffect(() => {
