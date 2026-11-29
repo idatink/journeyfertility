@@ -1,0 +1,37 @@
+{
+  "site": "https://journeyfertility.com",
+  "routes": {
+    "/": {
+      "title": "JourneyFertility — compare fertility clinics and costs",
+      "description": "Compare UK fertility clinics, treatments and the true all-in cost of egg freezing, embryo freezing, IVF and fertility testing."
+    },
+    "/egg-freezing": {
+      "title": "Egg freezing costs in the UK, compared | JourneyFertility",
+      "description": "Compare published egg freezing prices at UK clinics side by side: cycle fee, consultation and yearly storage, with HFEA results for each clinic."
+    },
+    "/embryo-freezing": {
+      "title": "Embryo freezing costs in the UK, compared | JourneyFertility",
+      "description": "Compare published embryo freezing prices at UK clinics, with what each package includes and links to verified HFEA results."
+    },
+    "/ivf": {
+      "title": "IVF costs in the UK, compared | JourneyFertility",
+      "description": "Compare published IVF cycle prices at UK fertility clinics, NHS and private, with HFEA success data for each clinic."
+    },
+    "/fertility-testing": {
+      "title": "Fertility tests and AMH test prices in the UK | JourneyFertility",
+      "description": "Compare at-home and clinic fertility tests in the UK: AMH and hormone panels, prices, turnaround and clinician review."
+    },
+    "/guides": {
+      "title": "Fertility guides: egg freezing, testing, IVF and costs | JourneyFertility",
+      "description": "Plain-language guides to egg freezing, fertility testing, IVF and what it really costs in the UK, so you can ask better questions."
+    },
+    "/about": {
+      "title": "About JourneyFertility — why we built it",
+      "description": "JourneyFertility is an independent UK comparison service, not a clinic, built so women don't have to navigate fertility alone."
+    },
+    "/privacy": {
+      "title": "Privacy notice | JourneyFertility",
+      "description": "How JourneyFertility handles your information."
+    }
+  }
+}
