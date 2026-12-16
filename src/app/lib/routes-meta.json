@@ -2,8 +2,8 @@
   "site": "https://journeyfertility.com",
   "routes": {
     "/": {
-      "title": "JourneyFertility — compare fertility clinics and costs",
-      "description": "Compare UK fertility clinics, treatments and the true all-in cost of egg freezing, embryo freezing, IVF and fertility testing."
+      "title": "JourneyFertility | Compare UK fertility clinics and costs",
+      "description": "A free, non-profit way to compare UK fertility clinics, tests and the published cost of egg freezing, embryo freezing and IVF."
     },
     "/egg-freezing": {
       "title": "Egg freezing costs in the UK, compared | JourneyFertility",
@@ -26,12 +26,108 @@
       "description": "Plain-language guides to egg freezing, fertility testing, IVF and what it really costs in the UK, so you can ask better questions."
     },
     "/about": {
-      "title": "About JourneyFertility — why we built it",
-      "description": "JourneyFertility is an independent UK comparison service, not a clinic, built so women don't have to navigate fertility alone."
+      "title": "About | JourneyFertility, a non-profit comparison service",
+      "description": "JourneyFertility is a non-profit comparison service, not a clinic. No clinic can pay to be listed or ranked higher."
     },
     "/privacy": {
       "title": "Privacy notice | JourneyFertility",
       "description": "How JourneyFertility handles your information."
+    },
+    "/search": {
+      "title": "Search fertility tests, clinics and guides | JourneyFertility",
+      "description": "Search UK fertility tests, clinics and plain-language guides in one place."
+    },
+    "/compare": {
+      "title": "Which path fits? Testing, egg freezing, IVF or embryo freezing | JourneyFertility",
+      "description": "See how fertility testing, egg freezing, IVF and embryo freezing differ, then compare published UK prices."
+    },
+    "/nhs": {
+      "title": "What fertility care the NHS funds | JourneyFertility",
+      "description": "What NICE, the HFEA and the NHS say about funded fertility testing, IVF and egg freezing, and how to start."
+    },
+    "/faqs": {
+      "title": "Questions and answers | JourneyFertility",
+      "description": "Short answers about prices, success rates, NHS funding and how JourneyFertility works."
+    },
+    "/start": {
+      "title": "Find your starting point | JourneyFertility",
+      "description": "Three private questions that point you to the right place to start. Nothing is saved or sent."
+    },
+    "/saved": {
+      "title": "Your saved list | JourneyFertility",
+      "description": "Clinics and tests you saved, side by side. Kept on your device only."
+    },
+    "/you": {
+      "title": "Your space | JourneyFertility",
+      "description": "Your saved list, the self-assessment and your privacy, with no account needed."
+    },
+    "/guides/egg-freezing-true-cost": {
+      "title": "What egg freezing actually costs, and what quotes leave out | JourneyFertility",
+      "description": "The headline price for a cycle is rarely the price you pay. Here's every line item to ask about before you commit, and the ones clinics most often quote separately."
+    },
+    "/guides/how-many-eggs": {
+      "title": "How many eggs should you freeze? Making sense of the numbers | JourneyFertility",
+      "description": "Egg count targets are really probability estimates, and they shift a lot with age. A plain-language guide to what the numbers mean and why one cycle may not be enough."
+    },
+    "/guides/egg-freezing-timeline": {
+      "title": "Your egg freezing timeline: what a cycle actually looks like | JourneyFertility",
+      "description": "From first consultation to eggs in storage is usually a matter of weeks, not months. Here is how the time breaks down, and how much of it needs to be near the clinic."
+    },
+    "/guides/embryo-vs-egg": {
+      "title": "Embryo freezing or egg freezing: how to think about the choice | JourneyFertility",
+      "description": "Embryos generally survive freezing better and give clearer information, but they involve a second party. The trade-offs are practical, legal and personal."
+    },
+    "/guides/after-unsuccessful-transfer": {
+      "title": "When an embryo transfer does not work: what happens next | JourneyFertility",
+      "description": "An unsuccessful transfer is common and does not mean the next one will fail. What clinics typically review, and the questions worth asking before you try again."
+    },
+    "/guides/storage-fees-explained": {
+      "title": "Storage fees explained: the cost that runs for years | JourneyFertility",
+      "description": "Storage is the one fertility cost that keeps recurring. What you are charged for, how policies differ, and what happens if you move or stop paying."
+    },
+    "/guides/reading-success-rates": {
+      "title": "How to read IVF success rates without being misled | JourneyFertility",
+      "description": "Two clinics can both advertise honest success rates and still not be comparable. The denominators, the age bands and the patient selection all change the number."
+    },
+    "/guides/ivf-cost-breakdown": {
+      "title": "The real cost of an IVF cycle, line by line | JourneyFertility",
+      "description": "A structured breakdown of what an IVF cycle is built from, so you can compare quotes properly and spot which extras are genuinely optional."
+    },
+    "/guides/ivf-abroad-checklist": {
+      "title": "Considering IVF abroad? What to check before you book | JourneyFertility",
+      "description": "Treatment abroad can cost substantially less, but the savings are real only if you plan the whole trip properly. A practical checklist."
+    },
+    "/guides/understanding-amh-fsh-afc": {
+      "title": "AMH, FSH and antral follicle count: what your results mean | JourneyFertility",
+      "description": "These three measures estimate ovarian reserve: roughly, how many eggs you have left. They say much less about egg quality, and nothing definitive about whether you can conceive."
+    },
+    "/guides/home-tests-vs-clinic": {
+      "title": "At-home fertility tests versus clinic testing | JourneyFertility",
+      "description": "Home kits are cheaper and more convenient, and they genuinely measure real hormones. What they cannot do is examine your anatomy or interpret results in context."
+    },
+    "/guides/when-to-get-checked": {
+      "title": "When to get your fertility checked, and what to ask for | JourneyFertility",
+      "description": "There is no universal right moment, but there are clear signals that make testing worthwhile sooner rather than later."
+    },
+    "/guides/lgbtq-family-building": {
+      "title": "Having a baby with donor sperm in the UK | JourneyFertility",
+      "description": "Routes, costs, NHS funding and donor rules for same-sex couples and single women in the UK."
+    },
+    "/guides/fertility-medication-costs": {
+      "title": "Fertility medication: why costs vary so much | JourneyFertility",
+      "description": "Medication is usually the least predictable part of a quote. What drives the variation, and where there is legitimate room to reduce it."
+    },
+    "/guides/employer-fertility-benefits": {
+      "title": "Does your employer or insurer cover fertility? What to check | JourneyFertility",
+      "description": "A growing number of UK employers and insurers help with the cost of fertility testing, egg freezing or IVF, but it is far from universal and the detail varies enormously. How to find out what you are actually entitled to."
+    },
+    "/trying": {
+      "title": "Trying without success? What to ask your GP | JourneyFertility",
+      "description": "When to see your GP, what NHS fertility tests to expect, what to tell them, and how NHS IVF works in each UK nation."
+    },
+    "/iui": {
+      "title": "IUI costs in the UK, compared | JourneyFertility",
+      "description": "What IUI is, published prices at eight UK clinics, what each includes, and the chances with donor sperm by age."
     }
   }
 }
