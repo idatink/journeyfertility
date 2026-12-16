@@ -1,0 +1,74 @@
+/* Generated from the JourneyFertility design system tokens. Change them there first. */
+.jf {
+  --stone: #f7f5f2;
+  --white: #ffffff;
+  --ink: #2f2c2a;
+  --muted-ink: #665f58;
+  --peach-deep: #a94625;
+  --peach: #e0714a;
+  --blush: #f4a28c;
+  --sky: #dce6f0;
+  --art-sky: #e1e9f0;
+  --circle-pale: #fcefea;
+  --circle-mid: #ebb7a5;
+  --circle-deep: #d4815e;
+  --tint-warm: #f5eee9;
+  --clay: #b4603e;
+  --clay-ink: #8a4a30;
+  --quiet-ink: #726e69;
+  --quiet-on-ink: #a09d99;
+  --accent: #fbeae4;
+  --muted: #f1efec;
+  --destructive: #e5484d;
+  --border: #2f2c2a1a;
+  --glass-bg: #ffffff99;
+  --glass-bg-strong: #ffffffd1;
+  --glass-border: #2f2c2a14;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --section-gap-mobile: 80px;
+  --section-gap: 128px;
+  --radius-sm: 12px;
+  --radius-card: 16px;
+  --radius-app: 24px;
+  --radius-md: 22px;
+  --radius-full: 9999px;
+  --glass-shadow: 0 8px 32px #2f2c2a1a;
+  --app-shadow: 0 6px 20px #2f2c2a12;
+  --grain-opacity: 0.55;
+  --grain-opacity-strong: 0.6;
+  --grain-opacity-soft: 0.16;
+  --grain-size: 140px;
+  --glass-blur: 20px;
+  --glass-blur-strong: 28px;
+  --width-page: 1232px;
+  --measure-text: 520px;
+  --width-card: 344px;
+  --ratio-portrait: 3 / 4;
+  --ratio-landscape: 4 / 3;
+  --app-gutter: 16px;
+  --tap-min: 48px;
+  --font-sans: Arimo, Arial, ui-sans-serif, system-ui, sans-serif;
+}
+.jf .display { font-size: 60px; line-height: 60px; font-weight: 700; letter-spacing: -1.5px; }
+.jf .heading { font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.9px; }
+.jf .figure { font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -1.2px; }
+.jf .card-title { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px; }
+.jf .app-title { font-size: 32px; line-height: 34px; font-weight: 700; letter-spacing: -0.9px; }
+.jf .app-lead { font-size: 16px; line-height: 23px; font-weight: 400; letter-spacing: 0.1px; }
+.jf .app-input { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0.25px; }
+.jf .app-pill { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: normal; }
+.jf .app-card-title { font-size: 21px; line-height: 25px; font-weight: 700; letter-spacing: -0.4px; }
+.jf .app-row-title { font-size: 18px; line-height: 21px; font-weight: 700; letter-spacing: -0.3px; }
+.jf .app-meta { font-size: 14px; line-height: 19px; font-weight: 400; letter-spacing: 0.3px; }
+.jf .app-fact { font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: normal; }
+.jf .app-chip { font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: normal; }
+.jf .app-tab { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0.2px; }
+.jf .lead { font-size: 20px; line-height: 32px; font-weight: 400; letter-spacing: normal; }
+.jf .body { font-size: 16px; line-height: 26px; font-weight: 400; letter-spacing: normal; }
+.jf .action { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: normal; }
+.jf .small { font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: normal; }
