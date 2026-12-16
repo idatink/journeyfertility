@@ -45,6 +45,8 @@ for (const path of Object.keys(routes)) {
   const out = path === '/' ? join(dist, 'index.html') : join(dist, path.slice(1), 'index.html');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, pageFor(path));
+  // Personal pages: real addresses, but nothing for a search engine to index.
+  if (path === '/saved' || path === '/you') continue;
   urls.push(`  <url><loc>${site}${path === '/' ? '/' : path}</loc><lastmod>${today}</lastmod></url>`);
 }
 

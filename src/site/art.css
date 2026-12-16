@@ -1,0 +1,92 @@
+/* ---- The circle family. One gentle movement each, and every frame is a finished picture. ---- */
+.jf-art[data-art]:not([data-art=row]){container-type:size}
+.jf-art[data-art] i{animation:0s ease-in-out infinite alternate;will-change:translate,rotate,scale}
+.jf-art[data-art]:not([data-art=row]) i:nth-child(n){--u:min(1cqw,1.6cqh);width:calc(var(--s)*var(--u));left:calc(50cqw + var(--x)*var(--u));top:calc(50cqh + var(--y)*var(--u));transform:none;margin:calc(var(--s)*var(--u)/-2) 0 0 calc(var(--s)*var(--u)/-2)}
+.jf-art[data-art=pair] i:nth-child(1){--x:-14;--y:0;--s:44;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=pair] i:nth-child(2){--x:14;--y:0;--s:44;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=trio] i:nth-child(1){--x:0.0;--y:-11.5;--s:30;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=trio] i:nth-child(2){--x:9.96;--y:5.75;--s:30;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=trio] i:nth-child(3){--x:-9.96;--y:5.75;--s:30;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cells] i:nth-child(1){--x:-11.5;--y:-11.5;--s:28;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=cells] i:nth-child(2){--x:11.5;--y:-11.5;--s:28;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cells] i:nth-child(3){--x:-11.5;--y:11.5;--s:28;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cells] i:nth-child(4){--x:11.5;--y:11.5;--s:28;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=cycle] i:nth-child(1){--x:0.0;--y:-18.5;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=cycle] i:nth-child(2){--x:13.08;--y:-13.08;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=cycle] i:nth-child(3){--x:18.5;--y:0.0;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=cycle] i:nth-child(4){--x:13.08;--y:13.08;--s:17;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cycle] i:nth-child(5){--x:0.0;--y:18.5;--s:17;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cycle] i:nth-child(6){--x:-13.08;--y:13.08;--s:17;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cycle] i:nth-child(7){--x:-18.5;--y:0.0;--s:17;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=cycle] i:nth-child(8){--x:-13.08;--y:-13.08;--s:17;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=orbit] i:nth-child(1){--x:0;--y:0;--s:40;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=orbit] i:nth-child(2){--x:16.38;--y:-11.47;--s:14;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=pulse] i:nth-child(1){--x:0;--y:0;--s:52;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=pulse] i:nth-child(2){--x:0;--y:0;--s:35;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=pulse] i:nth-child(3){--x:0;--y:0;--s:18;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=meet] i:nth-child(1){--x:9;--y:0;--s:48;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=meet] i:nth-child(2){--x:-19;--y:0;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=many] i:nth-child(1){--x:-36;--y:4;--s:15;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=many] i:nth-child(2){--x:-24;--y:-4;--s:15;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=many] i:nth-child(3){--x:-12;--y:4;--s:15;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=many] i:nth-child(4){--x:0;--y:-4;--s:15;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=many] i:nth-child(5){--x:12;--y:4;--s:15;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=many] i:nth-child(6){--x:24;--y:-4;--s:15;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=many] i:nth-child(7){--x:36;--y:4;--s:15;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=grow] i:nth-child(1){--x:-38;--y:0;--s:11;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=grow] i:nth-child(2){--x:-27;--y:0;--s:18;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=grow] i:nth-child(3){--x:-11;--y:0;--s:27;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=grow] i:nth-child(4){--x:14;--y:0;--s:40;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=hold] i:nth-child(1){--x:0;--y:0;--s:52;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=hold] i:nth-child(2){--x:-8;--y:-5;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=hold] i:nth-child(3){--x:8;--y:-5;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=hold] i:nth-child(4){--x:0;--y:8;--s:17;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=rise] i:nth-child(1){--x:-12;--y:-1;--s:34;background:radial-gradient(closest-side,var(--circle-mid),var(--circle-deep))}
+.jf-art[data-art=rise] i:nth-child(2){--x:12;--y:66;--s:126;background:radial-gradient(closest-side,var(--circle-pale),var(--circle-mid))}
+.jf-art[data-art=row] i:nth-child(1){animation-name:jf-left;animation-duration:6s}
+.jf-art[data-art=row] i:nth-child(3){animation-name:jf-right;animation-duration:6s}
+.jf-art[data-art=row] i:nth-child(2){animation-name:jf-swell;animation-duration:6s}
+.jf-art[data-art=pair] i:nth-child(1){animation-name:jf-nearer;animation-duration:7s}
+.jf-art[data-art=pair] i:nth-child(2){animation-name:jf-nearer-b;animation-duration:7s}
+.jf-art[data-art=trio] i:nth-child(n){animation-name:jf-turn;animation-duration:48s;animation-timing-function:linear;animation-direction:normal;transform-origin:calc(50% - var(--x)*var(--u)) calc(50% - var(--y)*var(--u))}
+.jf-art[data-art=cycle] i:nth-child(n){animation-name:jf-turn;animation-duration:64s;animation-timing-function:linear;animation-direction:normal;transform-origin:calc(50% - var(--x)*var(--u)) calc(50% - var(--y)*var(--u))}
+.jf-art[data-art=orbit] i:nth-child(2){animation-name:jf-turn;animation-duration:22s;animation-timing-function:linear;animation-direction:normal;transform-origin:calc(50% - var(--x)*var(--u)) calc(50% - var(--y)*var(--u))}
+.jf-art[data-art=orbit] i:nth-child(1){animation-name:jf-swell;animation-duration:8s}
+.jf-art[data-art=cells] i:nth-child(1){animation-name:jf-divide-a;animation-duration:7s}
+.jf-art[data-art=cells] i:nth-child(2){animation-name:jf-divide-b;animation-duration:7s}
+.jf-art[data-art=cells] i:nth-child(3){animation-name:jf-divide-c;animation-duration:7s}
+.jf-art[data-art=cells] i:nth-child(4){animation-name:jf-divide-d;animation-duration:7s}
+.jf-art[data-art=pulse] i:nth-child(1){animation-name:jf-swell;animation-duration:4s;animation-delay:1.2s}
+.jf-art[data-art=pulse] i:nth-child(2){animation-name:jf-swell;animation-duration:4s;animation-delay:0.6s}
+.jf-art[data-art=pulse] i:nth-child(3){animation-name:jf-swell;animation-duration:4s;animation-delay:0s}
+.jf-art[data-art=meet] i:nth-child(2){animation-name:jf-enter;animation-duration:8s}
+.jf-art[data-art=meet] i:nth-child(1){animation-name:jf-swell;animation-duration:8s}
+.jf-art[data-art=many] i:nth-child(1){animation-name:jf-bob;animation-duration:5s;animation-delay:0s}
+.jf-art[data-art=many] i:nth-child(2){animation-name:jf-bob;animation-duration:5s;animation-delay:0.35s}
+.jf-art[data-art=many] i:nth-child(3){animation-name:jf-bob;animation-duration:5s;animation-delay:0.7s}
+.jf-art[data-art=many] i:nth-child(4){animation-name:jf-bob;animation-duration:5s;animation-delay:1.05s}
+.jf-art[data-art=many] i:nth-child(5){animation-name:jf-bob;animation-duration:5s;animation-delay:1.4s}
+.jf-art[data-art=many] i:nth-child(6){animation-name:jf-bob;animation-duration:5s;animation-delay:1.75s}
+.jf-art[data-art=many] i:nth-child(7){animation-name:jf-bob;animation-duration:5s;animation-delay:2.1s}
+.jf-art[data-art=grow] i:nth-child(1){animation-name:jf-swell;animation-duration:4s;animation-delay:0s}
+.jf-art[data-art=grow] i:nth-child(2){animation-name:jf-swell;animation-duration:4s;animation-delay:0.5s}
+.jf-art[data-art=grow] i:nth-child(3){animation-name:jf-swell;animation-duration:4s;animation-delay:1s}
+.jf-art[data-art=grow] i:nth-child(4){animation-name:jf-swell;animation-duration:4s;animation-delay:1.5s}
+.jf-art[data-art=hold] i:nth-child(1){animation-name:jf-swell;animation-duration:7s}
+.jf-art[data-art=hold] i:nth-child(n+2){animation-name:jf-turn;animation-duration:56s;animation-timing-function:linear;animation-direction:normal;transform-origin:calc(50% - var(--x)*var(--u)) calc(50% - var(--y)*var(--u))}
+.jf-art[data-art=rise] i:nth-child(1){animation-name:jf-rise;animation-duration:9s}
+@keyframes jf-left{to{translate:-7% 0}}
+@keyframes jf-right{to{translate:7% 0}}
+@keyframes jf-nearer{to{translate:16% 0}}
+@keyframes jf-nearer-b{to{translate:-16% 0}}
+@keyframes jf-swell{to{scale:1.07}}
+@keyframes jf-turn{to{rotate:1turn}}
+@keyframes jf-divide-a{from{translate:0 0}to{translate:17% 17%}}
+@keyframes jf-divide-b{to{translate:-17% 17%}}
+@keyframes jf-divide-c{to{translate:17% -17%}}
+@keyframes jf-divide-d{to{translate:-17% -17%}}
+@keyframes jf-enter{to{translate:112% 0}}
+@keyframes jf-bob{to{translate:0 calc(var(--y)*-2*var(--u))}}
+@keyframes jf-rise{from{translate:0 0}to{translate:0 -16%}}
+.jf-art.is-away i,[data-motion=off] .jf-art i{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.jf .jf-art i,.jf-art[data-art] i:nth-child(n){animation:none}}

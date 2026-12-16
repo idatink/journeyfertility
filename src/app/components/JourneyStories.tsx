@@ -36,7 +36,7 @@ export function JourneyStories() {
 
   return (
     <section aria-labelledby="journey-stories-heading" className="max-w-7xl mx-auto px-6 py-16">
-      <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C2542E] mb-3">
+      <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#A94625] mb-3">
         Real journeys
       </p>
       <h2 id="journey-stories-heading" className="text-3xl md:text-4xl font-bold text-[#2F2C2A] mb-3">
@@ -76,7 +76,7 @@ function StoryCard({
     <button
       type="button"
       onClick={onPlay}
-      className="group w-full text-left rounded-3xl overflow-hidden bg-white shadow-sm ring-1 ring-black/5 hover:shadow-lg transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2542E] focus-visible:ring-offset-2"
+      className="group w-full text-left rounded-3xl overflow-hidden bg-white shadow-sm ring-1 ring-black/5 hover:shadow-lg transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A94625] focus-visible:ring-offset-2"
       aria-label={`Watch ${story.name}'s story, ${story.duration}: ${story.startingQuestion}`}
     >
       {/* Thumbnail */}
@@ -128,7 +128,7 @@ function StoryCard({
           <dt className="text-gray-500">What she did</dt>
           <dd className="text-[#2F2C2A]">{story.whatSheDid}</dd>
         </dl>
-        <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#C2542E]">
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#A94625]">
           Watch her story <span aria-hidden="true">→</span>
         </span>
       </div>
@@ -207,7 +207,7 @@ function StoryModal({
           type="button"
           onClick={onClose}
           aria-label="Close video"
-          className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 hover:bg-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2542E]"
+          className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 hover:bg-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A94625]"
         >
           <X className="w-5 h-5 text-[#2F2C2A]" />
         </button>
