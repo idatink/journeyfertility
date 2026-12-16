@@ -9,7 +9,7 @@
   --stone: #f7f5f2;        /* warm off-white page ground */
   --white: #ffffff;
   --peach: #e0714a;        /* bright terracotta — motif, warm accent fills, focus */
-  --peach-deep: #c2542e;   /* accessible peach for accent text and links */
+  --peach-deep: #A94625;   /* accessible peach for accent text and links */
   --blush: #f4a28c;        /* soft warm — tints and friendly CTAs */
   --sky: #dce6f0;          /* cool soft fill */
   --muted-ink: #665f58;    /* warm muted text */
@@ -220,8 +220,7 @@ html {
  * before they have agreed to anything — an avoidable transfer on a site about
  * fertility. We serve it ourselves instead.
  *
- * The design system uses just two weights (400 regular, 700 bold), as set out
- * in the design card, so there are two static faces rather than a variable one.
+ * One variable file covers the 400 to 700 weights the design system uses.
  * Arimo is metric-compatible with Arial, which is a clean system fallback.
  *
  * Licence: Apache License 2.0 — see src/assets/fonts/ARIMO-LICENSE.txt
@@ -229,17 +228,9 @@ html {
 @font-face {
   font-family: 'Arimo';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('../assets/fonts/arimo-400.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Arimo';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../assets/fonts/arimo-700.woff2') format('woff2');
+  src: url('../assets/fonts/arimo-variable.woff2') format('woff2');
 }
 
 body {
