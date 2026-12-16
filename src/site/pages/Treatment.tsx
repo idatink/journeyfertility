@@ -148,6 +148,7 @@ function Estimator() {
         <div><p className="app-meta jf-quiet">In the UK</p><p className="est__n">{range(uk)}</p><p className="small jf-quiet">Treatment, medication and storage.</p></div>
         <div><p className="app-meta jf-quiet">Spain, Greece or Czechia</p><p className="est__n">{range(eu)}</p><p className="small jf-quiet">Also includes travel{ship === 'yes' ? ' and shipping' : ''}.</p></div>
       </div>
+      <p className="body tip"><b>Czechia has limits.</b> You may be able to freeze eggs there, but the law only lets a man and a woman use them for treatment together. Single women and female couples can’t have IVF there. Checked 16 December 2026.</p>
       <More items={[{ q: 'Where the Europe figures come from', a: (
         <>
           <ul className="plain">{EU_CLINICS.map((c) => <li key={c.name}><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}, {c.place}<span className="sr"> (opens in a new tab)</span></a><span>{c.price}. {c.note}.</span></li>)}</ul>
