@@ -1,0 +1,26 @@
+/* Shared styles for the plain HTML worries pages. postbuild adds the design system above this. */
+@font-face{font-family:Arimo;src:url(/worries/arimo.woff2) format('woff2');font-weight:400 700;font-display:swap}
+html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#f7f5f2;overflow-x:clip}
+.bar{padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.draft{padding:4px 12px;border-radius:99px;background:var(--sky)}
+main{padding:32px 0 128px}
+.jf .hero img{aspect-ratio:4/3;object-position:50% 48%}
+.jf-pills{flex-wrap:wrap;margin:0 0 24px}.jf .jf-pill{height:48px}
+.ask{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
+.ask .jf-art{position:sticky;top:32px;border-radius:16px;aspect-ratio:1}
+.jf .src{padding:0 0 4px;color:var(--muted-ink)}.jf .src+.jf-link{margin-bottom:16px}
+.jf .jf-more details p.body{color:var(--ink);padding-bottom:12px}
+.jf .jf-link{color:var(--peach-deep)}
+.help{background:var(--accent);border-radius:22px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.help ul{margin-top:16px;display:grid;gap:8px}.jf .help li{padding-left:20px;position:relative}.help li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--peach)}
+fieldset{border:0;border-bottom:1px solid var(--border);margin:0;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:24px}
+legend{float:left;padding:0;flex:1}
+.opts{display:flex;gap:8px;flex:none}.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-height:48px;padding:0 18px;border-radius:99px;background:var(--white);border:1px solid var(--muted-ink)}
+.opts input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.opts input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.out{margin-top:32px}.out ul{margin:16px 0 24px;display:grid;gap:12px}
+.foot{margin-top:128px;padding-top:32px;border-top:1px solid var(--border)}.foot p{max-width:640px;margin-bottom:12px}.foot a{color:var(--peach-deep)}
+.costs{grid-template-columns:repeat(4,minmax(0,1fr))}.jf .costs .jf-card__body{padding:24px}.costs .action{margin-top:8px}.total{margin-top:48px;max-width:560px}.jf .figure{font-size:48px;line-height:52px;font-weight:700;letter-spacing:-1.2px}
+@media(max-width:1000px){.costs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.costs{grid-template-columns:1fr}.jf .figure{font-size:34px;line-height:40px}}
+@media(max-width:767px){main{padding-bottom:80px}.ask,.help{grid-template-columns:1fr;gap:32px}.ask .jf-art{display:none}.help{padding:24px}fieldset{display:block}legend{float:none;padding:24px 0 12px}.foot{margin-top:80px}}
