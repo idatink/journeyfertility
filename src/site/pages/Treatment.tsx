@@ -6,7 +6,7 @@ import { EU_CLINICS, estimate } from '../data/estimate';
 import { gbp, getServiceData, BUDGETS, fitsBudget, fullEstimate, hfeaNear, shortName, type PricedClinic, type ServiceType } from '../data/clinics';
 import { Out, AgeInsights, ClinicRow, GuideRows, NhsSplit, funding, useToggle } from '../parts';
 import { useRouter } from '../router';
-import { Btn, Art, Carousel, Head, More, PageTop, Pills, Section, StepCard } from '../ui';
+import { Btn, Art, Carousel, Head, More, PageTop, Pills, Section, Split, StepCard } from '../ui';
 
 export function SearchBar({ value, onChange, placeholder, label, filters }: { value: string; onChange: (v: string) => void; placeholder: string; label: string; filters?: { open: boolean; toggle: () => void; active: number } }) {
   return (
@@ -171,6 +171,16 @@ export function Treatment({ service }: { service: Exclude<ServiceType, 'fertilit
           {t.how.steps.map((s, i) => <StepCard key={s.title} n={i + 1} of={3} {...s} />)}
         </Carousel>
       </Section>
+      {service !== 'embryo' && (
+        <Section>
+          <Split
+            title={service === 'ivf' ? 'IVF is a lot to carry.' : 'Worried? You’re not alone.'}
+            lead={service === 'ivf' ? 'Gentle answers for every stage, including if it didn’t work.' : 'Honest answers on regret, time, pain and hidden costs.'}
+            art={<Art name={service === 'ivf' ? 'hold' : 'orbit'} />}
+            action={<Btn to={`/${service}-worries/`}>Find your worry</Btn>}
+          />
+        </Section>
+      )}
       <Section><NhsSplit service={service} /></Section>
       <Section><Head title="Age matters most" lead="More than the clinic you choose." /><AgeInsights /></Section>
       <Section><Head title="Read up before you decide" /><GuideRows ids={t.guides} /></Section>

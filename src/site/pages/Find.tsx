@@ -17,6 +17,8 @@ const PAGES: PageHit[] = [
   { to: '/iui', title: 'IUI', meta: 'Treatment', note: 'What it is, and clinic prices', words: 'iui donor sperm treatment cost insemination' },
   { to: '/nhs', title: 'What the NHS funds', meta: 'Start here', note: 'Testing, IVF and freezing', words: 'nhs free funded funding icb postcode cancer' },
   { to: '/guides/after-unsuccessful-transfer', title: 'When a transfer doesn’t work', meta: 'Guide', note: 'What happens next', words: 'failed ivf transfer unsuccessful miscarriage loss next' },
+  { to: '/ivf-worries/', title: 'IVF worries, answered', meta: 'Support', note: 'For every stage, gently', words: 'ivf worry worried anxiety anxious stress support counselling add-ons addons two week wait failed stop cope' },
+  { to: '/egg-freezing-worries/', title: 'Egg freezing worries, answered', meta: 'Support', note: 'Regret, pain, hidden costs', words: 'egg freezing worry worried anxiety anxious regret pain hidden costs alone single support' },
   { to: '/fertility-testing', title: 'Fertility testing', meta: 'Compare', note: 'Home kits and clinic checks', words: 'test testing tests hormone hormones menopause egg reserve check' },
   { to: '/egg-freezing', title: 'Egg freezing', meta: 'Compare', note: 'Clinics and full costs', words: 'egg freezing freeze cost budget' },
   { to: '/ivf', title: 'IVF', meta: 'Compare', note: 'Clinics and full costs', words: 'ivf icsi cost budget' },
