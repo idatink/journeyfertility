@@ -4,7 +4,7 @@
 // search engines then see a real page at each address, not a 404.
 //
 // Also writes sitemap.xml and a 404.html that loads the app.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,6 +48,24 @@ for (const path of Object.keys(routes)) {
   // Personal pages: real addresses, but nothing for a search engine to index.
   if (path === '/saved' || path === '/you') continue;
   urls.push(`  <url><loc>${site}${path === '/' ? '/' : path}</loc><lastmod>${today}</lastmod></url>`);
+}
+
+// The worries pages are plain HTML in /public. They share the site's styles, font and photos.
+const worries = join(dist, 'worries');
+mkdirSync(worries, { recursive: true });
+writeFileSync(
+  join(worries, 'jf.css'),
+  ['tokens', 'system', 'art', 'worries'].map((f) => readFileSync(join(root, `src/site/${f}.css`), 'utf8')).join('\n'),
+);
+for (const [from, to] of [
+  ['fonts/arimo-variable.woff2', 'arimo.woff2'],
+  ['eggfreezinghero.jpg', 'portrait.jpg'],
+  ['photos/story-4.jpg', 'together.jpg'],
+]) {
+  copyFileSync(join(root, 'src/assets', from), join(worries, to));
+}
+for (const path of ['/egg-freezing-worries/', '/ivf-worries/']) {
+  urls.push(`  <url><loc>${site}${path}</loc><lastmod>${today}</lastmod></url>`);
 }
 
 // Unknown addresses load the app, which falls back to the home page.
