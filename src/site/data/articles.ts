@@ -157,7 +157,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What embryos commit you to',
         body: [
-          "An embryo involves sperm from a partner or a donor, and that brings consent and legal considerations. In many jurisdictions both parties must consent to future use, and that consent can usually be withdrawn.",
+          "An embryo involves sperm from a partner or a donor, and that brings consent and legal considerations. In the UK, you and your partner or donor must both consent, and either of you can withdraw that consent at any time until the embryos are used. If that happens, they can’t be used in treatment.",
           "If you are freezing with a partner, it is worth understanding, before you start, what happens to the embryos if your circumstances change. Clinics should explain their consent framework, and it is reasonable to ask for it in writing.",
         ],
       },
