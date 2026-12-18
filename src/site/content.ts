@@ -4,8 +4,8 @@ import { PHOTO } from './photos';
 
 export const SERVICES: Record<ServiceType, { name: string; path: string; bestIf: string }> = {
   fertility: { name: 'Fertility testing', path: '/fertility-testing', bestIf: 'Best if you want a baseline first.' },
-  'egg-freezing': { name: 'Egg freezing', path: '/egg-freezing', bestIf: 'Best if you’re not ready for a baby now.' },
-  ivf: { name: 'IVF', path: '/ivf', bestIf: 'Best if you’re ready to try now.' },
+  'egg-freezing': { name: 'Egg freezing', path: '/egg-freezing', bestIf: 'Best if you might want a baby later.' },
+  ivf: { name: 'IVF', path: '/ivf', bestIf: 'Best if you’ve been told IVF could help.' },
   embryo: { name: 'Embryo freezing', path: '/embryo-freezing', bestIf: 'Best if you have a partner or donor sperm.' },
 };
 export const SERVICE_ORDER: ServiceType[] = ['fertility', 'egg-freezing', 'ivf', 'embryo'];
@@ -21,7 +21,7 @@ export interface Treatment {
 
 export const TREATMENTS: Record<Exclude<ServiceType, 'fertility'>, Treatment> = {
   'egg-freezing': {
-    title: 'Freeze your eggs. Know the full cost.',
+    title: 'Egg freezing, with the full cost.',
     lead: 'Compare what UK clinics publish, side by side.',
     photo: PHOTO.sky,
     how: {
@@ -51,8 +51,8 @@ export const TREATMENTS: Record<Exclude<ServiceType, 'fertility'>, Treatment> = 
     guides: ['ivf-cost-breakdown', 'reading-success-rates', 'ivf-abroad-checklist'],
   },
   embryo: {
-    title: 'Freeze embryos for later.',
-    lead: 'Compare what UK clinics publish, side by side.',
+    title: 'Embryo freezing costs, side by side.',
+    lead: 'Compare what UK clinics publish, and what each price leaves out.',
     photo: PHOTO.resting,
     how: {
       title: 'How embryo freezing works',

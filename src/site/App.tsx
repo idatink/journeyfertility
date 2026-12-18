@@ -82,7 +82,7 @@ function BottomNav() {
 
 const FOOT: [string, [string, string][]][] = [
   ['Compare', [['/fertility-testing', 'Fertility testing'], ['/egg-freezing', 'Egg freezing'], ['/ivf', 'IVF'], ['/embryo-freezing', 'Embryo freezing'], ['/iui', 'IUI']]],
-  ['Learn', [['/guides', 'Guides'], ['/trying', 'Trying without success'], ['/nhs', 'Using the NHS'], ['/start', 'Self-assessment']]],
+  ['Learn', [['/guides', 'Guides'], ['/trying', 'Trying for a while'], ['/nhs', 'Using the NHS'], ['/start', 'Where to start']]],
   ['About', [['/about', 'About us'], ['/privacy', 'Privacy'], ['/faqs', 'Questions']]],
 ];
 
