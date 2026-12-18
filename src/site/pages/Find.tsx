@@ -12,14 +12,14 @@ import { OptionCards } from './Home';
 import { SearchBar } from './Treatment';
 
 const PAGES: PageHit[] = [
-  { to: '/trying', title: 'Trying without success', meta: 'Start here', note: 'What to ask your GP', words: 'trying gp nhs infertility infertile referral semen sperm test miscarriage loss partner pcos endometriosis unexplained ivf failed irregular periods male couple' },
+  { to: '/trying', title: 'Trying for a while', meta: 'Start here', note: 'What to ask your GP', words: 'trying without success gp nhs infertility infertile referral semen sperm test miscarriage loss partner pcos endometriosis unexplained ivf failed irregular periods male couple' },
   { to: '/guides/lgbtq-family-building', title: 'Using donor sperm', meta: 'Start here', note: 'Routes, rules and costs in the UK', words: 'donor sperm same-sex lgbtq single woman partner couple iui surrogate surrogacy reciprocal legal parent anonymous' },
   { to: '/iui', title: 'IUI', meta: 'Treatment', note: 'What it is, and clinic prices', words: 'iui donor sperm treatment cost insemination' },
   { to: '/nhs', title: 'What the NHS funds', meta: 'Start here', note: 'Testing, IVF and freezing', words: 'nhs free funded funding icb postcode cancer' },
   { to: '/guides/after-unsuccessful-transfer', title: 'When a transfer doesn’t work', meta: 'Guide', note: 'What happens next', words: 'failed ivf transfer unsuccessful miscarriage loss next' },
-  { to: '/ivf-worries/', title: 'IVF worries, answered', meta: 'Support', note: 'For every stage, gently', words: 'ivf worry worried anxiety anxious stress support counselling add-ons addons two week wait failed stop cope' },
-  { to: '/egg-freezing-worries/', title: 'Egg freezing worries, answered', meta: 'Support', note: 'Regret, pain, hidden costs', words: 'egg freezing worry worried anxiety anxious regret pain hidden costs alone single support lab quality mature few' },
-  { to: '/embryo-freezing-worries/', title: 'Embryo freezing worries, answered', meta: 'Support', note: 'Consent, separating, storage', words: 'embryo freezing worry worried anxiety anxious consent separate separation divorce break-up unused leftover donate partner support' },
+  { to: '/ivf-worries/', title: 'IVF support', meta: 'Support', note: 'For every stage', words: 'ivf worry worried anxiety anxious stress support counselling add-ons addons two week wait failed stop cope' },
+  { to: '/egg-freezing-worries/', title: 'Egg freezing questions', meta: 'Support', note: 'Age, regret, pain, hidden costs', words: 'egg freezing worry worried anxiety anxious regret pain hidden costs alone single support lab quality mature few' },
+  { to: '/embryo-freezing-worries/', title: 'Embryo freezing questions', meta: 'Support', note: 'Consent, separating, storage', words: 'embryo freezing worry worried anxiety anxious consent separate separation divorce break-up unused leftover donate partner support' },
   { to: '/fertility-testing', title: 'Fertility testing', meta: 'Compare', note: 'Home kits and clinic checks', words: 'test testing tests hormone hormones menopause egg reserve check' },
   { to: '/egg-freezing', title: 'Egg freezing', meta: 'Compare', note: 'Clinics and full costs', words: 'egg freezing freeze cost budget' },
   { to: '/ivf', title: 'IVF', meta: 'Compare', note: 'Clinics and full costs', words: 'ivf icsi cost budget' },
@@ -80,9 +80,9 @@ export function SearchPage() {
 export function ComparePage() {
   return (
     <>
-      <PageTop title="Which path fits?" lead="Freezing is for later. IVF is for now. Testing is the low-cost first step." {...PHOTO.flower} />
+      <PageTop title="Compare your options." lead="Freezing keeps a chance for later. IVF is treatment to try to get pregnant now." {...PHOTO.flower} />
       <Section className="first"><OptionCards /></Section>
-      <Section><Split flip title="Still not sure?" lead="Answer three private questions. Nothing is saved or sent." art={<Art name="orbit" />} action={<Btn to="/start">Take the self-assessment</Btn>} /></Section>
+      <Section><Split flip title="Still not sure?" lead="They’re private. Nothing is saved or sent." art={<Art name="orbit" />} action={<Btn to="/start">Answer three questions</Btn>} /></Section>
     </>
   );
 }

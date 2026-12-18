@@ -36,7 +36,7 @@ export function Testing() {
 
   return (
     <>
-      <PageTop title="Know your hormones, without the guesswork." lead="Compare at-home kits and clinic checks side by side." {...PHOTO.light} />
+      <PageTop title="Compare fertility hormone tests." lead="At-home kits and clinic checks, side by side." {...PHOTO.light} />
       {view === 'kits' ? (
         <div className="finder">
           <SearchBar value={text} onChange={setText} label="Search tests by hormone or provider" placeholder="AMH, FSH or provider" filters={{ open, toggle, active }} />
@@ -69,7 +69,7 @@ export function Testing() {
       )}
       <p className="small jf-quiet fine">Trying for a baby now? <Link to="/trying">See your GP first</Link>. NICE says AMH shouldn’t be used to predict getting pregnant naturally. A test result is not a diagnosis. Talk anything unexpected through with a clinician.</p>
       <Section>
-        <Head title="Test once, then track for pennies" lead="You don’t need a new hormone panel every month." />
+        <Head title="You may only need one test" lead="You don’t need a new hormone panel every month." />
         <div className="jf-grid jf-grid--swipe" tabIndex={0} role="region" aria-label="What tracking costs">
           <InsightCard figure={gbp(amh.price!)} title="once, for an AMH baseline" source="Lowest AMH kit listed here. Your egg reserve changes over years, not weeks." />
           <InsightCard figure="£8 to £15" title="a month, for ovulation strips" source="Typical shop price. They show when you’re likely to ovulate." />
@@ -84,7 +84,7 @@ export function Testing() {
           <StepCard n={3} of={3} art="trio" title="Your results, explained" body="Together they estimate your egg reserve. They say little about egg quality." />
         </Carousel>
       </Section>
-      <Section><Head title="Read up before you test" /><GuideRows ids={['understanding-amh-fsh-afc', 'home-tests-vs-clinic', 'when-to-get-checked']} /></Section>
+      <Section><Head title="Helpful guides" /><GuideRows ids={['understanding-amh-fsh-afc', 'home-tests-vs-clinic', 'when-to-get-checked']} /></Section>
     </>
   );
 }

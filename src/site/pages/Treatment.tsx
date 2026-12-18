@@ -152,7 +152,7 @@ function Estimator() {
       <More items={[{ q: 'Where the Europe figures come from', a: (
         <>
           <ul className="plain">{EU_CLINICS.map((c) => <li key={c.name}><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}, {c.place}<span className="sr"> (opens in a new tab)</span></a><span>{c.price}. {c.note}.</span></li>)}</ul>
-          <p>Published by each clinic, converted at about €1 to £0.86. Medication depends on your body and your protocol.</p>
+          <p>Published by each clinic, converted at about €1 to £0.86. Medication depends on your body and your treatment plan.</p>
         </>
       ) }]} />
     </div>
@@ -160,9 +160,9 @@ function Estimator() {
 }
 
 const WORRIES = {
-  'egg-freezing': { to: '/egg-freezing-worries/', art: 'orbit', title: 'Worried? You’re not alone.', lead: 'Honest answers on regret, time, pain and hidden costs.' },
-  ivf: { to: '/ivf-worries/', art: 'hold', title: 'IVF is a lot to carry.', lead: 'Gentle answers for every stage, including if it didn’t work.' },
-  embryo: { to: '/embryo-freezing-worries/', art: 'pair', title: 'What if things change?', lead: 'An embryo needs two people’s consent. Kind answers on what that means.' },
+  'egg-freezing': { to: '/egg-freezing-worries/', art: 'orbit', title: 'Questions about egg freezing?', lead: 'Answers on age, regret, pain and hidden costs.', cta: 'See the answers' },
+  ivf: { to: '/ivf-worries/', art: 'hold', title: 'IVF is a lot to carry.', lead: 'Support for every stage, including if it didn’t work.', cta: 'Find support' },
+  embryo: { to: '/embryo-freezing-worries/', art: 'pair', title: 'What if things change?', lead: 'Embryos need two people’s consent. See what that means.', cta: 'Read about consent' },
 } as const;
 
 export function Treatment({ service }: { service: Exclude<ServiceType, 'fertility'> }) {
@@ -182,12 +182,12 @@ export function Treatment({ service }: { service: Exclude<ServiceType, 'fertilit
             title={WORRIES[service].title}
             lead={WORRIES[service].lead}
             art={<Art name={WORRIES[service].art} />}
-            action={<Btn to={WORRIES[service].to}>Find your worry</Btn>}
+            action={<Btn to={WORRIES[service].to}>{WORRIES[service].cta}</Btn>}
           />
         </Section>
       <Section><NhsSplit service={service} /></Section>
-      <Section><Head title="Age matters most" lead="More than the clinic you choose." /><AgeInsights /></Section>
-      <Section><Head title="Read up before you decide" /><GuideRows ids={t.guides} /></Section>
+      <Section><Head title="How age affects your chances" lead="Your age when eggs are collected matters most." /><AgeInsights /></Section>
+      <Section><Head title="Helpful guides" /><GuideRows ids={t.guides} /></Section>
     </>
   );
 }

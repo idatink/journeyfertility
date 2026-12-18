@@ -23,7 +23,7 @@ const TRYING_SOURCES: Source[] = [
 export function TryingPage() {
   return (
     <>
-      <PageTop title="Trying without success? Start with your GP." lead="The NHS can test you both. At 36 or over, ask for a specialist referral straight away." {...PHOTO.wall}>
+      <PageTop title="Trying for a while? Start with your GP." lead="The NHS can test you both. At 36 or over, ask for a specialist referral straight away." {...PHOTO.wall}>
         <div className="jf-actions"><Btn onClick={() => document.getElementById('bring')?.scrollIntoView()}>What to tell your GP</Btn></div>
       </PageTop>
       <Section className="first">
@@ -112,7 +112,7 @@ export function IuiPage() {
         </div>
       </Section>
       <Section><Split flip title="Using a donor?" lead="Your routes, what your child can find out, and what the NHS pays for." {...PHOTO.sunset} action={<Btn to="/guides/lgbtq-family-building">Read the donor guide</Btn>} /></Section>
-      <Section><Head title="Read up before you decide" /><GuideRows ids={['lgbtq-family-building', 'ivf-cost-breakdown', 'reading-success-rates']} /></Section>
+      <Section><Head title="Helpful guides" /><GuideRows ids={['lgbtq-family-building', 'ivf-cost-breakdown', 'reading-success-rates']} /></Section>
       <Sources list={IUI_SOURCES} />
     </>
   );

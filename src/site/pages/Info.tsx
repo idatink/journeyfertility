@@ -46,7 +46,7 @@ export function PrivacyPage() {
       <Section className="first">
         <Head title="In short" />
         <div className="jf-grid">
-          {[['We don’t ask who you are', 'You can use everything here without giving your name or email.'], ['Saved lists stay with you', 'They’re kept on your device and never sent to us.'], ['Your answers stay with you', 'The self-assessment runs on your device. Closing it discards them.']].map(([t, b]) => <article key={t} className="jf-card"><div className="jf-card__body"><h3 className="card-title">{t}</h3><p className="body jf-quiet">{b}</p></div></article>)}
+          {[['We don’t ask who you are', 'You can use everything here without giving your name or email.'], ['Saved lists stay with you', 'They’re kept on your device and never sent to us.'], ['Your answers stay with you', 'The three questions run on your device. Closing it discards them.']].map(([t, b]) => <article key={t} className="jf-card"><div className="jf-card__body"><h3 className="card-title">{t}</h3><p className="body jf-quiet">{b}</p></div></article>)}
         </div>
       </Section>
       <Section>
@@ -66,7 +66,7 @@ export function PrivacyPage() {
 
 type Goal = ServiceType | 'exploring' | 'trying' | 'donor';
 const QUESTIONS = [
-  { q: 'What brings you here?', a: [['fertility', 'I want to know where I stand'], ['egg-freezing', 'I’d like to freeze my eggs'], ['trying', 'We’re trying and it’s not working'], ['ivf', 'I’m ready to try with IVF'], ['donor', 'I need donor sperm'], ['embryo', 'I want to store embryos'], ['exploring', 'I’m just exploring']] },
+  { q: 'What brings you here?', a: [['fertility', 'I want to know where I stand'], ['egg-freezing', 'I’d like to freeze my eggs'], ['trying', 'We’ve been trying for a while'], ['ivf', 'I’m considering IVF'], ['donor', 'I need donor sperm'], ['embryo', 'I want to store embryos'], ['exploring', 'I’m just exploring']] },
   { q: 'Have you had a fertility check?', a: [['recent', 'Yes, in the last year or so'], ['old', 'Yes, but a while ago'], ['no', 'Not yet']] },
   { q: 'What matters most to you?', a: [['cost', 'Keeping costs down'], ['nhs', 'NHS-funded options'], ['near', 'Somewhere near me'], ['unsure', 'I’m not sure yet']] },
 ] as const;
@@ -122,7 +122,7 @@ export function StartPage() {
     <div className="result">
       <PageTop
         title={testFirst ? 'Start with a fertility test.' : `Compare ${to === 'ivf' ? 'IVF' : SERVICES[to].name.toLowerCase()}.`}
-        lead={testFirst ? 'It gives you a baseline to talk through with a clinician.' : tested === 'old' ? 'You’re ready to compare. A fresh test may help too.' : 'You’ve done the groundwork. Now see the prices.'}
+        lead={testFirst ? 'It gives you a baseline to talk through with a clinician.' : tested === 'old' ? 'You can compare now. A newer test may help too.' : 'You can compare prices whenever you’re ready.'}
         {...(testFirst ? PHOTO.light : PHOTO.sky)}
       >
         <p className="body tip"><b>Tip.</b> {TIPS[priority]}{priority === 'cost' && !testFirst ? ' Remember medication is extra.' : ''}</p>

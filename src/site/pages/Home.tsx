@@ -13,9 +13,9 @@ const ICONS = { fertility: Activity, 'egg-freezing': Snowflake, ivf: Heart, embr
 const MOMENTS: { quote: string; to: string; link: string; photo?: keyof typeof PHOTO; art?: ArtName; warm?: boolean }[] = [
   { quote: 'I want kids, just not right now.', to: '/egg-freezing', link: 'Egg freezing', photo: 'flower' },
   { quote: 'I want to check where I stand.', to: '/fertility-testing', link: 'Fertility testing', art: 'cycle' },
-  { quote: 'We’ve been trying without success.', to: '/trying', link: 'What to do first', art: 'rise', warm: true },
+  { quote: 'We’ve been trying for a while.', to: '/trying', link: 'What to do first', art: 'rise', warm: true },
   { quote: 'We need a sperm donor.', to: '/guides/lgbtq-family-building', link: 'Where to start', photo: 'sunset' },
-  { quote: 'We’re ready to start our family.', to: '/ivf', link: 'Compare IVF', art: 'pair' },
+  { quote: 'We’ve been told IVF could help.', to: '/ivf', link: 'Compare IVF', art: 'pair' },
   { quote: 'I want to keep my options open.', to: '/compare', link: 'See your options', photo: 'light' },
 ];
 
@@ -131,14 +131,14 @@ export function Home() {
       </Section>
       <Section><ClinicSearch /></Section>
       <Section>
-        <Split flip title="Not sure where to start?" lead="Answer three private questions. Nothing is saved or sent." art={<Art />} action={<Btn to="/start">Take the self-assessment</Btn>} />
+        <Split flip title="Not sure where to start?" lead="They’re private. Nothing is saved or sent." art={<Art />} action={<Btn to="/start">Answer three questions</Btn>} />
       </Section>
       <Section>
-        <Head title="Which path fits?" />
+        <Head title="Compare your options" />
         <OptionCards />
       </Section>
       <Section>
-        <Carousel title="Read up before you decide">
+        <Carousel title="Helpful guides">
           <GuideCard to="/guides/understanding-amh-fsh-afc" title="Fertility testing" {...PHOTO.light} />
           <GuideCard to="/guides/how-many-eggs" title="Egg freezing" {...PHOTO.sky} />
           <GuideCard to="/guides/reading-success-rates" title="Considering IVF" {...PHOTO.resting} />

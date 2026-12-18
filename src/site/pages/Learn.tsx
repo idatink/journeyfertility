@@ -28,7 +28,7 @@ export function GuidesPage() {
   const list = cat === 'All' ? ARTICLES : ARTICLES.filter((a) => a.category === cat);
   return (
     <>
-      <PageTop title="Read up before you decide." lead="Plain guides to your options and what they cost." />
+      <PageTop title="Helpful guides." lead="Your options and what they cost, in plain words." />
       <Section className="first">
         <div className="jf-grid jf-grid--guides">
           <GuideCard to="/guides/when-to-get-checked" title="When to get checked" {...PHOTO.light} />
@@ -90,7 +90,7 @@ export function NhsPage() {
       <PageTop title="Check the NHS before you pay." lead="What’s funded depends on where you live. Start with your GP." {...PHOTO.wall} />
       <Section className="first">
         <Head title="What the guidance says" lead={`From NICE, the HFEA and the NHS. Checked ${NHS_REVIEWED}.`} />
-        <div className="nhs__first"><Btn to="/trying">Trying without success?</Btn><Go to="/guides/lgbtq-family-building">Using donor sperm</Go></div>
+        <div className="nhs__first"><Btn to="/trying">Trying for a while?</Btn><Go to="/guides/lgbtq-family-building">Using donor sperm</Go></div>
         <More items={[
           { q: 'How NHS funding works', a: <Nhs g={NHS_GENERAL} /> },
           ...SERVICE_ORDER.map((s) => ({ q: SERVICES[s].name, a: <Nhs g={NHS_BY_SERVICE[s]} /> })),
