@@ -61,10 +61,11 @@ for (const [from, to] of [
   ['fonts/arimo-variable.woff2', 'arimo.woff2'],
   ['eggfreezinghero.jpg', 'portrait.jpg'],
   ['photos/story-4.jpg', 'together.jpg'],
+  ['embryofreezehero.jpg', 'resting.jpg'],
 ]) {
   copyFileSync(join(root, 'src/assets', from), join(worries, to));
 }
-for (const path of ['/egg-freezing-worries/', '/ivf-worries/']) {
+for (const path of ['/egg-freezing-worries/', '/ivf-worries/', '/embryo-freezing-worries/']) {
   urls.push(`  <url><loc>${site}${path}</loc><lastmod>${today}</lastmod></url>`);
 }
 
