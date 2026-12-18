@@ -38,7 +38,7 @@
       "description": "Search UK fertility tests, clinics and plain-language guides in one place."
     },
     "/compare": {
-      "title": "Which path fits? Testing, egg freezing, IVF or embryo freezing | JourneyFertility",
+      "title": "Compare your options: testing, egg freezing, IVF or embryo freezing | JourneyFertility",
       "description": "See how fertility testing, egg freezing, IVF and embryo freezing differ, then compare published UK prices."
     },
     "/nhs": {
@@ -59,7 +59,7 @@
     },
     "/you": {
       "title": "Your space | JourneyFertility",
-      "description": "Your saved list, the self-assessment and your privacy, with no account needed."
+      "description": "Your saved list, the three questions and your privacy, with no account needed."
     },
     "/guides/egg-freezing-true-cost": {
       "title": "What egg freezing actually costs, and what quotes leave out | JourneyFertility",
@@ -75,11 +75,11 @@
     },
     "/guides/embryo-vs-egg": {
       "title": "Embryo freezing or egg freezing: how to think about the choice | JourneyFertility",
-      "description": "Embryos generally survive freezing better and give clearer information, but they involve a second party. The trade-offs are practical, legal and personal."
+      "description": "Embryos generally survive freezing better and give clearer information, but they need another person’s consent. The trade-offs are practical, legal and personal."
     },
     "/guides/after-unsuccessful-transfer": {
       "title": "When an embryo transfer does not work: what happens next | JourneyFertility",
-      "description": "An unsuccessful transfer is common and does not mean the next one will fail. What clinics typically review, and the questions worth asking before you try again."
+      "description": "It is common for a transfer not to work, and it does not tell you how the next one will go. What clinics typically review, and the questions worth asking before you try again."
     },
     "/guides/storage-fees-explained": {
       "title": "Storage fees explained: the cost that runs for years | JourneyFertility",
@@ -87,11 +87,11 @@
     },
     "/guides/reading-success-rates": {
       "title": "How to read IVF success rates without being misled | JourneyFertility",
-      "description": "Two clinics can both advertise honest success rates and still not be comparable. The denominators, the age bands and the patient selection all change the number."
+      "description": "Two clinics can both advertise honest success rates and still not be comparable. What is counted, the age groups and who the clinic treats all change the number."
     },
     "/guides/ivf-cost-breakdown": {
       "title": "The real cost of an IVF cycle, line by line | JourneyFertility",
-      "description": "A structured breakdown of what an IVF cycle is built from, so you can compare quotes properly and spot which extras are genuinely optional."
+      "description": "A structured breakdown of what an IVF cycle is built from, so you can compare quotes properly and spot which extras are optional."
     },
     "/guides/ivf-abroad-checklist": {
       "title": "Considering IVF abroad? What to check before you book | JourneyFertility",
@@ -122,7 +122,7 @@
       "description": "A growing number of UK employers and insurers help with the cost of fertility testing, egg freezing or IVF, but it is far from universal and the detail varies enormously. How to find out what you are actually entitled to."
     },
     "/trying": {
-      "title": "Trying without success? What to ask your GP | JourneyFertility",
+      "title": "Trying for a while? What to ask your GP | JourneyFertility",
       "description": "When to see your GP, what NHS fertility tests to expect, what to tell them, and how NHS IVF works in each UK nation."
     },
     "/iui": {
