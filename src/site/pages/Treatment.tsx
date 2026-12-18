@@ -159,6 +159,12 @@ function Estimator() {
   );
 }
 
+const WORRIES = {
+  'egg-freezing': { to: '/egg-freezing-worries/', art: 'orbit', title: 'Worried? You’re not alone.', lead: 'Honest answers on regret, time, pain and hidden costs.' },
+  ivf: { to: '/ivf-worries/', art: 'hold', title: 'IVF is a lot to carry.', lead: 'Gentle answers for every stage, including if it didn’t work.' },
+  embryo: { to: '/embryo-freezing-worries/', art: 'pair', title: 'What if things change?', lead: 'An embryo needs two people’s consent. Kind answers on what that means.' },
+} as const;
+
 export function Treatment({ service }: { service: Exclude<ServiceType, 'fertility'> }) {
   const t = TREATMENTS[service];
   return (
@@ -171,16 +177,14 @@ export function Treatment({ service }: { service: Exclude<ServiceType, 'fertilit
           {t.how.steps.map((s, i) => <StepCard key={s.title} n={i + 1} of={3} {...s} />)}
         </Carousel>
       </Section>
-      {service !== 'embryo' && (
-        <Section>
+      <Section>
           <Split
-            title={service === 'ivf' ? 'IVF is a lot to carry.' : 'Worried? You’re not alone.'}
-            lead={service === 'ivf' ? 'Gentle answers for every stage, including if it didn’t work.' : 'Honest answers on regret, time, pain and hidden costs.'}
-            art={<Art name={service === 'ivf' ? 'hold' : 'orbit'} />}
-            action={<Btn to={`/${service}-worries/`}>Find your worry</Btn>}
+            title={WORRIES[service].title}
+            lead={WORRIES[service].lead}
+            art={<Art name={WORRIES[service].art} />}
+            action={<Btn to={WORRIES[service].to}>Find your worry</Btn>}
           />
         </Section>
-      )}
       <Section><NhsSplit service={service} /></Section>
       <Section><Head title="Age matters most" lead="More than the clinic you choose." /><AgeInsights /></Section>
       <Section><Head title="Read up before you decide" /><GuideRows ids={t.guides} /></Section>
