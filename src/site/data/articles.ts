@@ -27,30 +27,30 @@ export const ARTICLES: Article[] = [
       {
         heading: 'The headline price is a starting point',
         body: [
-          "Most clinics advertise a single figure for an egg freezing cycle. That number usually covers monitoring appointments, the retrieval procedure itself, and the anaesthetic. It rarely covers everything you will actually be billed for.",
+          "Most clinics advertise a single figure for an egg freezing cycle. That number usually covers monitoring appointments, egg collection, and the anaesthetic. It rarely covers everything you will actually be billed for.",
           "When you compare two clinics, you are often comparing two different definitions of the word 'cycle'. That is why a clinic quoting less can end up costing more once the extras land.",
         ],
       },
       {
         heading: 'The items most often quoted separately',
         body: [
-          "Stimulation medication is the big one. It is dose-dependent, so it varies by your protocol and your response, and it can move the total significantly. Ask for an estimated range rather than a single number.",
-          "Then look for: initial consultation, baseline blood work and scans, the freezing (vitrification) step itself, and the first year of storage. Some clinics bundle the first year, others start billing immediately.",
-          "Finally, ask what happens if a cycle is cancelled before retrieval, for example if your response is lower than hoped. Some clinics refund part of the fee, some credit it toward a second attempt, some do neither.",
+          "Stimulation medication is the big one. It is dose-dependent, so it varies by your treatment plan and your response, and it can move the total significantly. Ask for an estimated range rather than a single number.",
+          "Then look for: initial consultation, first blood tests and scans, the freezing itself, and the first year of storage. Some clinics bundle the first year, others start billing immediately.",
+          "Finally, ask what happens if a cycle is cancelled before egg collection, for example if your response is lower than hoped. Some clinics refund part of the fee, some credit it toward a second attempt, some do neither.",
         ],
       },
       {
         heading: 'Storage is a recurring cost, not a one-off',
         body: [
           "Eggs are stored until you use them, and storage is billed annually. Over ten years this can become a meaningful share of the total, so factor it into the real cost rather than treating it as an afterthought.",
-          "Ask whether the annual fee is fixed or index-linked, and what the clinic's policy is if you move country or transfer to another facility.",
+          "Ask whether the annual fee is fixed or index-linked, and what the clinic's policy is if you move country or move your eggs to another clinic.",
         ],
       },
       {
         heading: 'Questions worth asking every clinic',
         body: [
           "What exactly is included in your quoted cycle fee? What is the realistic medication range for someone with my profile? What is the annual storage fee, and when does billing start? What happens financially if the cycle is cancelled? Are there discounts for multiple cycles?",
-          "Getting these answers in writing makes two clinics genuinely comparable, which is the whole point of shopping around.",
+          "Getting these answers in writing lets you compare two clinics fairly.",
         ],
       },
     ],
@@ -66,21 +66,21 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Why there is no single right number',
         body: [
-          "Not every frozen egg becomes a baby. Some do not survive thawing, some do not fertilise, some fertilise but do not develop into a viable embryo. The attrition at each step is normal and expected.",
+          "Not every frozen egg becomes a baby. Some do not survive thawing, some do not fertilise, some fertilise but do not develop into an embryo that can be used. Losing some at each step is usual, though it can still be hard to hear.",
           "So 'how many eggs should I freeze' is really 'how many eggs give me a reasonable chance of one live birth later', and that depends heavily on your age at the time of freezing.",
         ],
       },
       {
-        heading: 'Age is the dominant variable',
+        heading: 'Age matters most',
         body: [
-          "Egg quality declines with age, and quality drives how many of those eggs survive the journey to a viable embryo. Someone freezing in their early thirties will generally need fewer eggs for the same chance than someone freezing at forty.",
+          "Egg quality declines with age, and quality drives how many of those eggs become an embryo that can be used. Someone freezing in their early thirties will generally need fewer eggs for the same chance than someone freezing at forty.",
           "This is why clinics quote different targets for different ages, and why the same number of eggs carries a different meaning depending on when they were frozen.",
         ],
       },
       {
         heading: 'One cycle often is not enough',
         body: [
-          "Many people need more than one retrieval to reach their target, particularly if they start later or have a lower ovarian reserve. This matters financially: budget for the possibility of a second cycle rather than being blindsided by it.",
+          "Many people need more than one egg collection to reach their target, particularly if they start later or have a lower ovarian reserve. This matters financially: budget for the possibility of a second cycle so it does not come as a shock.",
           "When comparing clinics, ask about multi-cycle packages. If there is a realistic chance you will need two, a package can change which clinic is actually cheaper.",
         ],
       },
@@ -104,7 +104,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Before the cycle starts',
         body: [
-          "You will typically have a consultation and baseline testing: hormone blood work and an ultrasound to assess ovarian reserve. These results shape your medication protocol.",
+          "You will typically have a consultation and first tests: hormone blood tests and an ultrasound to assess ovarian reserve. These results shape your medication plan.",
           "Depending on where you are in your cycle, there may be a short wait before stimulation can begin.",
         ],
       },
@@ -116,16 +116,16 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        heading: 'Trigger and retrieval',
+        heading: 'Trigger injection and egg collection',
         body: [
-          "When the follicles are ready, you take a trigger injection at a precisely timed moment, with retrieval usually following around a day and a half later.",
-          "Retrieval itself is a short procedure done under sedation. Most people take the rest of the day off and feel back to normal within a few days, though this varies.",
+          "When the follicles are ready, you take a trigger injection at a precisely timed moment, with egg collection usually following around a day and a half later.",
+          "Egg collection is a short procedure done under sedation. Most people take the rest of the day off and feel back to normal within a few days, though this varies.",
         ],
       },
       {
         heading: 'Freezing and storage',
         body: [
-          "Mature eggs are frozen by vitrification, a rapid-freezing method, usually on the day of retrieval. The lab will tell you how many mature eggs were successfully frozen. This is the number that matters, not the total retrieved.",
+          "Mature eggs are frozen very quickly, to protect them, usually on the day they are collected. The lab will tell you how many mature eggs were successfully frozen. This is the number that matters, not the total collected.",
           "From there they stay in storage until you choose to use them.",
         ],
       },
@@ -139,7 +139,7 @@ export const ARTICLES: Article[] = [
     category: 'Embryo freezing',
     readTime: '6 min',
     excerpt:
-      'Embryos generally survive freezing better and give clearer information, but they involve a second party. The trade-offs are practical, legal and personal.',
+      'Embryos generally survive freezing better and give clearer information, but they need another person’s consent. The trade-offs are practical, legal and personal.',
     sections: [
       {
         heading: 'The core difference',
@@ -158,14 +158,14 @@ export const ARTICLES: Article[] = [
         heading: 'What embryos commit you to',
         body: [
           "An embryo involves sperm from a partner or a donor, and that brings consent and legal considerations. In the UK, you and your partner or donor must both consent, and either of you can withdraw that consent at any time until the embryos are used. If that happens, they can’t be used in treatment.",
-          "If you are freezing with a partner, it is worth understanding, before you start, what happens to the embryos if your circumstances change. Clinics should explain their consent framework, and it is reasonable to ask for it in writing.",
+          "If you are freezing with a partner, it is worth understanding, before you start, what happens to the embryos if your circumstances change. Clinics should explain how consent works, and it is reasonable to ask for it in writing.",
         ],
       },
       {
         heading: 'Who tends to choose which',
         body: [
           "People without a current partner who want to keep options open often choose eggs. Couples who are confident about building a family together, or who are already in an IVF cycle, more often freeze embryos.",
-          "Some people do both. There is no universally correct answer. The right choice depends on your circumstances, and it is a conversation worth having with a clinician who knows your situation.",
+          "Some people do both. There is no single right answer. The right choice depends on your circumstances, and it is a conversation worth having with a clinician who knows your situation.",
         ],
       },
     ],
@@ -176,7 +176,7 @@ export const ARTICLES: Article[] = [
     category: 'Embryo freezing',
     readTime: '6 min',
     excerpt:
-      'An unsuccessful transfer is common and does not mean the next one will fail. What clinics typically review, and the questions worth asking before you try again.',
+      'It is common for a transfer not to work, and it does not tell you how the next one will go. What clinics typically review, and the questions worth asking before you try again.',
     sections: [
       {
         heading: 'It is more common than people expect',
@@ -188,21 +188,21 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What a clinic usually reviews',
         body: [
-          "Most clinics will look again at embryo quality and grading, the condition and thickness of the uterine lining, the timing of the transfer, and your medication protocol.",
-          "After more than one unsuccessful transfer they may suggest further investigation, for example looking at the uterine cavity, immune or clotting factors, or genetic testing of embryos. What is appropriate depends entirely on your history.",
+          "Most clinics will look again at embryo quality and grading, the condition and thickness of your womb lining, the timing of the transfer, and your medication.",
+          "If more than one transfer hasn’t worked, they may suggest further investigation, for example looking inside your womb, immune or clotting factors, or genetic testing of embryos. What is appropriate depends entirely on your history.",
         ],
       },
       {
         heading: 'Questions to ask at your follow-up',
         body: [
-          "What do you think most likely contributed this time? Would you change anything about the protocol? Are any additional tests genuinely indicated for me, or are they optional extras? How many remaining embryos do I have and what are their grades?",
+          "What do you think most likely contributed this time? Would you change anything about my treatment plan? Do I need any more tests, or are they optional? How many remaining embryos do I have and what are their grades?",
           "On cost: ask what a further transfer from existing frozen embryos will cost, as this is usually substantially less than a full fresh cycle.",
         ],
       },
       {
         heading: 'Give yourself room',
         body: [
-          "There is often no medical need to rush into the next attempt, and the emotional weight of this is real. Many clinics offer counselling, and asking for it is a normal part of treatment rather than a sign anything is wrong.",
+          "There is often no medical need to rush into the next attempt, and the emotional weight of this is real. Many clinics offer counselling, and asking for it is a normal part of treatment and does not mean anything is wrong with you.",
         ],
       },
     ],
@@ -218,21 +218,21 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What you are actually paying for',
         body: [
-          "Storage fees cover keeping your eggs or embryos in cryogenic conditions: liquid nitrogen tanks, monitoring systems, and the regulatory compliance that surrounds them. It is an ongoing operational cost, which is why it is billed annually.",
+          "Storage fees cover keeping your eggs or embryos frozen and monitored safely. The work is ongoing, so it is billed each year.",
         ],
       },
       {
         heading: 'How policies differ',
         body: [
           "Some clinics include the first year in the cycle fee; others bill from the moment of freezing. Some offer multi-year prepayment at a discount, which can be worthwhile if you are confident about your timeline.",
-          "Check whether the fee is per year or per cycle batch. If you do two retrievals, you may or may not be charged twice.",
+          "Check whether the fee is for everything you store, or for each collection. If you have two egg collections, you may or may not be charged twice.",
         ],
       },
       {
         heading: 'The questions people forget to ask',
         body: [
-          "What happens if I move abroad? Can material be transferred to another clinic, and what does that cost? What is the maximum storage period permitted where you are. Many jurisdictions set legal limits, and they vary considerably.",
-          "And the uncomfortable but important one: what is your policy if a payment is missed? Understand the notice period and the consequences before you are ever in that position.",
+          "What happens if I move abroad? Can my eggs or embryos move to another clinic, and what does that cost? In the UK you can store for up to 55 years, if you renew your consent every 10 years. Other countries set their own limits.",
+          "Also ask what happens if a payment is missed, and how much notice you would get. Missed payments can mean eggs or embryos are disposed of.",
         ],
       },
     ],
@@ -245,12 +245,12 @@ export const ARTICLES: Article[] = [
     category: 'IVF',
     readTime: '8 min',
     excerpt:
-      'Two clinics can both advertise honest success rates and still not be comparable. The denominators, the age bands and the patient selection all change the number.',
+      'Two clinics can both advertise honest success rates and still not be comparable. What is counted, the age groups and who the clinic treats all change the number.',
     sections: [
       {
         heading: 'Success rate of what, exactly?',
         body: [
-          "A percentage means nothing until you know what it is a percentage of. Rates can be quoted per cycle started, per egg retrieval, or per embryo transfer, and those give increasingly flattering numbers, because each one excludes people who dropped out earlier.",
+          "A percentage means nothing until you know what it is a percentage of. Rates can be quoted per cycle started, per egg collection, or per embryo transfer, and those give increasingly flattering numbers, because each one excludes people whose treatment stopped earlier.",
           "'Per transfer' is the most generous framing. If a clinic quotes it, ask for the per-cycle-started figure as well.",
         ],
       },
@@ -269,7 +269,7 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        heading: 'Patient selection quietly shapes the numbers',
+        heading: 'Who a clinic treats changes its numbers',
         body: [
           "Clinics that decline complex cases will report better outcomes than clinics that take them on. That does not make the second clinic worse. It may make it better. This is one reason to be sceptical of league tables.",
           "Where a national regulator publishes verified data, that is generally more reliable than self-reported figures on a clinic's own website.",
@@ -290,27 +290,27 @@ export const ARTICLES: Article[] = [
     category: 'IVF',
     readTime: '7 min',
     excerpt:
-      'A structured breakdown of what an IVF cycle is built from, so you can compare quotes properly and spot which extras are genuinely optional.',
+      'A structured breakdown of what an IVF cycle is built from, so you can compare quotes properly and spot which extras are optional.',
     sections: [
       {
         heading: 'The core cycle',
         body: [
-          "The base fee typically covers monitoring, egg retrieval, laboratory fertilisation and embryo culture, and one fresh transfer. This is the part clinics tend to advertise.",
+          "The base fee typically covers monitoring, egg collection, laboratory fertilisation and embryo culture, and one fresh transfer. This is the part clinics tend to advertise.",
         ],
       },
       {
         heading: 'The near-certain additions',
         body: [
           "Medication is the largest variable and is usually billed separately. Initial consultation and diagnostic testing often sit outside the package too.",
-          "If embryos are frozen, add vitrification and the first period of storage.",
+          "If embryos are frozen, add freezing and the first period of storage.",
         ],
       },
       {
-        heading: 'The genuinely optional extras',
+        heading: 'The optional extras',
         body: [
-          "ICSI, where a single sperm is injected directly into an egg, is standard for male-factor infertility but is not needed by everyone. Preimplantation genetic testing is valuable in specific situations and unnecessary in others.",
+          "ICSI, where a single sperm is injected directly into an egg, is standard when there is a sperm problem, but is not needed by everyone. Preimplantation genetic testing is valuable in specific situations and unnecessary in others.",
           "Assisted hatching, embryo glue and various 'add-ons' vary widely in evidence base. It is entirely reasonable to ask: what is the evidence that this improves my chance of a live birth, specifically?",
-          "A good clinic will tell you when an add-on is not indicated for you. Treat reluctance to answer that question as information.",
+          "A good clinic will tell you when you do not need an add-on. If they cannot explain the evidence, it is reasonable to say no.",
         ],
       },
       {
@@ -346,8 +346,8 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Plan the monitoring',
         body: [
-          "Many people do their early monitoring at home and travel for the final stretch and retrieval. This can cut the trip considerably, but it only works if both clinics agree to coordinate.",
-          "Confirm in advance that your local clinic will do the scans and blood work, that the destination clinic will accept them, and who is actually making protocol decisions.",
+          "Many people do their early monitoring at home and travel for the final stretch and egg collection. This can cut the trip considerably, but it only works if both clinics agree to coordinate.",
+          "Confirm in advance that your local clinic will do the scans and blood tests, that the destination clinic will accept them, and who is actually making decisions about your treatment.",
         ],
       },
       {
@@ -360,7 +360,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Records and transport',
         body: [
-          "Make sure you leave with complete records: your protocol, medication doses, embryology reports and grades. If you may want material moved later, ask about cross-border transport and its cost before you start.",
+          "Make sure you leave with complete records: your treatment plan, medication doses, embryology reports and grades. If you may want eggs or embryos moved later, ask about cross-border transport and its cost before you start.",
         ],
       },
     ],
@@ -392,7 +392,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Where they are genuinely useful',
         body: [
-          "Their real strength is predicting how you are likely to respond to ovarian stimulation. That makes them valuable for planning an egg freezing or IVF protocol and for setting realistic expectations about egg numbers.",
+          "Their real strength is predicting how you are likely to respond to ovarian stimulation. That makes them valuable for planning an egg freezing or IVF cycle and for setting realistic expectations about egg numbers.",
           "This is why clinics test them before treatment rather than as a general fertility score.",
         ],
       },
@@ -416,7 +416,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What home kits do well',
         body: [
-          "A good at-home panel measures real hormones from a finger-prick sample analysed in an accredited lab. For someone who simply wants a first look at ovarian reserve, they are a low-cost, low-friction starting point.",
+          "A good at-home panel measures real hormones from a finger-prick sample analysed in an accredited lab. For someone who simply wants a first look at ovarian reserve, they are a low-cost, simple starting point.",
           "They are also private and quick, which matters to people who are not ready for a clinic conversation.",
         ],
       },
@@ -437,7 +437,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'A reasonable approach',
         body: [
-          "Home testing is a sensible first step if you are broadly well and just want a baseline. Go to a clinic first if you have been trying to conceive for a while without success, have irregular or absent periods, have a diagnosis such as PCOS or endometriosis, or have had pelvic surgery.",
+          "Home testing is a sensible first step if you are broadly well and just want a baseline. Go to a clinic first if you have been trying to conceive for a while, have irregular or absent periods, have a diagnosis such as PCOS or endometriosis, or have had pelvic surgery.",
           "And whatever a home test shows, an unexpected result is a reason to see a clinician rather than a conclusion in itself.",
         ],
       },
@@ -454,7 +454,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'The usual guidance',
         body: [
-          "In the UK, NICE says you should both be offered tests after a year of trying without success. If you are 36 or over, you should be offered a specialist referral at your first GP visit, without waiting a year.",
+          "In the UK, NICE says you should both be offered tests after a year of trying. If you are 36 or over, you should be offered a specialist referral at your first GP visit, without waiting a year.",
         ],
       },
       {
@@ -473,7 +473,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'What to ask for',
         body: [
-          "A reasonable baseline usually includes ovarian reserve markers and a pelvic ultrasound. If you have a male partner, a semen analysis should be part of the first round. Male factor is involved in a substantial share of cases, and it is a simpler test than most of the female workup.",
+          "A reasonable baseline usually includes ovarian reserve markers and a pelvic ultrasound. If you have a male partner, a semen analysis should be part of the first round. Sperm problems are common, and this is a simpler test than most of yours.",
           "Ask for your actual numbers, not just a verbal 'all normal'. You will want them if you seek a second opinion or compare clinics later.",
         ],
       },
@@ -557,20 +557,20 @@ export const ARTICLES: Article[] = [
         heading: 'Why the range is so wide',
         body: [
           "Stimulation drugs are dosed according to your ovarian reserve, age and how you respond. Someone needing a high dose over a longer stimulation can pay several times what someone on a low-dose protocol pays.",
-          "This is why any clinic quoting a single precise medication figure before assessing you is guessing.",
+          "This is why no clinic can give you one precise medication figure before assessing you.",
         ],
       },
       {
-        heading: 'Brand, biosimilar and pharmacy',
+        heading: 'Brands and pharmacies',
         body: [
-          "Some drugs have biosimilar or alternative-brand versions at lower cost. Whether one is appropriate is a clinical decision, but it is a fair question to ask.",
+          "Some drugs have similar or other-brand versions at lower cost. Whether one is appropriate is a clinical decision, but it is a fair question to ask.",
           "Clinics sometimes have an in-house pharmacy, which is convenient but not always cheapest. Ask whether you may fill your prescription elsewhere, and compare.",
         ],
       },
       {
         heading: 'Reasonable ways to reduce cost',
         body: [
-          "Ask whether your protocol has a lower-cost equivalent with comparable evidence. Ask about leftover medication from a cancelled cycle. Sometimes it can be used later. Check whether any part is covered by insurance even when the cycle itself is not.",
+          "Ask whether your treatment plan has a lower-cost equivalent with comparable evidence. Ask about leftover medication from a cancelled cycle. Sometimes it can be used later. Check whether any part is covered by insurance even when the cycle itself is not.",
           "Be cautious about buying medication through unofficial channels. Storage conditions matter for these drugs, and the saving is not worth the risk to your cycle.",
         ],
       },
@@ -631,7 +631,7 @@ export const ARTICLES: Article[] = [
       {
         heading: 'Confirm coverage in writing before you book',
         body: [
-          'Whatever you are told verbally, get the specifics in writing: what is covered, up to what limit, what pre-authorisation is needed, and which clinics qualify. Some schemes only pay at particular clinics or require approval before you start.',
+          'Whatever you are told verbally, get the specifics in writing: what is covered, up to what limit, what approval you need first, and which clinics qualify. Some schemes only pay at particular clinics or require approval before you start.',
           'Coverage details change, and every scheme is different. Always confirm with your employer or insurer directly rather than relying on a general guide like this one.',
         ],
       },
