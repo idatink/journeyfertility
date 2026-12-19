@@ -86,8 +86,8 @@ export function Link({ to, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorEl
       onClick={(e) => {
         onClick?.(e);
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-        // The worries pages are plain HTML in /public, so let the browser open them.
-        if (/-worries\/?$/.test(to)) return;
+        // The question and support pages are plain HTML in /public, so let the browser open them.
+        if (/-(questions|support|worries)\/?$/.test(to)) return;
         e.preventDefault();
         go(to);
       }}
