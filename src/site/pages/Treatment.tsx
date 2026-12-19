@@ -160,9 +160,9 @@ function Estimator() {
 }
 
 const WORRIES = {
-  'egg-freezing': { to: '/egg-freezing-worries/', art: 'orbit', title: 'Questions about egg freezing?', lead: 'Answers on age, regret, pain and hidden costs.', cta: 'See the answers' },
-  ivf: { to: '/ivf-worries/', art: 'hold', title: 'IVF is a lot to carry.', lead: 'Support for every stage, including if it didn’t work.', cta: 'Find support' },
-  embryo: { to: '/embryo-freezing-worries/', art: 'pair', title: 'What if things change?', lead: 'Embryos need two people’s consent. See what that means.', cta: 'Read about consent' },
+  'egg-freezing': { to: '/egg-freezing-questions/', art: 'orbit', title: 'Questions about egg freezing?', lead: 'Answers on age, regret, pain and hidden costs.', cta: 'See the answers' },
+  ivf: { to: '/ivf-support/', art: 'hold', title: 'IVF is a lot to carry.', lead: 'Support for every stage, including if it didn’t work.', cta: 'Find support' },
+  embryo: { to: '/embryo-freezing-questions/', art: 'pair', title: 'What if things change?', lead: 'Embryos need two people’s consent. See what that means.', cta: 'Read about consent' },
 } as const;
 
 export function Treatment({ service }: { service: Exclude<ServiceType, 'fertility'> }) {
