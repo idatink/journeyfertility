@@ -50,7 +50,7 @@ for (const path of Object.keys(routes)) {
   urls.push(`  <url><loc>${site}${path === '/' ? '/' : path}</loc><lastmod>${today}</lastmod></url>`);
 }
 
-// The worries pages are plain HTML in /public. They share the site's styles, font and photos.
+// The question and support pages are plain HTML in /public. They share the site's styles, font and photos.
 const worries = join(dist, 'worries');
 mkdirSync(worries, { recursive: true });
 writeFileSync(
@@ -65,7 +65,7 @@ for (const [from, to] of [
 ]) {
   copyFileSync(join(root, 'src/assets', from), join(worries, to));
 }
-for (const path of ['/egg-freezing-worries/', '/ivf-worries/', '/embryo-freezing-worries/']) {
+for (const path of ['/egg-freezing-questions/', '/ivf-support/', '/embryo-freezing-questions/']) {
   urls.push(`  <url><loc>${site}${path}</loc><lastmod>${today}</lastmod></url>`);
 }
 
